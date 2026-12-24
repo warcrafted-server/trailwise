@@ -1,0 +1,55 @@
+# Trailwise
+
+An addon exclusive to **WoW Forever** that walks you from place to place over the actual terrain: it goes around mountains and walls, uses roads and bridges, and crosses water where the swim is short. Author: WarCrafted. [Versión en español](README.md)
+
+## What it does
+
+- **An arrow** to the next turn of the path, not straight at the destination, with the walking distance.
+- **The path drawn** on the world map and the minimap.
+- **It adapts** when you wander off: it never sends you back to rejoin the line.
+- **Waypoints** with `/way` or Alt+click on the map. They are kept between sessions.
+- **Works with other addons:** without TomTom, addons that set TomTom waypoints (such as Questie) set them in Trailwise. If you have TomTom, Trailwise leaves it alone.
+
+## Requirements
+
+- WoW Forever (`_forever_` client, Interface 16001). No other addon is needed.
+
+## Installation
+
+From the CurseForge app. By hand: unzip into `World of Warcraft/_forever_/Interface/AddOns/`. You should get five folders: `Trailwise` and its four maps (`Trailwise_0`, `Trailwise_1`, `Trailwise_2991` and `Trailwise_2995`). Each map loads only when needed.
+
+## Usage
+
+| Command | What it does |
+|---|---|
+| `/way 45.2 61.8 name` | Sets a waypoint in your zone and takes you there |
+| `/way clear` | Removes every waypoint |
+| `/trailwise` | Opens the options |
+| Alt+click on the map | Sets a waypoint |
+| Click a waypoint on the map | Go to it. Right-click removes it |
+| Ctrl+drag the arrow | Moves it. Right-click removes the current waypoint |
+
+With TomTom installed, `/way` and Alt+click remain TomTom's.
+
+## Languages
+
+English and Spanish.
+
+## Development
+
+```
+pip install lupa
+python tests/run.py              # every test, on the real maps
+python tools/enlazar.py dev      # links the repository into AddOns
+python tools/empaquetar.py       # builds the ZIP in dist/
+```
+
+How it works and how the maps are generated: [docs/DATOS.md](docs/DATOS.md) (Spanish). Using it from another addon: [docs/API.md](docs/API.md) (Spanish).
+
+## Changes
+
+See the [CHANGELOG](CHANGELOG.md).
+
+## License
+
+All rights reserved.

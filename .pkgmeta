@@ -1,0 +1,24 @@
+package-as: Trailwise
+
+move-folders:
+  Trailwise/Maps/Trailwise_0: Trailwise_0
+  Trailwise/Maps/Trailwise_1: Trailwise_1
+  Trailwise/Maps/Trailwise_2991: Trailwise_2991
+  Trailwise/Maps/Trailwise_2995: Trailwise_2995
+
+manual-changelog:
+  filename: docs/RELEASE_NOTES.md
+  markup-type: markdown
+
+ignore:
+  - docs
+  - tools
+  - tests
+  - dist
+  - .github
+  - TODO.md
+  - VERSION
+  - .gitignore
+  - .luacheckrc
+  - TrailwiseDev.toc
+  - .pkgmeta

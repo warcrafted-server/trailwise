@@ -1,0 +1,9 @@
+{
+  "name": "trailwise-navegador",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rhyster/wow-casc-dbc": "2.16.23",
+    "recast-navigation": "0.44.0"
+  }
+}

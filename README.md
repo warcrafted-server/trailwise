@@ -1,0 +1,55 @@
+# Trailwise
+
+Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por el terreno de verdad: rodea montañas y muros, usa caminos y puentes y cruza el agua por donde es corto. Autor: WarCrafted. [English version](README.en.md)
+
+## Qué hace
+
+- **Flecha** hacia el siguiente giro del camino, no hacia el destino en línea recta, con la distancia andando.
+- **Camino dibujado** en el mapa del mundo y en el minimapa.
+- **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
+- **Puntos** con `/way` o con Alt+clic en el mapa. Se conservan al salir del juego.
+- **Compatible con otros addons:** si no tienes TomTom, los que ponen puntos en TomTom (como Questie) los ponen en Trailwise. Si lo tienes, Trailwise le deja su sitio.
+
+## Requisitos
+
+- WoW Forever (cliente `_forever_`, Interface 16001). No necesita ningún otro addon.
+
+## Instalación
+
+Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warcraft/_forever_/Interface/AddOns/`. Tienen que quedar cinco carpetas: `Trailwise` y sus cuatro mapas (`Trailwise_0`, `Trailwise_1`, `Trailwise_2991` y `Trailwise_2995`). Cada mapa se carga solo al necesitarlo.
+
+## Uso
+
+| Orden | Qué hace |
+|---|---|
+| `/way 45.2 61.8 nombre` | Marca un punto en tu zona y te lleva |
+| `/way clear` | Quita todos los puntos |
+| `/trailwise` | Abre las opciones |
+| Alt+clic en el mapa | Marca un punto |
+| Clic en un punto del mapa | Ir a ese. Con el botón derecho, se quita |
+| Ctrl+arrastrar la flecha | La mueve. Clic derecho: quita el punto actual |
+
+Con TomTom instalado, `/way` y Alt+clic siguen siendo suyos.
+
+## Idiomas
+
+Español e inglés.
+
+## Desarrollo
+
+```
+pip install lupa
+python tests/run.py              # todas las pruebas, con los mapas reales
+python tools/enlazar.py dev      # enlaza el repositorio en AddOns
+python tools/empaquetar.py       # crea el ZIP en dist/
+```
+
+Cómo funciona y cómo se generan los mapas: [docs/DATOS.md](docs/DATOS.md). Para usarlo desde otro addon: [docs/API.md](docs/API.md).
+
+## Cambios
+
+Consulta el [CHANGELOG](CHANGELOG.md).
+
+## Licencia
+
+Todos los derechos reservados.

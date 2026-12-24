@@ -1,0 +1,34 @@
+## Interface: 16001
+## Title: Trailwise (dev)
+## Notes: Smart walking directions: an arrow and a path over the real terrain, using roads and bridges.
+## Notes-esES: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
+## Notes-esMX: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
+## Author: WarCrafted
+## Version: 0.1.0-dev
+## X-Website: https://github.com/warcrafted-server/trailwise
+## OptionalDeps: TomTom, OpenMap, Questie
+## SavedVariables: TrailwiseDB
+## SavedVariablesPerCharacter: TrailwiseCharDB
+## AddonCompartmentFunc: Trailwise_OnCompartmentClick
+## IconTexture: Interface/AddOns/TrailwiseDev/Media/Icon
+Core/Locale.lua
+Core/Data.lua
+Core/Heap.lua
+Core/Search.lua
+Core/Camps.lua
+Core/Snags.lua
+Core/Polish.lua
+Core/Risk.lua
+Core/Guide.lua
+Core/Options.lua
+Core/Survey.lua
+Core/Arrow.lua
+Core/Minimap.lua
+Core/Points.lua
+Data/Taxi.lua
+Data/Links.lua
+Core/Links.lua
+Core/Taxi.lua
+Core/Map.lua
+Core/Corpse.lua
+Core/Panel.lua

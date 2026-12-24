@@ -1,0 +1,28 @@
+# Secretos
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+secrets.json
+node_modules/
+dist/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+
+# Geometría descargada del cliente y cálculos intermedios
+tools/navegador/raw/
+tools/navegador/cache/
+tools/navegador/malla/
+tools/navegador/suelo/
+tools/navegador/caidas/
+tools/navegador/m.*
+tools/navegador/package-lock.json
+tools/navegador/mapa-*.json
+tools/navegador/*.txt

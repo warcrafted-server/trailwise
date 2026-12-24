@@ -1,0 +1,92 @@
+local ADDON, NS = ...
+
+-- Página propia en las opciones del juego. Integrado en otro addon no se crea: mandan las suyas.
+local Panel = {}
+NS.Panel = Panel
+
+local Nav = _G.Trailwise
+local T = NS.T
+local category
+
+local ROWS = {
+    { T("Recorrido", "Route") },
+    { "roads", T("Por dónde ir", "Which way to go"), T("Fuera de los caminos hay bichos. «Según el peligro» compara tu nivel con el de cada zona: ataja donde no hay riesgo y no se sale del camino donde sí.",
+        "Creatures roam off the roads. \"By danger\" compares your level with each area: it cuts across where it is safe and keeps to the road where it is not."),
+        choices = { { "danger", T("Según el peligro", "By danger") }, { "always", T("Siempre por caminos", "Always on roads") }, { "short", T("Atajar siempre", "Always cut across") } } },
+    { "roadsMargin", T("Peligroso desde (niveles sobre el tuyo)", "Dangerous from (levels above yours)"), nil, min = -5, max = 10, step = 1 },
+    { "camps", T("Esquivar enemigos", "Avoid enemies"), T("Rodea los sitios donde hay enemigos que te atacarían. Necesita Questie.", "Goes around places with enemies that would attack you. Needs Questie.") },
+    { "falls", T("Bajar desniveles si ahorra camino", "Drop down ledges if it saves time"), T("Solo caídas que no hacen daño.", "Only falls that do no damage.") },
+    { "flights", T("Usar los vuelos que conozcas", "Use the flights you know"), T("Se aprenden al hablar con cada maestro de vuelo.", "Learned when you talk to each flight master.") },
+    { "corpse", T("Guiar hasta tu cuerpo al morir", "Guide you to your corpse") },
+    { T("Flecha", "Arrow") },
+    { "arrow", T("Mostrar la flecha", "Show the arrow"), T("Ctrl+arrastrar para moverla.", "Ctrl+drag to move it.") },
+    { "arrowSize", T("Tamaño (%)", "Size (%)"), nil, min = 50, max = 200, step = 10 },
+    { "arrowAlpha", T("Opacidad (%)", "Opacity (%)"), nil, min = 20, max = 100, step = 10 },
+    { "arrowText", T("Bajo la flecha: destino", "Below the arrow: destination") },
+    { "arrowGoal", T("Bajo la flecha: qué hacer", "Below the arrow: what to do") },
+    { "arrowDistance", T("Bajo la flecha: distancia", "Below the arrow: distance") },
+    { "arrowMetric", T("Distancia en metros", "Distance in meters") },
+    { T("Mapas", "Maps") },
+    { "minimap", T("Dibujar el camino en el minimapa", "Draw the path on the minimap") },
+    { "minimapWidth", T("Grosor de la línea del minimapa", "Minimap line width"), nil, min = 1, max = 8, step = 1 },
+    { "map", T("Dibujar el camino y los puntos en el mapa", "Draw the path and waypoints on the map") },
+    { "mapSize", T("Tamaño en el mapa (%)", "Size on the map (%)"), nil, min = 60, max = 180, step = 10 },
+    { "points", T("Alt+clic en el mapa marca un punto", "Alt+click on the map sets a waypoint") },
+}
+
+function Panel:Build()
+    local layout, head
+    category, layout = Settings.RegisterVerticalLayoutCategory(C_AddOns.GetAddOnMetadata(ADDON, "Title") or ADDON)
+    for _, row in ipairs(ROWS) do
+        local key, label, tip = row[1], row[2], row[3]
+        if not label then
+            head = key
+        elseif NS.LATER[key] == nil then
+            -- Una sección sin nada que elegir no se anuncia.
+            if head then
+                layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(head))
+                head = nil
+            end
+            local default = Nav:Default(key)
+            local setting = Settings.RegisterAddOnSetting(category, "Trailwise_" .. key, key, NS.DB(), type(default), label, default)
+            setting:SetValueChangedCallback(function() Nav:Changed(key) end)
+            if row.choices then
+                Settings.CreateDropdown(category, setting, function()
+                    local box = Settings.CreateControlTextContainer()
+                    for _, choice in ipairs(row.choices) do box:Add(choice[1], choice[2]) end
+                    return box:GetData()
+                end, tip)
+            elseif row.min then
+                local options = Settings.CreateSliderOptions(row.min, row.max, row.step)
+                options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right)
+                Settings.CreateSlider(category, setting, options, tip)
+            else
+                Settings.CreateCheckbox(category, setting, tip)
+            end
+        end
+    end
+    Settings.RegisterAddOnCategory(category)
+    _G.SLASH_TRAILWISEOPTIONS1 = "/trailwise"
+    SlashCmdList.TRAILWISEOPTIONS = function() Panel:Open() end
+end
+
+function Panel:Open()
+    if category then Settings.OpenToCategory(category:GetID()) end
+end
+
+function _G.Trailwise_OnCompartmentClick() Panel:Open() end
+
+local events = CreateFrame("Frame")
+if events.RegisterEvent then
+    events:RegisterEvent("ADDON_LOADED")
+    events:SetScript("OnEvent", function(self, _, name)
+        if name ~= ADDON then return end
+        self:UnregisterEvent("ADDON_LOADED")
+        -- Quien lo integra lo configura nada más cargarlo.
+        C_Timer.After(0, function()
+            if Nav.integrated then return end
+            NS.Points:Restore()
+            Panel:Build()
+        end)
+    end)
+end
