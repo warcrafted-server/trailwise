@@ -131,11 +131,14 @@ def stages():
         assert(N:Get("flights")==false and N:Get("links")==false and N:Get("camps")==false and N:Get("roads")=="always")
         TrailwiseDB={flights=true,arrowSize=120} assert(N:Get("flights")==false and N:Get("arrowSize")==120)
         -- Otro addon que solo lo usa: manda en lo que pasa y nada más.
-        N:Configure({map=false},true) assert(not N.integrated and N:Get("map")==false and N:Get("arrowSize")==120 and N:Get("falls")==false)
+        N:Configure({map=false},true) assert(not N.integrated and N:Get("map")==false and N:Get("arrowSize")==120)
+        -- Mientras lo usa, está todo; al soltarlo, vuelve a lo estrenado y a sus opciones.
+        assert(N:Get("falls")==true and N:Get("links")==true and N.LATER.camps==false)
+        N:Release() assert(N:Get("map")==true and N:Get("falls")==false and N:Get("arrowSize")==120)
         -- Integrado: todo a su cargo.
         N:Configure({flights=true,arrowSize=80}) assert(N.integrated and N:Get("flights")==true and N:Get("links")==true and N:Get("roads")=="danger" and N:Get("arrowSize")==80)
         -- Página de opciones: solo lo estrenado, sin secciones vacías.
-        local rows,heads={},{} N.integrated=nil TrailwiseDB={}
+        local rows,heads={},{} N:Release() assert(not N.integrated) TrailwiseDB={}
         MinimalSliderWithSteppersMixin={Label={Right=1}} CreateSettingsListSectionHeaderInitializer=function(t) return t end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
         Settings={RegisterVerticalLayoutCategory=function(t) assert(t=="Trailwise") return {GetID=function() return 7 end},{AddInitializer=function(_,t) heads[#heads+1]=t end} end,

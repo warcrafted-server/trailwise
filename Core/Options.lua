@@ -8,15 +8,15 @@ local defaults = {
 }
 local overrides = {}
 
--- Lo que ya está hecho pero se estrena en otra versión, con el valor que tiene mientras tanto. Quien integra el navegador
--- (Uniframe) lo tiene todo.
+-- Lo que ya está hecho pero se estrena en otra versión, con el valor que tiene mientras tanto. Si otro addon (Uniframe)
+-- lleva el navegador, está todo disponible.
 local LATER = {
     flights = false, links = false,                             -- 0.2.0
     roads = "always", roadsMargin = 0, corpse = false,          -- 0.3.0
     camps = false,                                              -- 0.4.0
     falls = false, snags = false,                               -- 0.5.0
 }
-NS.LATER = LATER
+NS.LATER, Nav.LATER = LATER, LATER
 
 local function db()
     _G.TrailwiseDB = _G.TrailwiseDB or {}
@@ -25,7 +25,7 @@ end
 NS.DB = db
 
 function Nav:Get(key)
-    if LATER[key] ~= nil and not self.integrated then return LATER[key] end
+    if LATER[key] ~= nil and not self.whole then return LATER[key] end
     if overrides[key] ~= nil then return overrides[key] end
     local value = db()[key]
     if value == nil then return defaults[key] end
@@ -47,11 +47,15 @@ end
 function Nav:Configure(values, shared)
     local before = {}
     for key in pairs(TRACED) do before[key] = self:Get(key) end
-    self.integrated = not shared or nil
-    for key, value in pairs(values) do overrides[key] = value end
+    self.integrated, self.whole = not shared and values ~= nil or nil, values ~= nil or nil
+    overrides = {}
+    for key, value in pairs(values or {}) do overrides[key] = value end
     -- Otra forma de elegir por dónde ir: lo ya trazado no vale.
     for key in pairs(TRACED) do if before[key] ~= self:Get(key) then self:Forget() break end end
     if NS.Arrow then NS.Arrow:Apply() end
 end
+
+-- El otro addon ya no lo usa: vuelve a mandar lo guardado aquí.
+function Nav:Release() self:Configure(nil) end
 
 function NS.Secret(value) return _G.issecretvalue and _G.issecretvalue(value) or false end
