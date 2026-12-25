@@ -27,13 +27,13 @@ Al publicar la 0.2.0 se añade compartir sitios de misiones y el tiempo de llega
 
 ## Imágenes
 
-Galería, en este orden:
+Imágenes de 1280×720 (CurseForge las enseña en 16:9 y rellena de gris lo que no mida eso), generadas en el repositorio de la web, carpeta `curseforge/trailwise/`. En este orden; la primera es la principal.
 
 | Archivo | Título en CurseForge |
 |---|---|
-| `trailwise-mapa-en.jpg` (carpeta `publico/curseforge/` de la web) (principal) | Around the mountain, along the road |
-| `trailwise-flecha-en.gif` (carpeta `publico/curseforge/` de la web) | The arrow: ahead, turn, behind you |
-| `trailwise-minimapa-en.jpg` (carpeta `publico/curseforge/` de la web) | On your minimap |
+| `trailwise-1.jpg` | Around the mountain, along the road |
+| `trailwise-2.jpg` | The arrow: ahead, turn, behind you |
+| `trailwise-3.jpg` | On your minimap |
 
 ## Primera subida
 

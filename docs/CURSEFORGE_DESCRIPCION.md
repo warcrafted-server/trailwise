@@ -26,8 +26,6 @@ No TomTom needed: addons that use it, such as Questie, set their waypoints in Tr
 
 ## Español
 
-![Trailwise](https://campfire.techmarc.es/curseforge/trailwise-portada-es.jpg)
-
 **Casi todas las flechas apuntan en línea recta y la montaña es cosa tuya.** Trailwise busca un camino que se puede andar.
 
 ![La flecha: verde de frente, dorada para girar, roja a tu espalda](https://campfire.techmarc.es/curseforge/trailwise-flecha-es.gif)
