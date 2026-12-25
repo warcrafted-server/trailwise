@@ -351,8 +351,10 @@ local function update(_, elapsed)
         if NS.Arrow then NS.Arrow:Update(elapsed) end
         if NS.Mini then NS.Mini:Update(elapsed) end
         if NS.Points then NS.Points:Update(elapsed) end
+    elseif NS.Arrow and NS.Arrow:Leaving() then
+        NS.Arrow:Update(elapsed)
     end
-    if not goal and not queue[1] and not (NS.Survey and NS.Survey:Busy()) then driver:Hide() end
+    if not goal and not queue[1] and not (NS.Arrow and NS.Arrow:Leaving()) and not (NS.Survey and NS.Survey:Busy()) then driver:Hide() end
     wait, retry = wait + elapsed, retry + elapsed
     if wait < TICK then return end
     wait = 0
@@ -426,7 +428,7 @@ function Guide:Stop(owner)
     if after then return self:Follow(after[1], after[2], after[3], after[4]) end
     if NS.Arrow then NS.Arrow:Update(0) end
     if NS.Mini then NS.Mini:Update(1) end
-    if not queue[1] then driver:Hide() end
+    if not queue[1] and not (NS.Arrow and NS.Arrow:Leaving()) then driver:Hide() end
     if owner ~= "points" and NS.Points then NS.Points:Resume() end
 end
 

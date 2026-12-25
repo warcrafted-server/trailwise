@@ -4,7 +4,7 @@ An addon exclusive to **WoW Forever** that walks you from place to place over th
 
 ## What it does
 
-- **An arrow** to the next turn of the path, not straight at the destination, with the walking distance.
+- **An arrow** to the next turn of the path, not straight at the destination, with the walking distance and the time to get there.
 - **The path drawn** on the world map and the minimap.
 - **It adapts** when you wander off: it never sends you back to rejoin the line.
 - **Waypoints** with `/way` or Alt+click on the map. They are kept between sessions.

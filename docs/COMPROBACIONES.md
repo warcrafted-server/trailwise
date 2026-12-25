@@ -23,17 +23,25 @@ Con Uniframe:
 - [x] En Ventormenta el camino va por las calles hasta Mathias Shaw (visto por el usuario desde Uniframe el 2026-12-25).
 - Copia pública sin Uniframe: no probada en el juego, por decisión del usuario; el trayecto se simuló con las opciones del addon suelto.
 
-## Previsto para 0.4.0 y 0.6.0
+## 0.2.0
+
+- [ ] El camino sale redondeado y con borde en el mapa del mundo y en el minimapa.
+- [ ] Los puntos llevan la marca del juego: dorada la actual, de bronce las demás; se iluminan con el ratón encima.
+- [ ] Bajo la flecha salen la distancia y el tiempo, y el tiempo cambia al ir montado.
+- [ ] Al llegar a un punto sale «Has llegado» y la flecha se desvanece sola; al marcar otro, vuelve.
+- [ ] El fondo de los textos se ve suave, sin un recuadro.
+
+## Previsto para 0.5.0 y 0.7.0
 
 Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
 
-- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.4.0).
-- [x] Para volver propone el vuelo (0.4.0).
-- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.4.0).
-- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.4.0). Sin ver con la Horda, a Cima del Trueno.
-- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.6.0).
+- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.5.0).
+- [x] Para volver propone el vuelo (0.5.0).
+- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.5.0).
+- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.5.0). Sin ver con la Horda, a Cima del Trueno.
+- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.7.0).
 
-## Previsto para 0.2.0
+## Previsto para 0.3.0
 
 Con Trailwise y Uniframe activos (así está disponible lo que aún no se ha estrenado):
 

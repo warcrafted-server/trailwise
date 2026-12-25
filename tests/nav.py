@@ -53,7 +53,7 @@ def runtime(ready=True, before=""):
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
-    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Panel"):
+    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:
@@ -71,7 +71,7 @@ def interface():
         local a=TomTom:AddWaypoint(9,0.1,0,{title="a",crazy=true})
         driver.f(driver,0.3)
         assert(N:Next()[1]==100 and N.title=="a","sin datos va en línea recta")
-        assert(TrailwiseArrow.on and TrailwiseArrow.lines[3].text=="91 m" and TrailwiseArrow.lines[1].text=="a",tostring(TrailwiseArrow.lines[3].text))
+        assert(TrailwiseArrow.on and TrailwiseArrow.lines[3].text:match("^91 m .+ 15 s$") and TrailwiseArrow.lines[1].text=="a",tostring(TrailwiseArrow.lines[3].text))
         local b=TomTom:AddWaypoint(9,0.2,0,{title="b",crazy=true})
         assert(N.title=="b") TomTom:RemoveWaypoint(b) assert(seen[b] and N.title=="a")
         N:Follow(7,0,50,{owner="route",title="ruta"}) assert(N.title=="ruta")
@@ -98,6 +98,27 @@ def interface():
         MADE={} local make=CreateFrame CreateFrame=function(...) local f=make(...) MADE[#MADE+1]=f return f end
         NS.Map:Update() assert(#MADE==3 and MADE[2].uid.title=="a" and MADE[3].uid.title=="b",#MADE)
         N.integrated=true NS.Map:Update() assert(MADE[1].on==false) N.integrated=nil CreateFrame=make
+        SlashCmdList.TRAILWISE("clear")
+        -- Los giros se redondean sin mover los extremos ni salirse de la esquina.
+        do
+            local ox,oy={},{} local n=NS.Line.Curve({0,100,100},{0,0,100},3,10,ox,oy)
+            assert(n>5 and ox[1]==0 and oy[1]==0 and ox[n]==100 and oy[n]==100)
+            for i=2,n do
+                assert(ox[i]>=ox[i-1] and oy[i]>=oy[i-1] and ox[i]<=100 and oy[i]>=0)
+                assert(i==2 or i==n or math.abs(ox[i]-100)<=10 and oy[i]<=10,"la curva no pasa del radio")
+            end
+            assert(NS.Line.Curve({0,50,100},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({0,0,5},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({4},{4},1,10,ox,oy)==1)
+            n=NS.Line.Curve({0,10,0},{0,0,0},3,10,ox,oy) for i=1,n do assert(ox[i]==ox[i] and ox[i]>=0 and ox[i]<=10,"media vuelta") end
+        end
+        -- Al llegar se dice, y se apaga solo; si queda otro punto se sigue sin despedida.
+        POS[1],POS[2],POS[3]=0,0,7
+        TomTom:AddWaypoint(9,0.1,0,{title="lejos",crazy=true}) TomTom:AddWaypoint(9,0.005,0,{title="cerca",crazy=true})
+        driver.f(driver,0.6) assert(N.title=="lejos") driver.f(driver,0.3) assert(TrailwiseArrow.lines[1].text=="lejos")
+        SlashCmdList.TRAILWISE("clear") driver.f(driver,0.3) assert(not TrailwiseArrow.on,"quitarlo no es llegar")
+        TomTom:AddWaypoint(9,0.005,0,{title="cerca",crazy=true}) driver.f(driver,0.6) driver.f(driver,0.3)
+        assert(not N:Next() and TrailwiseArrow.on and TrailwiseArrow.lines[1].text=="cerca" and TrailwiseArrow.lines[2].text=="Has llegado" and TrailwiseArrow.art.on==false)
+        assert(driver.on,"el reloj sigue hasta despedirse") for _=1,12 do driver.f(driver,0.3) end assert(not TrailwiseArrow.on and driver.on==false)
+        TomTom:AddWaypoint(9,0.1,0,{title="otro",crazy=true}) driver.f(driver,0.3) assert(TrailwiseArrow.on and TrailwiseArrow.art.on and not TrailwiseArrow.done.on)
         SlashCmdList.TRAILWISE("clear")
         local x,y,n=NS.Points.Parse("45,2 61.8 Mi sitio") assert(x==0.452 and y==0.618 and n=="Mi sitio")
         x,y=NS.Points.Parse("45, 61") assert(x==0.45 and y==0.61)

@@ -11,6 +11,8 @@ local CELLS, SHEET, CELL = 100, 1024, 102
 local SMOOTH = 10
 
 local frame, heading, shown, facing = nil, nil, nil, 0
+local pace = 7          -- yardas por segundo corriendo; en combate el dato puede venir oculto y vale el último
+local FAREWELL = 3      -- segundos que se ve «Has llegado»
 
 local function savePlace(self)
     self:StopMovingOrSizing()
@@ -50,6 +52,16 @@ local function build()
     frame.glow = frame:CreateTexture(nil, "OVERLAY")
     frame.glow:SetAllPoints()
     frame.glow:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\ArrowGlow")
+    frame.done = frame:CreateTexture(nil, "ARTWORK")
+    frame.done:SetPoint("CENTER")
+    frame.done:SetSize(56, 56)
+    frame.done:SetAtlas("common-icon-checkmark")
+    frame.done:Hide()
+    -- Mancha oscura detrás del texto, para leerlo también sobre la nieve o el cielo.
+    frame.shade = frame:CreateTexture(nil, "BACKGROUND")
+    frame.shade:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\Shade")
+    frame.shade:SetVertexColor(0, 0, 0, 0.6)
+    frame.shade:SetPoint("TOP", frame, "BOTTOM", 0, 14)
     -- Nombre, objetivo y distancia.
     frame.lines = {}
     for index, font in ipairs({ "GameFontNormal", "GameFontHighlight", "GameFontHighlightSmall" }) do
@@ -64,6 +76,7 @@ end
 -- Las líneas vacías o apagadas no dejan hueco.
 local function write(texts)
     local above
+    local wide, tall = 0, 0
     for index, line in ipairs(frame.lines) do
         local text = texts[index] or ""
         line:SetText(text)
@@ -72,8 +85,19 @@ local function write(texts)
         if text ~= "" then
             if above then line:SetPoint("TOP", above, "BOTTOM", 0, -2) else line:SetPoint("TOP", frame, "BOTTOM", 0, 2) end
             above = line
+            wide, tall = math.max(wide, line:GetStringWidth() or 0), tall + (line:GetStringHeight() or 0) + 2
         end
     end
+    frame.shade:SetShown(tall > 0)
+    frame.shade:SetSize(math.min(wide, 300) + 90, tall + 30)
+end
+
+local function timeText(yards)
+    local _, run = GetUnitSpeed("player")
+    if not NS.Secret(run) and run and run > 0 then pace = run end
+    local seconds = yards / pace
+    if seconds >= 57.5 then return string.format("%d min", floor(seconds / 60 + 0.5)) end
+    return string.format("%d s", math.max(5, floor(seconds / 5 + 0.5) * 5))
 end
 
 local function distanceText(yards)
@@ -95,14 +119,38 @@ local function paint(angle)
     end
 end
 
+-- Se ha llegado a un punto: se dice un momento antes de que la flecha desaparezca.
+function Arrow:Arrive(title) self.bye, self.farewell = FAREWELL, title end
+
+function Arrow:Leaving() return self.bye ~= nil end
+
+function Arrow:Leave(elapsed)
+    if not self.bye then return false end
+    if self.bye == FAREWELL then
+        if not frame then build() self:Apply() end
+        frame.art:Hide()
+        frame.glow:Hide()
+        frame.done:Show()
+        write({ self.farewell or T("Destino", "Destination"), T("Has llegado", "You have arrived") })
+        frame:Show()
+        self.still = "bye"      -- con el próximo destino se vuelve a poner la flecha
+    end
+    self.bye = self.bye - elapsed
+    frame:SetAlpha(Nav:Get("arrowAlpha") / 100 * math.max(0, math.min(1, self.bye)))
+    if self.bye <= 0 then self.bye = nil end
+    return self.bye ~= nil
+end
+
 function Arrow:Update(elapsed)
+    if Nav.owner then self.bye = nil end      -- queda otro destino: se sigue sin despedida
     local inside, casting = Nav:Inside(), Nav:Casting()
     local still = inside or casting
     local me = Nav:Here()
     local point = Nav:Get("arrow") and (still and { me.x, me.y } or Nav:Aim())
     if not point or not me then
-        if frame and frame:IsShown() then frame:Hide() end
         heading = nil
+        if Nav:Get("arrow") and self:Leave(elapsed) then return end
+        if frame and frame:IsShown() then frame:Hide() end
         return
     end
     if not frame then
@@ -112,6 +160,8 @@ function Arrow:Update(elapsed)
     -- En la zona de trabajo, o con un hechizo por lanzar, no hay hacia dónde apuntar: solo se dice qué hay que hacer.
     if still ~= self.still then
         self.still, self.wait, heading = still, 1, nil
+        frame.done:Hide()
+        self:Apply()
         frame.art:SetShown(not still)
         frame.glow:SetShown(not still)
     end
@@ -136,8 +186,12 @@ function Arrow:Update(elapsed)
             detail, flying = ahead < 4 and T("Baja aquí: %s", "Drop down here: %s"):format(distanceText(fall))
                 or T("Baja %s dentro de %s", "Drop %s in %s"):format(distanceText(fall), distanceText(ahead)), true
         end
+        local far = Nav:Walk() or 0
+        local measure = {}
+        if Nav:Get("arrowDistance") then measure[1] = distanceText(far) end
+        if Nav:Get("arrowTime") and not UnitOnTaxi("player") then measure[#measure + 1] = timeText(far) end
         write({ Nav:Get("arrowText") and title or "", (Nav:Get("arrowGoal") or flying) and detail or "",
-            Nav:Get("arrowDistance") and (inside and T("En la zona", "In the area") or casting and "" or distanceText(Nav:Walk() or 0)) or "" })
+            inside and Nav:Get("arrowDistance") and T("En la zona", "In the area") or still and "" or table.concat(measure, "  ·  ") })
     end
     if not frame:IsShown() then frame:Show() end
 end

@@ -199,7 +199,10 @@ function Points:Update(elapsed)
     arrived = 0
     local me = Nav:Here()
     if self:Leading() and me and lead.instance == me.map
-        and math.sqrt((lead.north - me.x) ^ 2 + (lead.west - me.y) ^ 2) < ARRIVE then API:RemoveWaypoint(lead) end
+        and math.sqrt((lead.north - me.x) ^ 2 + (lead.west - me.y) ^ 2) < ARRIVE then
+        NS.Arrow:Arrive(lead.title)
+        API:RemoveWaypoint(lead)
+    end
 end
 
 -- Con TomTom instalado, los puntos son suyos: Trailwise lleva por el terreno al que señale su flecha. Se sigue una copia

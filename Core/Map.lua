@@ -7,13 +7,15 @@ NS.Map = Map
 
 local T = NS.T
 local Nav = _G.Trailwise
+local Line = NS.Line
 local abs = math.abs
 local EVERY = 0.1
-local PIN, SHADOW, LINE = 16, 6, 3
+local PIN, LINE, EDGE, RADIUS = 28, 4, 3, 9
 local BEND = 4         -- los giros a menos yardas del anterior no se aprecian en el mapa
 
 local layer
 local lines, pins, signature, wait = {}, {}, nil, 0
+local X, Y, CX, CY = {}, {}, {}, {}      -- el tramo que se está dibujando, y ya redondeado
 local corners = {}      -- mapa = { continente, norte, oeste, norte de abajo, oeste de la derecha }, o false
 
 local function openMap()
@@ -40,16 +42,6 @@ function Map.Place(map, instance, north, west)
     return (west - c[3]) / (c[5] - c[3]), (north - c[2]) / (c[4] - c[2])
 end
 
-local function segment(index)
-    local pair = lines[index]
-    if not pair then
-        pair = { layer:CreateLine(nil, "BACKGROUND"), layer:CreateLine(nil, "ARTWORK") }
-        pair[1]:SetColorTexture(0.05, 0.03, 0.01, 0.75)
-        lines[index] = pair
-    end
-    return pair
-end
-
 local function pin(index)
     local frame = pins[index]
     if frame then return frame end
@@ -57,13 +49,11 @@ local function pin(index)
     frame:SetSize(PIN, PIN)
     frame:SetFrameLevel(layer:GetFrameLevel() + 10)
     frame:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    for part = 1, 2 do
-        local t = frame:CreateTexture(nil, part == 1 and "BACKGROUND" or "ARTWORK")
-        t:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
-        t:SetPoint("CENTER", frame, "CENTER", 0, 0)
-        t:SetSize(PIN - (part - 1) * 4, PIN - (part - 1) * 4)
-        if part == 1 then t:SetVertexColor(0.08, 0.05, 0.02) else frame.fill = t end
-    end
+    frame.art = frame:CreateTexture(nil, "ARTWORK")
+    frame.art:SetAllPoints()
+    local glow = frame:CreateTexture(nil, "HIGHLIGHT")
+    glow:SetAllPoints()
+    if glow.SetAtlas then glow:SetAtlas("Waypoint-MapPin-Highlight") end
     frame:SetScript("OnClick", function(self, mouse)
         if mouse == "RightButton" then NS.Points.API:RemoveWaypoint(self.uid) else NS.Points.API:SetCrazyArrow(self.uid) end
     end)
@@ -82,26 +72,30 @@ end
 local function draw(where, width, height, scale)
     local size = Nav:Get("mapSize") / 100 / scale
     local used, shown = 0, 0
-    local px, py
-    local function go(x, y, fly)
-        if px then
+    -- Se junta cada tramo a pie o volando y se dibuja de una vez, con los giros redondeados.
+    local count, flying = 0, nil
+    local function flush()
+        local n = Line.Curve(X, Y, count, RADIUS * size, CX, CY)
+        for i = 2, n do
             used = used + 1
-            local pair = segment(used)
-            if fly then pair[2]:SetColorTexture(0.45, 0.8, 1, 0.85) else pair[2]:SetColorTexture(1, 0.82, 0, 0.9) end
-            for part, one in ipairs(pair) do
-                one:SetThickness((part == 1 and SHADOW or LINE) * size)
-                one:SetStartPoint("TOPLEFT", layer, px * width, -py * height)
-                one:SetEndPoint("TOPLEFT", layer, x * width, -y * height)
-                one:Show()
-            end
+            lines[used] = lines[used] or Line.New(layer)
+            Line.Draw(lines[used], layer, "TOPLEFT", CX[i - 1], CY[i - 1], CX[i], CY[i], LINE * size, EDGE * size, flying and Line.SKY or Line.GOLD)
         end
-        px, py = x, y
+    end
+    local function go(x, y, fly)
+        fly = fly and true or false
+        if count > 1 and fly ~= flying then
+            flush()
+            X[1], Y[1], count = X[count], Y[count], 1
+        end
+        flying, count = fly, count + 1
+        X[count], Y[count] = x * width, -y * height
     end
     local me, points, at = Nav:Here(), Nav:Path()
     if me and points then
         local seen = { me.x, me.y }
         local x, y = where(me.map, me.x, me.y)
-        if x then px, py = x, y end
+        if x then go(x, y) end
         for i = at, #points do
             local p = points[i]
             if i == #points or p.fly or points[i + 1].fly or abs(p[1] - seen[1]) + abs(p[2] - seen[2]) > BEND then
@@ -110,6 +104,7 @@ local function draw(where, width, height, scale)
                 if x then go(x, y, p.fly) end
             end
         end
+        flush()
     end
     for _, uid in ipairs(NS.Points:List()) do
         local x, y = where(uid.instance, uid.north, uid.west)
@@ -117,14 +112,14 @@ local function draw(where, width, height, scale)
             shown = shown + 1
             local frame = pin(shown)
             frame.uid = uid
-            if NS.Points:Leads(uid) then frame.fill:SetVertexColor(1, 0.82, 0) else frame.fill:SetVertexColor(0.85, 0.72, 0.5) end
+            Line.Pin(frame.art, NS.Points:Leads(uid))
             frame:SetScale(size)
             frame:ClearAllPoints()
             frame:SetPoint("CENTER", layer, "TOPLEFT", x * width / size, -y * height / size)
             frame:Show()
         end
     end
-    for i = used + 1, #lines do for _, one in ipairs(lines[i]) do one:Hide() end end
+    for i = used + 1, #lines do Line.Hide(lines[i]) end
     for i = shown + 1, #pins do pins[i]:Hide() end
 end
 

@@ -6,6 +6,6 @@
 ## Notes-esES: Datos del terreno para Trailwise. Se cargan solo al necesitarlos.
 ## Notes-esMX: Datos del terreno para Trailwise. Se cargan solo al necesitarlos.
 ## Author: WarCrafted
-## Version: 0.1.1
+## Version: 0.2.0
 ## LoadOnDemand: 1
 Data.lua

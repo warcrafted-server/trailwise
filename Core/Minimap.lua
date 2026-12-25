@@ -5,12 +5,15 @@ local Mini = {}
 NS.Mini = Mini
 
 local Nav = _G.Trailwise
+local Line = NS.Line
 local sqrt, abs, max, min, sin, cos = math.sqrt, math.abs, math.max, math.min, math.sin, math.cos
 local EDGE = 3
+local RADIUS = 7        -- de las curvas
 
 local layer
 local lines, used, wait = {}, 0, 0
 local dots, shownDots = {}, 0
+local X, Y, CX, CY = {}, {}, {}, {}      -- el tramo que se está dibujando, y ya redondeado
 
 -- Parte del segmento que cae dentro del círculo o del cuadrado de lado 2r centrado en el origen.
 function Mini.Clip(x1, y1, x2, y2, r, square)
@@ -39,47 +42,29 @@ end
 
 local function line(x1, y1, x2, y2, width, alpha)
     used = used + 1
-    local pair = lines[used]
-    if not pair then
-        pair = { layer:CreateLine(nil, "BACKGROUND"), layer:CreateLine(nil, "ARTWORK") }
-        pair[1]:SetColorTexture(0.05, 0.03, 0.01, 0.7)
-        pair[2]:SetColorTexture(1, 0.82, 0, 0.95)
-        lines[used] = pair
-    end
-    pair[1]:SetAlpha(alpha or 1)
-    pair[2]:SetAlpha(alpha or 1)
-    for index, one in ipairs(pair) do
-        one:SetThickness(index == 1 and width + 2 or width)
-        one:SetStartPoint("CENTER", layer, x1, y1)
-        one:SetEndPoint("CENTER", layer, x2, y2)
-        one:Show()
-    end
+    lines[used] = lines[used] or Line.New(layer)
+    Line.Draw(lines[used], layer, "CENTER", x1, y1, x2, y2, width, 2.5, Line.GOLD, alpha)
 end
 
 -- Parada: la actual en dorado y las siguientes más apagadas.
 local function mark(index, x, y)
-    local pair = dots[index]
-    if not pair then
-        pair = CreateFrame("Frame", nil, layer)
-        pair:SetSize(11, 11)
-        for part = 1, 2 do
-            local t = pair:CreateTexture(nil, part == 1 and "BACKGROUND" or "ARTWORK")
-            t:SetTexture("Interface\\CharacterFrame\\TempPortraitAlphaMask")
-            t:SetPoint("CENTER", pair, "CENTER", 0, 0)
-            t:SetSize(part == 1 and 11 or 8, part == 1 and 11 or 8)
-            if part == 1 then t:SetVertexColor(0.08, 0.05, 0.02) elseif index == 1 then t:SetVertexColor(1, 0.82, 0) else t:SetVertexColor(0.85, 0.72, 0.5) end
-        end
-        dots[index] = pair
+    local dot = dots[index]
+    if not dot then
+        dot = CreateFrame("Frame", nil, layer)
+        dot:SetSize(index == 1 and 18 or 14, index == 1 and 18 or 14)
+        local art = dot:CreateTexture(nil, "ARTWORK")
+        art:SetAllPoints()
+        Line.Pin(art, index == 1)
+        dots[index] = dot
     end
-    pair:ClearAllPoints()
-    pair:SetPoint("CENTER", layer, "CENTER", x, y)
-    pair:Show()
+    dot:ClearAllPoints()
+    dot:SetPoint("CENTER", layer, "CENTER", x, y)
+    dot:Show()
 end
 
 local function finish(from)
     for index = from + 1, #lines do
-        lines[index][1]:Hide()
-        lines[index][2]:Hide()
+        Line.Hide(lines[index])
     end
 end
 
@@ -127,15 +112,21 @@ function Mini:Update(elapsed)
     end
     -- Dibuja un tramo a continuación del anterior y dice si sigue teniendo sentido continuar.
     local function follow(list, from, zoned)
+        local count = 1
+        X[1], Y[1] = px, py
         for i = from, #list do
-            if list[i].fly then left = true return end
-            local x, y = spot(list[i])
-            local x1, y1, x2, y2 = Mini.Clip(px, py, x, y, r, square)
-            if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth")) end
-            px, py = x, y
+            if list[i].fly then left = true break end
+            count = count + 1
+            X[count], Y[count] = spot(list[i])
             -- Muy fuera ya no vuelve a verse nada que ayude.
-            if x * x + y * y > r * r * 9 then left = true return end
+            if X[count] * X[count] + Y[count] * Y[count] > r * r * 9 then left = true break end
         end
+        px, py = X[count], Y[count]
+        for i = 2, Line.Curve(X, Y, count, RADIUS, CX, CY) do
+            local x1, y1, x2, y2 = Mini.Clip(CX[i - 1], CY[i - 1], CX[i], CY[i], r, square)
+            if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth")) end
+        end
+        if left then return end
         if zoned then return end
         if square and max(abs(px), abs(py)) < r or not square and px * px + py * py < r * r then
             shownDots = shownDots + 1

@@ -27,6 +27,7 @@ local ROWS = {
     { "arrowText", T("Bajo la flecha: destino", "Below the arrow: destination") },
     { "arrowGoal", T("Bajo la flecha: qué hacer", "Below the arrow: what to do") },
     { "arrowDistance", T("Bajo la flecha: distancia", "Below the arrow: distance") },
+    { "arrowTime", T("Bajo la flecha: lo que tardarás", "Below the arrow: time to get there"), T("A pie o montado, según a qué velocidad vayas.", "On foot or mounted, at the speed you are going.") },
     { "arrowMetric", T("Distancia en metros", "Distance in meters") },
     { T("Mapas", "Maps") },
     { "minimap", T("Dibujar el camino en el minimapa", "Draw the path on the minimap") },

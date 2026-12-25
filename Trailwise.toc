@@ -4,7 +4,7 @@
 ## Notes-esES: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
 ## Notes-esMX: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
 ## Author: WarCrafted
-## Version: 0.1.1
+## Version: 0.2.0
 ## X-Curse-Project-ID: 1901995
 ## X-Website: https://github.com/warcrafted-server/trailwise
 ## OptionalDeps: TomTom, OpenMap, Questie
@@ -23,6 +23,7 @@ Core/Risk.lua
 Core/Guide.lua
 Core/Options.lua
 Core/Survey.lua
+Core/Line.lua
 Core/Arrow.lua
 Core/Minimap.lua
 Core/Points.lua

@@ -4,7 +4,7 @@ Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por e
 
 ## Qué hace
 
-- **Flecha** hacia el siguiente giro del camino, no hacia el destino en línea recta, con la distancia andando.
+- **Flecha** hacia el siguiente giro del camino, no hacia el destino en línea recta, con la distancia andando y lo que tardarás.
 - **Camino dibujado** en el mapa del mundo y en el minimapa.
 - **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
 - **Puntos** con `/way` o con Alt+clic en el mapa. Se conservan al salir del juego.
