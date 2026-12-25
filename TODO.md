@@ -2,9 +2,8 @@
 
 ## Antes de publicar la 0.1.0
 
-- [ ] Licencia (con la autorización del usuario) y revisión del material de terceros.
 - [ ] Acabar de probarla en el juego: con Questie y con TomTom (`docs/COMPROBACIONES.md`).
-- [ ] Capturas del mapa y de las opciones, proyecto en CurseForge y clave (`docs/CURSEFORGE.md`).
+- [ ] Proyecto en CurseForge y clave (`docs/CURSEFORGE.md`).
 
 ## Después
 

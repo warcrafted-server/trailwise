@@ -8,7 +8,7 @@
 | Juego / tipo | World of Warcraft → Addons |
 | Categorías | Map & Minimap (principal), Quests & Leveling |
 | Versión de juego | WoW Forever 1.60.1 (Interface 16001) |
-| Licencia | Pendiente de decidir |
+| Licencia | «Other» → WNCL-TP-1.0, https://github.com/warcrafted-server/trailwise/blob/master/LICENSE |
 | Código e incidencias | https://github.com/warcrafted-server/trailwise y `/issues` |
 | Project ID | Pendiente (al crear el proyecto) |
 
@@ -52,10 +52,9 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 
 | Archivo | Qué enseña | Estado |
 |---|---|---|
-| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El mapa con un camino que rodea una montaña | Falta: con Trailwise solo, sin paradas numeradas de Uniframe |
+| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El camino en el mapa, de las puertas de Ventormenta al bosque | Hecha |
 | `docs/img/trailwise-0.1.0-flecha.png` | La flecha: verde de frente, dorada de lado y roja a la espalda | Hecha |
 | `docs/img/trailwise-0.1.0-minimapa.png` | El camino en el minimapa | Hecha |
-| `docs/img/trailwise-0.1.0-opciones.png` | La página de opciones | Falta |
 
 ## Primera subida
 
@@ -71,7 +70,7 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 |---|---|
 | Textos en los dos idiomas | Hechos |
 | Logo e icono | Hechos (imagen del usuario, `tools/preparar_icono.py`) |
-| Licencia | Propuesta; espera autorización |
-| Capturas | Dos hechas; faltan el mapa y las opciones |
+| Licencia | Aplicada: WNCL-TP-1.0 |
+| Capturas | Hechas |
 | Project ID y clave | Esperan al usuario |
 | Prueba en el juego | Hecha; falta con Questie y con TomTom |

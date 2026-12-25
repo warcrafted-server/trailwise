@@ -50,6 +50,17 @@ How it works and how the maps are generated: [docs/DATOS.md](docs/DATOS.md) (Spa
 
 See the [CHANGELOG](CHANGELOG.md).
 
-## License
+## Credits and license
 
-All rights reserved.
+**Trailwise** is developed and maintained by **WarCrafted**.
+Copyright (C) 2026 WarCrafted.
+
+Licensed under [WNCL-TP-1.0](LICENSE): free to use, study, modify and share for non-commercial purposes. Selling or any commercial use requires written permission. It covers only original material; third-party components keep their own licenses.
+
+Copies and forks must keep this attribution and link to https://github.com/warcrafted-server/trailwise.
+
+### Third-party material
+
+The maps (`Maps/`) are computed from the terrain of World of Warcraft, and place names come from the game: World of Warcraft data (c) Blizzard Entertainment. This project is not affiliated with Blizzard.
+
+It contains no code from other addons. The tools that generate the maps use npm libraries (`recast-navigation` and `@rhyster/wow-casc-dbc`, both MIT) that are not included here.
