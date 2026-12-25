@@ -10,6 +10,11 @@ local category
 
 local function help() NS.OpenWeb("Trailwise", "trailwise") end
 
+local BLUE = T("Los tramos volando van siempre en azul.", "Flights are always blue.")
+local FAINT = T("Cuanto más baja, más transparente.", "The lower, the more transparent.")
+local COLORS = { { "gold", T("Dorado", "Gold") }, { "white", T("Blanco", "White") }, { "green", T("Verde", "Green") }, { "orange", T("Naranja", "Orange") },
+    { "red", T("Rojo", "Red") }, { "pink", T("Rosa", "Pink") }, { "purple", T("Morado", "Purple") } }
+
 local ROWS = {
     { T("Ayuda", "Help") },
     { "help", T("Guía con imágenes y más addons", "Illustrated guide and more addons"), T("Te da la dirección de nuestra web para abrirla en tu navegador.", "Gives you the address of our website to open in your browser."),
@@ -35,15 +40,16 @@ local ROWS = {
     { "arrowDistance", T("Bajo la flecha: distancia", "Below the arrow: distance") },
     { "arrowTime", T("Bajo la flecha: lo que tardarás", "Below the arrow: time to get there"), T("A pie o montado, según a qué velocidad vayas.", "On foot or mounted, at the speed you are going.") },
     { "arrowMetric", T("Distancia en metros", "Distance in meters") },
-    { T("Mapas", "Maps") },
-    { "pathColor", T("Color del camino", "Path color"), T("En el minimapa y en el mapa del mundo. Los tramos volando van siempre en azul.", "On the minimap and the world map. Flights are always blue."),
-        choices = { { "gold", T("Dorado", "Gold") }, { "white", T("Blanco", "White") }, { "green", T("Verde", "Green") }, { "orange", T("Naranja", "Orange") },
-            { "red", T("Rojo", "Red") }, { "pink", T("Rosa", "Pink") }, { "purple", T("Morado", "Purple") } } },
-    { "pathAlpha", T("Opacidad del camino (%)", "Path opacity (%)"), T("En el minimapa y en el mapa del mundo. Cuanto más baja, más transparente.", "On the minimap and the world map. The lower, the more transparent."), min = 20, max = 100, step = 10 },
+    { T("Minimapa", "Minimap") },
     { "minimap", T("Dibujar el camino en el minimapa", "Draw the path on the minimap") },
-    { "minimapWidth", T("Grosor de la línea del minimapa", "Minimap line width"), nil, min = 1, max = 8, step = 1 },
+    { "minimapWidth", T("Grosor de la línea", "Line width"), nil, min = 1, max = 8, step = 1 },
+    { "minimapColor", T("Color del camino", "Path color"), BLUE, choices = COLORS },
+    { "minimapAlpha", T("Opacidad del camino (%)", "Path opacity (%)"), FAINT, min = 20, max = 100, step = 10 },
+    { T("Mapa del mundo", "World map") },
     { "map", T("Dibujar el camino en el mapa del mundo", "Draw the path on the world map"), T("Y tus puntos marcados.", "And your waypoints.") },
-    { "mapSize", T("Tamaño en el mapa del mundo (%)", "Size on the world map (%)"), T("Lo gruesa que es la línea del camino y lo grandes que son los puntos en el mapa grande, no en el minimapa. 100 es lo normal.", "How thick the path is and how big the waypoints are on the large map, not on the minimap. 100 is the usual size."), min = 60, max = 180, step = 10 },
+    { "mapSize", T("Tamaño de la línea y los puntos (%)", "Size of the path and waypoints (%)"), T("En el mapa grande, no en el minimapa. 100 es lo normal.", "On the large map, not on the minimap. 100 is the usual size."), min = 60, max = 180, step = 10 },
+    { "mapColor", T("Color del camino", "Path color"), BLUE, choices = COLORS },
+    { "mapAlpha", T("Opacidad del camino (%)", "Path opacity (%)"), FAINT, min = 20, max = 100, step = 10 },
     { "points", T("Alt+clic en el mapa marca un punto", "Alt+click on the map sets a waypoint") },
     { T("Ayudar a completar el mapa", "Help complete the map") },
     { "share", T("Apuntar los sitios de misiones que falten", "Note down missing quest spots"), T("Solo misiones y coordenadas, y se queda en tu ordenador hasta que tú lo compartas. Al desactivarlo se borra lo apuntado.",

@@ -16,9 +16,10 @@ local COLORS = { gold = { 1, 0.84, 0.16 }, white = { 1, 1, 1 }, green = { 0.35, 
 local opacity = 1
 Line.SKY = { 0.45, 0.8, 1 }      -- volando: esa línea no se anda
 
--- Pone el color y la opacidad elegidos; devuelve algo que cambia cuando cambian, para saber si hay que volver a dibujar.
-function Line.Look()
-    local name, alpha = _G.Trailwise:Get("pathColor"), _G.Trailwise:Get("pathAlpha")
+-- Pone el color y la opacidad elegidos para ese sitio («map» o «minimap»); hay que llamarla justo antes de dibujar en él.
+-- Devuelve algo que cambia cuando cambian, para saber si toca volver a dibujar.
+function Line.Look(where)
+    local name, alpha = _G.Trailwise:Get(where .. "Color"), _G.Trailwise:Get(where .. "Alpha")
     local color = COLORS[name] or COLORS.gold
     Line.GOLD[1], Line.GOLD[2], Line.GOLD[3], opacity = color[1], color[2], color[3], alpha / 100
     return name .. alpha

@@ -43,6 +43,10 @@ function Button:Items()
     return items
 end
 
+-- Para quien ponga su propio icono (Uniframe): el menú y el botón que haya.
+function Nav:OpenMenu(owner) Button:Menu(owner) end
+function Nav:MinimapButton() return button end
+
 function Button:Menu(owner)
     local menu = _G.MenuUtil
     if type(menu) ~= "table" or not menu.CreateContextMenu then return NS.Panel:Open() end

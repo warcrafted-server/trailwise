@@ -5,7 +5,7 @@ local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowTime = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
     spells = true, deadly = true,
-    corpse = true, map = true, mapSize = 100, pathColor = "gold", pathAlpha = 100, share = true, shareNotice = true, button = true,
+    corpse = true, map = true, mapSize = 100, mapColor = "gold", mapAlpha = 100, minimapColor = "gold", minimapAlpha = 100, share = true, shareNotice = true, button = true,
 }
 local overrides = {}
 
