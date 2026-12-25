@@ -6,9 +6,9 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 |---|---|---|---|
 | 0.1.0 | Flecha, camino por el terreno, mapa, minimapa y puntos | sí | 2026-12-25 |
 | 0.2.0 (prevista) | Vuelos, barcos, zepelines, tranvía y ascensores | | |
-| 0.3.0 (prevista) | Recorrido por varios puntos: 1 → 2 → 3 | | |
+| 0.3.0 (prevista) | Recorrido por varios puntos: 1 → 2 → 3; hechizo del druida a Claro de la Luna y su vuelo de vuelta | | |
 | 0.4.0 (prevista) | Guía hasta el cuerpo al morir | | |
-| 0.5.0 (prevista) | Por dónde ir, según el peligro de la zona | | |
+| 0.5.0 (prevista) | Por dónde ir, según el peligro de la zona; no cruzar zonas mortales y aviso si no hay otro paso | | |
 | 0.6.0 (prevista) | Esquivar enemigos | | |
 | 0.7.0 (prevista) | Bajadas sin daño y memoria de atascos | | |
 | 0.8.0 (prevista) | Los demás idiomas del cliente | | |

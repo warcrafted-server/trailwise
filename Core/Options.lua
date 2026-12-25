@@ -4,6 +4,7 @@ local Nav = _G.Trailwise
 local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
+    spells = true, deadly = true,
     corpse = true, map = true, mapSize = 100,
 }
 local overrides = {}
@@ -12,8 +13,9 @@ local overrides = {}
 -- lleva el navegador, está todo disponible.
 local LATER = {
     flights = false, links = false,                             -- 0.2.0
+    spells = false,                                             -- 0.3.0
     corpse = false,                                             -- 0.4.0
-    roads = "always", roadsMargin = 0,                          -- 0.5.0
+    roads = "always", roadsMargin = 0, deadly = false,          -- 0.5.0
     camps = false,                                              -- 0.6.0
     falls = false, snags = false,                               -- 0.7.0
 }
@@ -36,7 +38,8 @@ end
 function Nav:Default(key) return defaults[key] end
 
 -- Tras cambiar una opción: lo que ya estaba trazado o pintado puede no valer.
-local TRACED = { roads = true, roadsMargin = true, flights = true, camps = true, falls = true, links = true, snags = true }
+local TRACED = { roads = true, roadsMargin = true, flights = true, camps = true, falls = true, links = true, snags = true,
+    spells = true, deadly = true }
 function Nav:Changed(key)
     if TRACED[key] then self:Forget() end
     if NS.Arrow then NS.Arrow:Apply() end

@@ -8,6 +8,8 @@ local ROUGH = 2.5       -- lo más que cuesta el campo a través frente al camin
 -- Diferencia con el límite: por debajo de SAFE los bichos ni atacan; desde RISKY se prefiere el camino del todo, y desde
 -- AVOID se huye además del sitio, sobre todo fuera del camino.
 local SAFE, RISKY, AVOID = -8, -3, 3
+-- Desde DEADLY no se sobrevive: solo se cruza si no hay otra manera de llegar, y se avisa.
+local DEADLY, DREAD, WORST = 10, 0.5, 12
 local TOWN, SHUN = 160, 4
 
 local SWIM = 4.72       -- yardas por segundo nadando
@@ -54,9 +56,11 @@ function Risk:Profile(M)
     local camps = mode ~= "short" and _G.Trailwise:Get("camps") and NS.Camps:Get(M.id, own) or nil
     local snags = _G.Trailwise:Get("snags") and NS.Snags:On(M.id) or nil
     local key = string.format("%s:%s:%.1f:%s:%s", mode, mode == "danger" and limit or "", swim, camps and NS.Camps.version or "", snags and snags.version or "") .. tostring(_G.Trailwise:Get("falls"))
+    local deadly = mode ~= "short" and _G.Trailwise:Get("deadly") and limit + DEADLY or nil
+    key = key .. (deadly or "")
     local old = profiles[M.id]
     if old and old.key == key then return old end
-    local P = { key = key, swim = swim, camps = camps, crowd = camps and camps.crowd, snags = snags, falls = _G.Trailwise:Get("falls"), off = {}, mult = {}, shun = mode == "short" and {} or towns(M.id) }
+    local P = { key = key, deadly = deadly, swim = swim, camps = camps, crowd = camps and camps.crowd, snags = snags, falls = _G.Trailwise:Get("falls"), off = {}, mult = {}, shun = mode == "short" and {} or towns(M.id) }
     for level = 0, 255 do
         local off, mult = 1, 1
         if mode == "always" then
@@ -68,8 +72,37 @@ function Risk:Profile(M)
             off = 1 + (ROUGH - 1) * math.max(0, math.min(1, (over - SAFE) / (RISKY - SAFE))) + math.min(1.5, extra * 0.15)
             mult = 1 + math.min(1, extra * 0.08)
         end
+        if deadly and level > deadly then mult = math.min(WORST, mult + (level - deadly) * DREAD) end
         P.off[level], P.mult[level] = off, mult
     end
     profiles[M.id] = P
     return P
+end
+
+-- Nivel más alto de lo que se anda por zona mortal siguiendo unos puntos, hasta el índice stop; nada si no se pisa.
+local SAMPLE, HOME = 50, 250
+-- Los pueblos propios o neutrales son seguros aunque la zona no lo sea.
+local function home(map, x, y)
+    local other = UnitFactionGroup("player") == "Horde" and 1 or 2
+    for _, node in pairs(NS.TaxiNodes) do
+        if node[1] == map and node[4] ~= other and math.abs(node[2] - x) < HOME and math.abs(node[3] - y) < HOME then return true end
+    end
+end
+function Risk:Deadly(map, points, stop)
+    local M = NS.Data.Map(map)
+    local limit = M and M.P and M.P.deadly
+    if not limit then return end
+    local worst, times = 0, 0
+    for i = 2, stop or #points do
+        local a, b = points[i - 1], points[i]
+        local n = b.fly and 0 or math.ceil(math.sqrt((a[1] - b[1]) ^ 2 + (a[2] - b[2]) ^ 2) / SAMPLE)
+        for k = 1, n do
+            local px, py = a[1] + (b[1] - a[1]) * k / n, a[2] + (b[2] - a[2]) * k / n
+            local x, z = NS.Data.ToGrid(px, py)
+            local level = M.level[math.floor(x / 256) * 65536 + math.floor(z / 256)] or 0
+            if level > limit and not home(map, px, py) then worst, times = math.max(worst, level), times + 1 end
+        end
+    end
+    -- Rozar el borde de una zona no cuenta.
+    if times > 2 then return worst end
 end

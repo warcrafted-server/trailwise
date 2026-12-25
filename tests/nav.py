@@ -36,7 +36,7 @@ def runtime(ready=True, before=""):
     lua.execute("""POS={} driver={} WARN={} C_Timer={After=function() end} C_AddOns={LoadAddOn=function() end} C_Minimap={GetViewRadius=function() return 100 end}
         UnitPosition=function() return POS[1],POS[2],0,POS[3] end
         GetUnitSpeed=function() return 7,7 end UnitLevel=function() return LEVEL or 30 end GetLocale=function() return "esES" end UnitFactionGroup=function() return "Alliance" end
-        UnitOnTaxi=function() return FLYING end
+        UnitOnTaxi=function() return FLYING end UnitClass=function() return "x",CLASS or "WARRIOR" end IsPlayerSpell=function(id) return id==SPELL end
         GetPlayerFacing=function() return FACING or 0 end GetCVar=function() return "0" end geterrorhandler=function() return error end
         SlashCmdList={} DEFAULT_CHAT_FRAME={AddMessage=function() end} CreateVector2D=function(x,y) return {x=x,y=y} end
         C_Map={GetBestMapForUnit=function() return 9 end,GetWorldPosFromMapPos=function(_,v) return POS[3],{GetXY=function() return v.x*1000,v.y*1000 end} end}
@@ -150,7 +150,7 @@ def stages():
     """Lo que se estrena en otra versión está apagado para quien instala el addon suelto y encendido al integrarlo."""
     lua = runtime(ready=False)
     lua.execute("""local N=Trailwise
-        assert(N:Get("flights")==false and N:Get("links")==false and N:Get("camps")==false and N:Get("roads")=="always")
+        assert(N:Get("flights")==false and N:Get("links")==false and N:Get("camps")==false and N:Get("roads")=="always" and N:Get("spells")==false and N:Get("deadly")==false)
         TrailwiseDB={flights=true,arrowSize=120} assert(N:Get("flights")==false and N:Get("arrowSize")==120)
         -- Otro addon que solo lo usa: manda en lo que pasa y nada más.
         N:Configure({map=false},true) assert(not N.integrated and N:Get("map")==false and N:Get("arrowSize")==120)
@@ -170,6 +170,40 @@ def stages():
         assert(#heads==2 and heads[1]=="Flecha",heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)""")
     print("ok  estrenos y página de opciones")
+
+
+def spells(lua):
+    """A un nivel bajo no se le manda por una zona mortal; el druida va a Claro de la Luna con su hechizo y vuelve volando."""
+    lua.execute("""local N,shore,glade=Trailwise,{6341,558},{7848,-2216}
+        local function ask(map,from,to)
+            TrailwiseCharDB={taxi={}} NS.Taxi.air=nil N:Stop() N:Forget() POS[1],POS[2],POS[3]=from[1],from[2],map
+            N:Follow(1,to[1],to[2],{title="fin",detail="Entregar"})
+            for k=1,4000 do driver.f(driver,0.05) if N:Path() then break end end
+            local _,text=N:Label() return text
+        end
+        local function cost(from,to)
+            N:Stop() N:Forget() local done N:Survey(1,{from,to},{x=from[1],y=from[2]},function() done=true end)
+            for k=1,20000 do driver.f(driver,0.05) if done then break end end
+            return N:Cost(N.CostKey(from[1],from[2]),N.CostKey(to[1],to[2])),N:Cost(N.CostKey(to[1],to[2]),N.CostKey(from[1],from[2]))
+        end
+        LEVEL=60 local text=ask(1,shore,glade) assert(text=="Entregar",text)
+        LEVEL=15 text=ask(1,shore,glade) assert(text:find("nivel 5%d"),text)
+        local walk=cost(shore,glade)
+        CLASS,SPELL="DRUID",18960
+        text=ask(1,shore,glade) assert(text=="Usa Teletransporte a: Claro de la Luna",text)
+        assert(N:Casting() and not N:Aim() and N:Landing()==nil and N:Remaining()<1500,N:Remaining())
+        assert(TrailwiseArrow.on and TrailwiseArrow.art.on==false)
+        local version=N:Version() for k=1,40 do POS[1]=POS[1]+1 driver.f(driver,0.05) end assert(N:Casting() and N:Version()==version,"moverse un poco no cambia nada")
+        POS[1],POS[2]=7992,-2680 for k=1,200 do driver.f(driver,0.05) end
+        assert(not N:Casting() and N:Aim() and TrailwiseArrow.art.on,"al llegar se sigue andando") local _,after=N:Label() assert(after=="Entregar",after)
+        local go,back=cost(shore,glade) assert(go<2000 and go<walk/10 and back>go,go.." "..back)
+        print("coste a Claro de la Luna: a pie",math.floor(walk),"con el hechizo",math.floor(go),"vuelta",math.floor(back))
+        text=ask(1,glade,shore) assert(text=="Vuelo a Aldea Rut'theran",text)
+        text=ask(1,{7992,-2680},glade) assert(text=="Entregar",text)
+        text=ask(0,{-9462,62},glade) assert(text=="Usa Teletransporte a: Claro de la Luna",text)
+        text=ask(0,{-9462,62},{2690,-430}) assert(text~="Usa Teletransporte a: Claro de la Luna",text)
+        LEVEL,CLASS,SPELL=nil,nil,nil N:Stop() N:Forget()""")
+    print("ok  hechizos y zonas mortales")
 
 
 def main():
@@ -300,6 +334,8 @@ def main():
                 return ready,n,(os.clock()-s)*1000,worst*1000,known,short,N:Cost(nil,N.CostKey(l[2][1],l[2][2])) and true or false,NS.Survey.problem or "" end""")(m, lua.table_from([lua.table_from(p) for p in spots]))
             print(f"costes entre 40 sitios: {got[1]} fotogramas, {got[2]:.0f} ms de trabajo, peor {got[3]:.0f} ms, {got[4]} pares, {got[5]} imposibles {got[7]}")
             bad += not got[0] or got[4] < 1560 or got[5] > 0 or not got[6]
+            if m == 1:
+                spells(lua)
             # Los enlaces fijos se usan aunque el viaje sea corto, y desde otro continente se va al embarque.
             for name, o, d, want in LINKS[m]:
                 got = lua.eval("""function(m,ax,ay,dm,bx,by) TrailwiseCharDB={taxi={}} NS.Taxi.air=nil local N=Trailwise N:Stop() N:Forget() POS[1],POS[2],POS[3]=ax,ay,m

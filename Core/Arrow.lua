@@ -96,9 +96,10 @@ local function paint(angle)
 end
 
 function Arrow:Update(elapsed)
-    local inside = Nav:Inside()
+    local inside, casting = Nav:Inside(), Nav:Casting()
+    local still = inside or casting
     local me = Nav:Here()
-    local point = Nav:Get("arrow") and (inside and { me.x, me.y } or Nav:Aim())
+    local point = Nav:Get("arrow") and (still and { me.x, me.y } or Nav:Aim())
     if not point or not me then
         if frame and frame:IsShown() then frame:Hide() end
         heading = nil
@@ -108,11 +109,11 @@ function Arrow:Update(elapsed)
         build()
         self:Apply()
     end
-    -- En la zona de trabajo no hay hacia dónde apuntar: solo se dice qué hay que hacer.
-    if inside ~= self.inside then
-        self.inside, self.wait, heading = inside, 1, nil
-        frame.art:SetShown(not inside)
-        frame.glow:SetShown(not inside)
+    -- En la zona de trabajo, o con un hechizo por lanzar, no hay hacia dónde apuntar: solo se dice qué hay que hacer.
+    if still ~= self.still then
+        self.still, self.wait, heading = still, 1, nil
+        frame.art:SetShown(not still)
+        frame.glow:SetShown(not still)
     end
     -- Facing crece hacia la izquierda y puede venir oculto en combate: se conserva el último.
     local now = GetPlayerFacing()
@@ -136,7 +137,7 @@ function Arrow:Update(elapsed)
                 or T("Baja %s dentro de %s", "Drop %s in %s"):format(distanceText(fall), distanceText(ahead)), true
         end
         write({ Nav:Get("arrowText") and title or "", (Nav:Get("arrowGoal") or flying) and detail or "",
-            Nav:Get("arrowDistance") and (inside and T("En la zona", "In the area") or distanceText(Nav:Walk() or 0)) or "" })
+            Nav:Get("arrowDistance") and (inside and T("En la zona", "In the area") or casting and "" or distanceText(Nav:Walk() or 0)) or "" })
     end
     if not frame:IsShown() then frame:Show() end
 end

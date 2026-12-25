@@ -7,6 +7,7 @@ local Links = {}
 NS.Links = Links
 
 local WALK = 1.3        -- lo que se anda de más frente a la línea recta, para comparar enlaces entre continentes
+local CLOSE = 1200      -- yardas de donde deja un hechizo hasta las que se cuenta con él para cambiar de continente
 local T = NS.T
 local TEXT = { boat = T("Barco a %s", "Boat to %s"), zeppelin = T("Zepelín a %s", "Zeppelin to %s"), tram = T("Tranvía a %s", "Tram to %s"),
     portal = T("Portal a %s", "Portal to %s"), lift = T("Coge el ascensor", "Take the elevator") }
@@ -51,7 +52,8 @@ end
 
 local function far(ax, ay, bx, by) return math.sqrt((ax - bx) ^ 2 + (ay - by) ^ 2) end
 
--- De un continente a otro: extremo por el que salir de este mapa { map, x, y, id de llegada }, o nada si no hay manera.
+-- De un continente a otro: extremo por el que salir de este mapa { map, x, y, id de llegada }, o nada si no hay manera. Con
+-- un hechizo que deje junto al destino, se sale desde donde se está.
 function Links:Toward(me, goal, speed)
     local list = {}
     for index, link in ipairs(NS.LinkData) do
@@ -80,6 +82,10 @@ function Links:Toward(me, goal, speed)
             local total = far(me.x, me.y, hop.from[2], hop.from[3]) * WALK + hop.best
             if total < least then first, least = hop, total end
         end
+    end
+    local spell, north, west, cost = NS.Taxi:Spell(goal.map)
+    if spell and far(north, west, goal.x, goal.y) < CLOSE and cost + far(north, west, goal.x, goal.y) * WALK < least then
+        return { map = me.map, x = me.x, y = me.y, via = spell }
     end
     if first then return { map = me.map, x = first.from[2], y = first.from[3], z = first.from[4], via = first.id } end
 end

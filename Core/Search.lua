@@ -358,7 +358,8 @@ local function attach(M, air)
         end
         spots[v], nodes[v] = walk.spots, node
         for g, d in pairs(walk.gates) do
-            join(g, v, d + node.board)
+            -- A un hechizo no se va: se lanza desde donde se esté.
+            if not node.spell then join(g, v, d + node.board) end
             join(v, g, d)
         end
     end
@@ -479,6 +480,13 @@ local function widen(M, allowed)
 end
 
 local DETAIL = 700
+local BESIDE = 1000     -- yardas: tan cerca de donde deja un hechizo no se propone lanzarlo
+
+-- Lo que cuesta salir hacia un punto de vuelo o de llegada de un hechizo; go: lo que se anda hasta él.
+local function depart(node, x, y, go)
+    if node.spell then return sqrt((node.x - x) ^ 2 + (node.y - y) ^ 2) > BESIDE and node.board or nil end
+    return go and go + node.board
+end
 
 -- Piso en el que está el jugador cuando hay varios (el juego no da la altura): el que sigue al último conocido, floor =
 -- { id, x, y }. Al empezar a cielo abierto (top), el más alto. Devuelve la lista de Locate, recortada si se puede decidir.
@@ -535,13 +543,23 @@ function Search.Route(map, ax, ay, bx, by, detail, air, start)
         attach(M, air)
         for v, node in pairs(air.slots) do
             for _, s in ipairs(air.spots[v]) do
-                local go, come = inside(s), around(s)
-                if go then out[v] = math.min(out[v] or huge, go + node.board) end
+                local go, come = depart(node, ax, ay, inside(s)), around(s)
+                if go then out[v] = math.min(out[v] or huge, go) end
                 if come then back[v] = math.min(back[v] or huge, come) end
             end
         end
     end
     local yards, path, reached = coarse(M, out, back, hx, hz, air)
+    local cast = yards and yards < direct and path[1] > M.gates and air.slots[path[1]]
+    if cast and cast.spell then
+        -- Desde donde deja el hechizo es otro viaje.
+        local rest, why = Search.Route(map, cast.x, cast.y, bx, by, detail, air, { spots = air.spots[path[1]] })
+        if not rest then return nil, why end
+        rest.points[1].fly = cast.id
+        table.insert(rest.points, 1, { ax, ay })
+        rest.detail, rest.yards, rest.ids = rest.detail + 1, rest.yards + cast.board, nil
+        return rest
+    end
     -- El piso deducido no lleva a ninguna parte: se prueba con todos.
     if narrowed and not yards and direct == huge then return Search.Route(map, ax, ay, bx, by, detail, air) end
     if not yards and direct == huge then
@@ -657,8 +675,8 @@ function Search.Distances(map, ax, ay, list, air)
         attach(M, air)
         for v, node in pairs(air.slots) do
             for _, s in ipairs(air.spots[v]) do
-                local go = inside(s)
-                if go then out[v] = math.min(out[v] or huge, go + node.board) end
+                local go = depart(node, ax, ay, inside(s))
+                if go then out[v] = math.min(out[v] or huge, go) end
             end
         end
     end

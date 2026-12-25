@@ -14,6 +14,7 @@ local TICK, RETRY = 0.2, 1
 local STEP = 4
 local AHEAD = 600
 local WHOLE = 15    -- segundos entre búsquedas completas
+local CASTAWAY = 200 -- yardas que hay que alejarse para volver a mirar si conviene un hechizo
 local LOST = 40     -- fuera del camino por más de esto, la búsqueda completa no espera
 local PASS, WIDE = 5, 45
 local LOOK = 30     -- la flecha mira a esta distancia, para girar poco a poco en las esquinas
@@ -85,10 +86,16 @@ local function markBoard(route, from)
     for i, p in ipairs(route.points) do
         if p.fly and i >= (from or 1) then
             if not route.board then route.board = math.max(1, i - 1) elseif not route.points[i - 1].fly then break end
-            if not route.landing or p.fly > 0 then route.landing = p.fly end
+            if not route.landing or p.fly > 0 and not NS.Taxi.IsSpell(route.landing) then route.landing = p.fly end
         end
     end
     return route
+end
+
+-- Hechizo que toca lanzar ahora, si lo siguiente no es andar.
+local function casting()
+    if stage and stage.via and NS.Taxi.IsSpell(stage.via) then return stage.via end
+    if path and path.board == 1 and path.landing and NS.Taxi.IsSpell(path.landing) then return path.landing end
 end
 
 local function last() return path.board or #path.points end
@@ -121,6 +128,10 @@ local function start(near)
     stage = pick(me)
     if not stage then return end
     if stage ~= before then near = false end
+    if casting() == stage.via and stage.via then
+        path, at = { points = { { me.x, me.y }, { me.x, me.y } }, detail = 2 }, 2
+        return tell()
+    end
     if goal.straight or not Guide:Has(stage.map) then
         straight(me)
         return tell()
@@ -156,7 +167,7 @@ local function finish(ok, route, why)
         route.detail = #points
         for i = index + 1, #old.points do points[#points + 1] = old.points[i] end
         path, at = markBoard(route), math.min(2, #points)
-        path.excess = old.excess
+        path.excess, path.deadly = old.excess, old.deadly
         return tell()
     end
     Guide.problem = not ok and route or why
@@ -166,6 +177,7 @@ local function finish(ok, route, why)
     end
     if ok and route then
         path, at = markBoard(route), math.min(2, #route.points)
+        path.deadly = NS.Risk:Deadly(target.map, path.points, last())
         -- Lo que el coste añade a la distancia (nadar, volar), para comparar luego con otros caminos.
         path.excess = route.yards - (Guide:Remaining() or 0)
     elseif here then
@@ -355,6 +367,8 @@ local function update(_, elapsed)
     end
     whole = whole + TICK
     checkZone(me)
+    -- Con un hechizo por lanzar no hay camino que seguir: basta con mirar de vez en cuando si sigue conviniendo.
+    if casting() and not path.stale and whole < WHOLE and tracedAt and length(me.x, me.y, tracedAt.x, tracedAt.y) < CASTAWAY then return end
     if inside or lift(me) then return end
     local off = path and advance(me) or huge
     if path and not path.direct and Guide:Get("snags") and NS.Snags:Watch(me, Guide:Aim(), TICK) then
@@ -449,7 +463,7 @@ end
 
 -- Hacia dónde apunta la flecha: el siguiente giro o, si está cerca, un punto más allá siguiendo el camino.
 function Guide:Aim()
-    if not path or not here or UnitOnTaxi and UnitOnTaxi("player") then return end
+    if not path or not here or casting() or UnitOnTaxi and UnitOnTaxi("player") then return end
     local points = path.points
     local x, y, left = here.x, here.y, LOOK
     for i = at, last() do
@@ -481,6 +495,10 @@ end
 -- Qué decir bajo la flecha: el destino, qué se hace allí (o a dónde volar primero) y si toca volar.
 function Guide:Label()
     if ride then return self.title, NS.Links.Text(ride.id), true end
+    if casting() then return self.title, NS.Taxi.Name(casting()), true end
+    if path and path.deadly then
+        return self.title, NS.T("Peligro: hay que cruzar una zona de nivel %d", "Danger: the way crosses a level %d area"):format(path.deadly), true
+    end
     if path and path.board then
         local name = NS.Taxi.Name(path.landing) or "?"
         return self.title, path.landing < 0 and name or NS.T("Vuelo a %s", "Fly to %s"):format(name), true
@@ -495,9 +513,11 @@ function Guide:SetText(title, detail)
     to.title, to.detail = title, detail
 end
 
+function Guide:Casting() return goal ~= nil and casting() ~= nil end
+
 -- Maestro de vuelo de llegada, si lo siguiente es volar.
 function Guide:Landing()
-    if path and path.board and path.landing > 0 then return path.landing end
+    if path and path.board and path.landing > 0 and not casting() then return path.landing end
 end
 
 -- Camino pendiente: lista de puntos y desde cuál seguir.
@@ -509,7 +529,7 @@ end
 function Guide:Remaining()
     if not path or not here then return end
     local points = path.points
-    local sum = length(here.x, here.y, points[at][1], points[at][2])
+    local sum = points[at].fly and 0 or length(here.x, here.y, points[at][1], points[at][2])
     for i = at, #points - 1 do
         if not points[i + 1].fly then sum = sum + length(points[i][1], points[i][2], points[i + 1][1], points[i + 1][2]) end
     end
@@ -518,7 +538,7 @@ end
 
 -- Lo que se anda hasta el destino o hasta el maestro de vuelo.
 function Guide:Walk()
-    if not path or not here then return end
+    if not path or not here or casting() then return end
     local points, stop = path.points, last()
     local sum = length(here.x, here.y, points[at][1], points[at][2])
     for i = at, stop - 1 do sum = sum + length(points[i][1], points[i][2], points[i + 1][1], points[i + 1][2]) end

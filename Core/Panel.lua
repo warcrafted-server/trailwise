@@ -17,6 +17,8 @@ local ROWS = {
     { "camps", T("Esquivar enemigos", "Avoid enemies"), T("Rodea los sitios donde hay enemigos que te atacarían. Necesita Questie.", "Goes around places with enemies that would attack you. Needs Questie.") },
     { "falls", T("Bajar desniveles si ahorra camino", "Drop down ledges if it saves time"), T("Solo caídas que no hacen daño.", "Only falls that do no damage.") },
     { "flights", T("Usar los vuelos que conozcas", "Use the flights you know"), T("Se aprenden al hablar con cada maestro de vuelo.", "Learned when you talk to each flight master.") },
+    { "spells", T("Contar con tus hechizos de teletransporte", "Use your teleport spells"), T("Por ahora, el del druida a Claro de la Luna.", "For now, the druid one to Moonglade.") },
+    { "deadly", T("No cruzar zonas mortales para tu nivel", "Keep out of areas deadly for your level"), T("Desde 10 niveles por encima del tuyo, aunque haya que dar un gran rodeo. Si no hay otro paso, la flecha avisa.", "From 10 levels above yours, even if the way around is long. If there is no other way, the arrow warns you.") },
     { "corpse", T("Guiar hasta tu cuerpo al morir", "Guide you to your corpse") },
     { T("Flecha", "Arrow") },
     { "arrow", T("Mostrar la flecha", "Show the arrow"), T("Ctrl+arrastrar para moverla.", "Ctrl+drag to move it.") },
