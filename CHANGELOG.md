@@ -9,8 +9,9 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 ### English
 
 #### Added
-- Share what you discover. While you play, Trailwise notes down the quest spots its map is missing: who gives each quest, who takes it back and where you did it. `/trailwise share` opens a link; you paste it in your browser, see every spot on a map and decide whether to send it. Only quests and coordinates, nothing about your character or account. It can be turned off in the options.
-- Help at the top of the options, or `/trailwise help`: the address of our website, with an illustrated guide.
+- Share what you discover. While you play, Trailwise notes down the quest spots its map is missing: who gives each quest, who takes it back and where you did it. Click the new minimap button, then **Share what you found**: you get a link, paste it in your browser, see every spot on a map and decide whether to send it. Only quests and coordinates, nothing about your character or account. It can be turned off in the options.
+- A minimap button with a menu: share, remove your waypoints, the illustrated guide and the options. No commands to remember. Drag it wherever you like, or hide it in the options.
+- Help, in that menu and at the top of the options: the address of our website, with an illustrated guide.
 - A short reminder in an inn or a city, every 5 days at most and only when there is enough to share.
 - Time to get there under the arrow, next to the distance, at the speed you are going. It can be turned off in the options.
 - When you reach a waypoint, the arrow says so before it fades away.
@@ -23,8 +24,9 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 ### Español
 
 #### Añadido
-- Comparte lo que descubres. Mientras juegas, Trailwise apunta los sitios de misiones que le faltan a su mapa: quién da cada una, quién la recoge y dónde la hiciste. `/trailwise compartir` abre un enlace; lo pegas en tu navegador, ves cada sitio en un mapa y decides si lo envías. Solo misiones y coordenadas, nada de tu personaje ni de tu cuenta. Se puede apagar en las opciones.
-- Ayuda al principio de las opciones, o con `/trailwise ayuda`: la dirección de nuestra web, con una guía con imágenes.
+- Comparte lo que descubres. Mientras juegas, Trailwise apunta los sitios de misiones que le faltan a su mapa: quién da cada una, quién la recoge y dónde la hiciste. Haz clic en el botón nuevo del minimapa y elige **Compartir lo descubierto**: te da un enlace, lo pegas en tu navegador, ves cada sitio en un mapa y decides si lo envías. Solo misiones y coordenadas, nada de tu personaje ni de tu cuenta. Se puede apagar en las opciones.
+- Un botón en el minimapa con un menú: compartir, quitar tus puntos, la guía con imágenes y las opciones. Sin comandos que recordar. Arrástralo adonde quieras u ocúltalo en las opciones.
+- Ayuda, en ese menú y al principio de las opciones: la dirección de nuestra web, con una guía con imágenes.
 - Un aviso corto en una posada o ciudad, como mucho cada 5 días y solo si hay bastante que compartir.
 - Lo que tardarás en llegar, bajo la flecha y junto a la distancia, según a qué velocidad vayas. Se puede apagar en las opciones.
 - Al llegar a un punto, la flecha lo dice antes de desvanecerse.

@@ -30,6 +30,8 @@ Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warc
 | `/trailwise` | Abre las opciones |
 | `/trailwise ayuda` | Dirección de la guía con imágenes |
 | `/trailwise compartir` | Enlace con los sitios de misiones que has descubierto |
+
+No hace falta ninguno: el botón del minimapa abre un menú para compartir, quitar puntos, ver la guía y abrir las opciones.
 | Alt+clic en el mapa | Marca un punto |
 | Clic en un punto del mapa | Ir a ese. Con el botón derecho, se quita |
 | Ctrl+arrastrar la flecha | La mueve. Clic derecho: quita el punto actual |

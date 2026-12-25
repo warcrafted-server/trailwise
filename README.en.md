@@ -30,6 +30,8 @@ From the CurseForge app. By hand: unzip into `World of Warcraft/_forever_/Interf
 | `/trailwise` | Opens the options |
 | `/trailwise help` | Address of the illustrated guide |
 | `/trailwise share` | Link with the quest spots you have discovered |
+
+You never need them: the minimap button opens a menu to share, remove waypoints, see the guide and open the options.
 | Alt+click on the map | Sets a waypoint |
 | Click a waypoint on the map | Go to it. Right-click removes it |
 | Ctrl+drag the arrow | Moves it. Right-click removes the current waypoint |

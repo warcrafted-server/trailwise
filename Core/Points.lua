@@ -83,6 +83,8 @@ function Points:Skip()
     if target then _G.TomTom:RemoveWaypoint(target) else self.API:RemoveWaypoint(lead) end
 end
 
+function Points:Clear() while list[1] do self.API:RemoveWaypoint(list[#list]) end end
+
 local API = { waypoints = {}, Trailwise = true, version = "Trailwise" }
 Points.API = API
 
@@ -162,8 +164,7 @@ local MARKED = T("Punto marcado (%.0f, %.0f)", "Waypoint (%.0f, %.0f)")
 local function way(text)
     text = text or ""
     if text:match("^%s*clear") then
-        while list[1] do API:RemoveWaypoint(list[#list]) end
-        return
+        return Points:Clear()
     end
     if text:match("^%s*op") and not Nav.integrated then return NS.Panel:Open() end
     local x, y, name = Points.Parse(text)

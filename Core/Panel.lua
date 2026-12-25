@@ -14,6 +14,7 @@ local ROWS = {
     { T("Ayuda", "Help") },
     { "help", T("Guía con imágenes y más addons", "Illustrated guide and more addons"), T("Te da la dirección de nuestra web para abrirla en tu navegador.", "Gives you the address of our website to open in your browser."),
         button = T("Ver la guía…", "See the guide…"), click = help },
+    { "button", T("Botón en el minimapa", "Minimap button"), T("Abre un menú para compartir, ver la guía y cambiar las opciones.", "Opens a menu to share, see the guide and change the options.") },
     { T("Recorrido", "Route") },
     { "roads", T("Por dónde ir", "Which way to go"), T("Fuera de los caminos hay bichos. «Según el peligro» compara tu nivel con el de cada zona: ataja donde no hay riesgo y no se sale del camino donde sí.",
         "Creatures roam off the roads. \"By danger\" compares your level with each area: it cuts across where it is safe and keeps to the road where it is not."),
@@ -114,6 +115,7 @@ if events.RegisterEvent then
             if Nav.integrated then return end
             NS.Points:Restore()
             Panel:Build()
+            if NS.Button then NS.Button:Apply() end
         end)
     end)
 end

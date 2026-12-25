@@ -108,6 +108,19 @@ suelto.execute("assert(Trailwise:Get('share') and Trailwise:Get('shareNotice'))"
 suelto.execute("TrailwiseDB={share=false} assert(not Trailwise:Get('share') and not NS.Share:Due())")
 assert suelto.eval("NS.Share.URL").startswith("https://"), "falta la dirección pública de la web"
 
+# Sin comandos: el botón del minimapa ofrece compartir, y los puntos solo cuando los hay.
+suelto.execute("""
+    local shown={} GameTooltip=CreateFrame() TrailwiseDB={} POS={0,0,0}
+    MenuUtil={CreateContextMenu=function(_,fill) shown={} fill(nil,{CreateTitle=function() end,CreateButton=function(_,text,run) shown[#shown+1]={text,run} end}) end}
+    local function menu() NS.Button:Menu() local names={} for i,one in ipairs(shown) do names[i]=one[1] end return table.concat(names,"|") end
+    NS.Button:Apply() local first=menu() assert(first=="Compartir lo descubierto|Guía con imágenes|Opciones",first)
+    TomTom:AddWaypoint(9,0.1,0.1,{title="a",crazy=true}) TomTom:AddWaypoint(9,0.2,0.2,{title="b",crazy=true})
+    local some=menu() assert(some=="Compartir lo descubierto|Quitar el punto al que voy|Quitar todos los puntos|Guía con imágenes|Opciones",some)
+    shown[3][2]() assert(#NS.Points:List()==0 and menu()==first)
+    TrailwiseDB.share=false assert(menu()=="Guía con imágenes|Opciones")
+""".encode("utf-8").decode("latin-1"))
+print("ok  botón del minimapa")
+
 # Los datos incluidos salen solo de lo observado y tienen la forma que lee el addon.
 mundo = (Path(__file__).resolve().parents[1] / "Data" / "World.lua").read_text(encoding="utf-8")
 sitio = r"\d+,\d{1,4},\d{1,4},(?:[no]\d+)?"

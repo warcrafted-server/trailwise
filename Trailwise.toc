@@ -37,4 +37,5 @@ Data/World.lua
 Core/Learn.lua
 Core/Share.lua
 Core/Web.lua
+Core/Button.lua
 Core/Panel.lua

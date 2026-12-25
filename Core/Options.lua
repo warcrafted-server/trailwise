@@ -5,7 +5,7 @@ local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowTime = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
     spells = true, deadly = true,
-    corpse = true, map = true, mapSize = 100, share = true, shareNotice = true,
+    corpse = true, map = true, mapSize = 100, share = true, shareNotice = true, button = true,
 }
 local overrides = {}
 
@@ -44,6 +44,7 @@ function Nav:Changed(key)
     if TRACED[key] then self:Forget() end
     if NS.Arrow then NS.Arrow:Apply() end
     if NS.Corpse then NS.Corpse:Check() end
+    if key == "button" and NS.Button then NS.Button:Apply() end
     if key == "share" and not self:Get(key) then NS.Learn:Wipe() end
 end
 
