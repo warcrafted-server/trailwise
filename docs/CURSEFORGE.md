@@ -71,4 +71,4 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 | Licencia | Espera al usuario |
 | Capturas | Esperan al usuario |
 | Project ID y clave | Esperan al usuario |
-| Prueba en el juego | Pendiente |
+| Prueba en el juego | Hecha; falta con Questie y con TomTom |
