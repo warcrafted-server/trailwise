@@ -41,10 +41,10 @@ function Mini.Clip(x1, y1, x2, y2, r, square)
     return x1 + dx * from, y1 + dy * from, x1 + dx * to, y1 + dy * to
 end
 
-local function line(x1, y1, x2, y2, width, alpha)
+local function line(x1, y1, x2, y2, width, alpha, later)
     used = used + 1
     lines[used] = lines[used] or Line.New(layer)
-    Line.Draw(lines[used], layer, "CENTER", x1, y1, x2, y2, width, 2.5, Line.GOLD, alpha)
+    Line.Draw(lines[used], layer, "CENTER", x1, y1, x2, y2, width, 2.5, Line.GOLD, alpha, later)
 end
 
 -- Parada: la actual en dorado y las siguientes más apagadas.
@@ -103,17 +103,18 @@ function Mini:Update(elapsed)
         return east * c + north * s, north * c - east * s
     end
     -- Dónde se trabaja: el contorno, en vez de un camino hasta un punto cualquiera de dentro.
-    local function outline(poly)
+    local function outline(poly, later)
         local ax, ay = spot(poly[#poly])
         for _, p in ipairs(poly) do
             local bx, by = spot(p)
             local x1, y1, x2, y2 = Mini.Clip(ax, ay, bx, by, r, square)
-            if x1 then line(x1, y1, x2, y2, 1.5, 0.6) end
+            if x1 then line(x1, y1, x2, y2, 1.5, 0.6, later) end
             ax, ay = bx, by
         end
     end
-    -- Dibuja un tramo a continuación del anterior. «gap»: lo que se separa del principio; «known»: el juego ya marca esa parada.
-    local function follow(list, from, zoned, gap, known)
+    -- Dibuja un tramo a continuación del anterior. «gap»: lo que se separa del principio; «known»: el juego ya marca esa parada;
+    -- «later»: no es el que toca seguir.
+    local function follow(list, from, zoned, gap, known, later)
         local count = 1
         X[1], Y[1] = px, py
         for i = from, #list do
@@ -127,7 +128,7 @@ function Mini:Update(elapsed)
         local first, last = Line.Trim(CX, CY, Line.Curve(X, Y, count, RADIUS, CX, CY), gap, (left or zoned) and 0 or GAP)
         for i = first + 1, last do
             local x1, y1, x2, y2 = Mini.Clip(CX[i - 1], CY[i - 1], CX[i], CY[i], r, square)
-            if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth")) end
+            if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth"), nil, later) end
         end
         if left or zoned or known then return end
         if square and max(abs(px), abs(py)) < r or not square and px * px + py * py < r * r then
@@ -144,10 +145,10 @@ function Mini:Update(elapsed)
         local leg = Nav:Between(from.map or me.map, from.x or from[1], from.y or from[2], stop[1], stop[2], true)
         if not leg then break end
         local list = Nav:Cut(leg.points, from == goal and zone or from.zone, stop.zone)
-        if stop.zone then outline(stop.zone) end
+        if stop.zone then outline(stop.zone, true) end
         if list[1] then
             px, py = spot(list[1])
-            follow(list, 2, stop.zone, (from == goal and zone or from.zone) and 0 or GAP, stop.known)
+            follow(list, 2, stop.zone, (from == goal and zone or from.zone) and 0 or GAP, stop.known, true)
         end
         from = stop
     end

@@ -9,6 +9,7 @@ local acos, ceil, max, min, sqrt, pi = math.acos, math.ceil, math.max, math.min,
 local TEXTURE = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Path"
 local TURN = 0.2        -- giros menores (en radianes) se dejan como están
 local STEP = 0.35       -- lo que gira como mucho cada trozo de una curva
+local THIN, DULL = 0.6, 0.68    -- los tramos de después: grosor y color respecto al que toca seguir
 
 Line.GOLD = { 1, 0.84, 0.16 }    -- a pie: aquí se deja el color elegido en las opciones
 local COLORS = { gold = { 1, 0.84, 0.16 }, white = { 1, 1, 1 }, green = { 0.35, 1, 0.3 }, orange = { 1, 0.5, 0.1 },
@@ -35,15 +36,19 @@ end
 
 -- El juego no siempre pinta una línea más corta que gruesa y el camino quedaba con cortes en las curvas:
 -- los trozos cortos se alargan por los dos extremos, sobre los de al lado.
-function Line.Draw(pair, layer, corner, x1, y1, x2, y2, width, edge, color, alpha)
+-- «later»: el tramo no es el que toca seguir; va más fino, apagado y por debajo, para que se vea cuál es donde se juntan.
+function Line.Draw(pair, layer, corner, x1, y1, x2, y2, width, edge, color, alpha, later)
+    if later then width, edge = width * THIN, edge * THIN end
     local dx, dy = x2 - x1, y2 - y1
     local long, least = sqrt(dx * dx + dy * dy), width + edge + 1
     if long > 0 and long < least then
         local more = (least / long - 1) / 2
         x1, y1, x2, y2 = x1 - dx * more, y1 - dy * more, x2 + dx * more, y2 + dy * more
     end
-    pair[2]:SetVertexColor(color[1], color[2], color[3])
+    local tone = later and DULL or 1
+    pair[2]:SetVertexColor(color[1] * tone, color[2] * tone, color[3] * tone)
     for index, one in ipairs(pair) do
+        one:SetDrawLayer((later or index == 1) and "BACKGROUND" or "ARTWORK", later and index - 3 or 0)
         -- El borde, aún más tenue: queda debajo y ensuciaría el color.
         one:SetAlpha((alpha or 1) * (index == 1 and opacity * opacity or opacity))
         one:SetThickness(index == 1 and width + edge or width)

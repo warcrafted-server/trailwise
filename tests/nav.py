@@ -113,10 +113,15 @@ def interface():
                 assert(NS.Line.Look("minimap")==look and NS.Line.GOLD[1]==1,"cada mapa, lo suyo") assert(NS.Line.Look("map")~=look and NS.Line.GOLD[1]==0.35)
                 local alphas={} local function one(i) return setmetatable({SetAlpha=function(_,a) alphas[i]=a end},{__index=function() return function() end end}) end
                 NS.Line.Draw({one(1),one(2)},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.GOLD) assert(alphas[1]==0.25 and alphas[2]==0.5)
+                -- Los tramos de después, más finos, apagados y por debajo del que toca seguir.
+                local got={} local function spy(i) got[i]={} return setmetatable({SetThickness=function(_,v) got[i].wide=v end,SetVertexColor=function(_,r) got[i].red=r end,
+                    SetDrawLayer=function(_,l,s) got[i].at=(l=="ARTWORK" and 100 or 0)+s end},{__index=function() return function() end end}) end
+                NS.Line.Draw({spy(1),spy(2)},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.SKY) NS.Line.Draw({spy(3),spy(4)},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.SKY,nil,true)
+                assert(got[4].at<got[1].at and got[3].at<got[4].at and got[1].at<got[2].at,"por debajo") assert(got[4].wide<got[2].wide and got[4].red<got[2].red,"más fino y apagado")
                 TrailwiseDB=old assert(NS.Line.Look("map")==look and NS.Line.GOLD[1]==1)
             end
             do  -- ningún trozo queda más corto que gruesa es la línea
-                local seen={} local one={SetVertexColor=function() end,SetAlpha=function() end,SetThickness=function() end,Show=function() end,
+                local seen={} local one={SetVertexColor=function() end,SetAlpha=function() end,SetThickness=function() end,Show=function() end,SetDrawLayer=function() end,
                     SetStartPoint=function(_,_,_,x,y) seen[1],seen[2]=x,y end,SetEndPoint=function(_,_,_,x,y) seen[3],seen[4]=x,y end}
                 NS.Line.Draw({one,one},nil,"CENTER",0,0,1,0,3,2.5,NS.Line.GOLD) assert(math.abs(seen[3]-seen[1]-6.5)<0.001 and math.abs(seen[1]+seen[3]-1)<0.001,"trozo corto")
                 NS.Line.Draw({one,one},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.GOLD) assert(seen[1]==0 and seen[3]==50)
@@ -169,6 +174,10 @@ def interface():
             assert(G:Known(),"parada conocida") made=0
             local x=update() assert(x and math.abs(x-(35-9))<0.1,tostring(x)) assert(made==0,"ahí la marca es la del juego")
             G:Stop() G:Follow(7,0,-60,{owner="route",title="y"}) driver.f(driver,0.3) assert(not G:Known() and update() and made==1)
+            -- El tramo hasta la primera parada destaca; los siguientes, no.
+            local later={} NS.Line.Draw=function(...) later[#later+1]=select(12,...) or false end
+            local between=G.Between G.Between=function() return {points={{0,-60},{0,-20}}} end G:SetTail({{0,-20}}) NS.Mini:Update(1) G.Between=between
+            assert(#later>1 and later[1]==false and later[#later]==true,"tramos de después")
             NS.Line.Pin,NS.Line.Draw=pin,draw G:Stop()
         end""")
     print("ok  puntos, flecha y minimapa")
