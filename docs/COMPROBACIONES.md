@@ -18,6 +18,11 @@ Con Uniframe:
 - [x] Trailwise y Uniframe activos: una sola flecha y un solo camino, y la ruta de misiones funciona.
 - [x] Solo Uniframe: todo sigue como antes.
 
+## 0.1.1
+
+- [x] En Ventormenta el camino va por las calles hasta Mathias Shaw (visto por el usuario desde Uniframe el 2026-12-25).
+- [ ] Lo mismo con la copia pública, sin Uniframe.
+
 ## Previsto para 0.3.0 y 0.5.0
 
 Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
