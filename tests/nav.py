@@ -53,7 +53,7 @@ def runtime(ready=True, before=""):
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
-    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Panel"):
+    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:
@@ -183,14 +183,15 @@ def stages():
         -- Página de opciones: solo lo estrenado, sin secciones vacías.
         local rows,heads={},{} N:Release() assert(not N.integrated) TrailwiseDB={}
         MinimalSliderWithSteppersMixin={Label={Right=1}} CreateSettingsListSectionHeaderInitializer=function(t) return t end
-        CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTON=text end
+        BUTTONS={} CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTONS[#BUTTONS+1]=text end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
         Settings={RegisterVerticalLayoutCategory=function(t) assert(t=="Trailwise") return {GetID=function() return 7 end},{AddInitializer=function(_,t) heads[#heads+1]=t end} end,
             RegisterAddOnSetting=function(_,id,key) rows[key]=id return {SetValueChangedCallback=function() end} end,CreateDropdown=function() end,CreateSlider=function() end,CreateCheckbox=function() end,
             CreateSliderOptions=function() return {SetLabelFormatter=function() end} end,RegisterAddOnCategory=function() end,OpenToCategory=function(id) OPENED=id end}
         NS.Panel:Build() assert(rows.arrow and rows.map and not rows.flights and not rows.roads and not rows.camps)
-        assert(rows.share and rows.shareNotice and BUTTON:find("^Compartir") and #heads==3 and heads[1]=="Flecha",#heads..heads[1])
-        SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)""")
+        assert(rows.share and rows.shareNotice and BUTTONS[1]:find("gu") and BUTTONS[2]:find("^Compartir") and #heads==4 and heads[1]=="Ayuda",#heads..heads[1])
+        SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
+        local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") assert(NS.OpenWeb("Trailwise","trailwise").link=="https://campfire.techmarc.es/trailwise")""")
     print("ok  estrenos y página de opciones")
 
 

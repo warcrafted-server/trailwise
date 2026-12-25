@@ -31,6 +31,8 @@ Con Uniframe:
 - [ ] Al llegar a un punto sale «Has llegado» y la flecha se desvanece sola; al marcar otro, vuelve.
 - [ ] El fondo de los textos se ve suave, sin un recuadro.
 
+- [ ] En las opciones, «Ver la guía…» (o `/trailwise ayuda`) abre la ventana con el logotipo de Campfire Addons y la dirección marcada; Ctrl+C la copia y Esc la cierra.
+
 Compartir (vale con Uniframe activo o sin él):
 
 - [ ] Al aceptar, avanzar y entregar misiones que falten, `/trailwise compartir` enseña cuántos sitios hay.

@@ -11,6 +11,8 @@ An addon exclusive to **WoW Forever** that walks you from place to place over th
 - **Share what you discover:** it notes down the quest spots its map is still missing and, if you want, you send them from your browser. Only quests and coordinates, nothing about your character.
 - **Works with other addons:** without TomTom, addons that set TomTom waypoints (such as Questie) set them in Trailwise. If you have TomTom, Trailwise walks you to whatever its arrow points at.
 
+Illustrated guide: <https://campfire.techmarc.es/trailwise>
+
 ## Requirements
 
 - WoW Forever (`_forever_` client, Interface 16001). No other addon is needed.
@@ -26,6 +28,7 @@ From the CurseForge app. By hand: unzip into `World of Warcraft/_forever_/Interf
 | `/way 45.2 61.8 name` | Sets a waypoint in your zone and takes you there |
 | `/way clear` | Removes every waypoint |
 | `/trailwise` | Opens the options |
+| `/trailwise help` | Address of the illustrated guide |
 | `/trailwise share` | Link with the quest spots you have discovered |
 | Alt+click on the map | Sets a waypoint |
 | Click a waypoint on the map | Go to it. Right-click removes it |

@@ -8,7 +8,12 @@ local Nav = _G.Trailwise
 local T = NS.T
 local category
 
+local function help() NS.OpenWeb("Trailwise", "trailwise") end
+
 local ROWS = {
+    { T("Ayuda", "Help") },
+    { "help", T("Guía con imágenes y más addons", "Illustrated guide and more addons"), T("Te da la dirección de nuestra web para abrirla en tu navegador.", "Gives you the address of our website to open in your browser."),
+        button = T("Ver la guía…", "See the guide…"), click = help },
     { T("Recorrido", "Route") },
     { "roads", T("Por dónde ir", "Which way to go"), T("Fuera de los caminos hay bichos. «Según el peligro» compara tu nivel con el de cada zona: ataja donde no hay riesgo y no se sale del camino donde sí.",
         "Creatures roam off the roads. \"By danger\" compares your level with each area: it cuts across where it is safe and keeps to the road where it is not."),
@@ -87,6 +92,7 @@ function Panel:Build()
     SlashCmdList.TRAILWISEOPTIONS = function(text)
         text = text or ""
         if (text:match("^%s*comp") or text:match("^%s*share")) and Nav:Get("share") then return NS.Share:Link() end
+        if text:match("^%s*ayuda") or text:match("^%s*help") or text:match("^%s*web") then return help() end
         Panel:Open()
     end
 end
