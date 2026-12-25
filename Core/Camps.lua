@@ -17,10 +17,23 @@ local failed
 
 local function import(name) return _G.QuestieLoader and _G.QuestieLoader:ImportModule(name) end
 
+-- Cierto si unos sitios { x, z } son de un acontecimiento (una invasión) y no de cada día: buena parte está en zonas de un nivel
+-- muy inferior al suyo.
+local ODD, SHARE = 4, 0.25
+function Camps.Event(M, spots, level)
+    local odd = 0
+    for _, spot in ipairs(spots) do
+        local area = M.level[floor(spot[1] / 256) * 65536 + floor(spot[2] / 256)] or 0
+        if area > 0 and level >= area + ODD then odd = odd + 1 end
+    end
+    return odd > #spots * SHARE
+end
+
 -- Enemigos del mapa: { x, z, nivel, élite }. Una sola lectura por sesión.
 local function read(map)
     local db, zones, hbd = import("QuestieDB"), import("ZoneDB"), import("HBD")
     local side = UnitFactionGroup("player") == "Horde" and "H" or "A"
+    local M = NS.Data.Map(map)
     local list, count = {}, 0
     for id in pairs(db.NPCPointers) do
         count = count + 1
@@ -29,6 +42,7 @@ local function read(map)
         if level and level > 1 and level <= 63 and not (friend and friend:find(side)) and db.QueryNPCSingle(id, "name") then
             local elite = (db.QueryNPCSingle(id, "rank") or 0)
             elite = elite == 1 or elite == 2 or elite == 3
+            local own = {}
             for area, spots in pairs(db.QueryNPCSingle(id, "spawns") or {}) do
                 local ui = zones:GetUiMapIdByAreaId(area)
                 for _, spot in pairs(ui and spots or {}) do
@@ -36,10 +50,14 @@ local function read(map)
                         local west, north, instance = hbd:GetWorldCoordinatesFromZone(spot[1] / 100, spot[2] / 100, ui)
                         if west and instance == map then
                             local x, z = NS.Data.ToGrid(north, west)
-                            list[#list + 1] = { x, z, level, elite }
+                            own[#own + 1] = { x, z, level, elite }
                         end
                     end
                 end
+            end
+            -- Los de los acontecimientos de Forever vienen sin facción.
+            if db.QueryNPCSingle(id, "factionID") or not Camps.Event(M, own, level) then
+                for _, mob in ipairs(own) do list[#list + 1] = mob end
             end
         end
     end

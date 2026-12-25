@@ -181,6 +181,9 @@ def cellars(lua):
         for i=2,#r.points do local a,b=r.points[i-1],r.points[i] assert((a[1]-b[1])^2+(a[2]-b[2])^2<80^2,"tramo recto por debajo de las casas") end
         -- Entrañas solo se une al resto por ascensor y cuenta como sitio de verdad.
         local deep=false for _,s in ipairs(S.Floors(M,D.ToGrid(1595,188))) do deep=deep or s[5]<-30 end assert(deep,"Entrañas")""")
+    lua.execute("""-- Una invasión de élites en Elwynn no está siempre; los bichos de la zona y los raros sueltos en su sitio, sí.
+        local spots={} for i=0,9 do spots[#spots+1]={NS.Data.ToGrid(-9145-i*20,310-i*20)} end local M=NS.Data.Map(0)
+        assert(NS.Camps.Event(M,spots,30) and NS.Camps.Event(M,spots,15) and not NS.Camps.Event(M,spots,7))""")
     print("ok  suelos ocultos bajo Ventormenta")
 
 
