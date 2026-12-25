@@ -90,6 +90,34 @@ function Line.Curve(x, y, n, radius, ox, oy)
     return count
 end
 
+-- Recorta esa distancia por cada extremo de un trazo, para no tapar lo que haya en ellos. Devuelve el primer y el último punto
+-- que quedan; si el trazo es más corto que lo que se recorta, el primero es mayor.
+function Line.Trim(ox, oy, n, head, tail)
+    local first, last = 1, n
+    while head > 0 and first < last do
+        local dx, dy = ox[first + 1] - ox[first], oy[first + 1] - oy[first]
+        local long = sqrt(dx * dx + dy * dy)
+        if long > head then
+            ox[first], oy[first] = ox[first] + dx * head / long, oy[first] + dy * head / long
+            head = 0
+        else
+            first, head = first + 1, head - long
+        end
+    end
+    while tail > 0 and first < last do
+        local dx, dy = ox[last - 1] - ox[last], oy[last - 1] - oy[last]
+        local long = sqrt(dx * dx + dy * dy)
+        if long > tail then
+            ox[last], oy[last] = ox[last] + dx * tail / long, oy[last] + dy * tail / long
+            tail = 0
+        else
+            last, tail = last - 1, tail - long
+        end
+    end
+    if head > 0 or tail > 0 then return 2, 1 end
+    return first, last
+end
+
 -- La marca de destino del propio juego; si el cliente no la tiene, un punto.
 function Line.Pin(texture, lead)
     local name = lead and "Waypoint-MapPin-Tracked" or "Waypoint-MapPin-Untracked"

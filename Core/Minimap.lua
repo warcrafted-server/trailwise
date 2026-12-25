@@ -9,6 +9,7 @@ local Line = NS.Line
 local sqrt, abs, max, min, sin, cos = math.sqrt, math.abs, math.max, math.min, math.sin, math.cos
 local EDGE = 3
 local RADIUS = 7        -- de las curvas
+local GAP = 9           -- el camino se queda a esta distancia de una parada, para que se vea lo que hay en ella
 
 local layer
 local lines, used, wait = {}, 0, 0
@@ -111,8 +112,8 @@ function Mini:Update(elapsed)
             ax, ay = bx, by
         end
     end
-    -- Dibuja un tramo a continuación del anterior y dice si sigue teniendo sentido continuar.
-    local function follow(list, from, zoned)
+    -- Dibuja un tramo a continuación del anterior. «gap»: lo que se separa del principio; «known»: el juego ya marca esa parada.
+    local function follow(list, from, zoned, gap, known)
         local count = 1
         X[1], Y[1] = px, py
         for i = from, #list do
@@ -123,19 +124,19 @@ function Mini:Update(elapsed)
             if X[count] * X[count] + Y[count] * Y[count] > r * r * 9 then left = true break end
         end
         px, py = X[count], Y[count]
-        for i = 2, Line.Curve(X, Y, count, RADIUS, CX, CY) do
+        local first, last = Line.Trim(CX, CY, Line.Curve(X, Y, count, RADIUS, CX, CY), gap, (left or zoned) and 0 or GAP)
+        for i = first + 1, last do
             local x1, y1, x2, y2 = Mini.Clip(CX[i - 1], CY[i - 1], CX[i], CY[i], r, square)
             if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth")) end
         end
-        if left then return end
-        if zoned then return end
+        if left or zoned or known then return end
         if square and max(abs(px), abs(py)) < r or not square and px * px + py * py < r * r then
             shownDots = shownDots + 1
             mark(shownDots, px, py)
         end
     end
     if zone then outline(zone) end
-    if points then follow(points, at, zone) end
+    if points then follow(points, at, zone, 0, Nav:Known()) end
     local tail, goal = Nav:Tail()
     local from = goal
     for _, stop in ipairs(tail) do
@@ -146,7 +147,7 @@ function Mini:Update(elapsed)
         if stop.zone then outline(stop.zone) end
         if list[1] then
             px, py = spot(list[1])
-            follow(list, 2, stop.zone)
+            follow(list, 2, stop.zone, (from == goal and zone or from.zone) and 0 or GAP, stop.known)
         end
         from = stop
     end

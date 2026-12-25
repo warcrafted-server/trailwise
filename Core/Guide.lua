@@ -394,7 +394,7 @@ driver = CreateFrame("Frame")
 driver:Hide()
 driver:SetScript("OnUpdate", update)
 
--- opts: title, detail (qué hay que hacer allí), owner (quién guía), straight (sin camino, en línea recta) y fn, que se llama cada vez que cambia
+-- opts: title, detail (qué hay que hacer allí), owner (quién guía), straight (sin camino, en línea recta), known (el juego ya marca el sitio en el minimapa) y fn, que se llama cada vez que cambia
 -- el camino o el siguiente giro.
 function Guide:Follow(map, x, y, opts)
     if self.owner == "corpse" and opts.owner ~= "corpse" then
@@ -402,9 +402,9 @@ function Guide:Follow(map, x, y, opts)
         return
     elseif opts.owner == "corpse" and self.owner ~= "corpse" then
         held = goal and { goal.map, goal.x, goal.y,
-            { fn = listener, title = self.title, detail = self.detail, owner = self.owner, straight = goal.straight } }
+            { fn = listener, title = self.title, detail = self.detail, owner = self.owner, known = self.known, straight = goal.straight } }
     end
-    listener, self.title, self.detail, self.owner = opts.fn, opts.title, opts.detail, opts.owner
+    listener, self.title, self.detail, self.owner, self.known = opts.fn, opts.title, opts.detail, opts.owner, opts.known
     local direct = opts.straight and true or false
     if goal and goal.map == map and goal.x == x and goal.y == y and goal.straight == direct then return end
     zone = nil
@@ -424,7 +424,7 @@ function Guide:Stop(owner)
     local after = held
     held = nil
     stage, floor, ride, zone, inside = nil, nil, nil, nil, nil
-    goal, path, job, self.job, listener, self.owner, self.title, self.detail = nil, nil, nil, nil, nil, nil, nil, nil
+    goal, path, job, self.job, listener, self.owner, self.title, self.detail, self.known = nil, nil, nil, nil, nil, nil, nil, nil, nil
     if after then return self:Follow(after[1], after[2], after[3], after[4]) end
     if NS.Arrow then NS.Arrow:Update(0) end
     if NS.Mini then NS.Mini:Update(1) end
@@ -554,6 +554,9 @@ function Guide:Tail()
     if goal and path and not path.board and stage == goal and self.owner ~= "corpse" and not inside then return tail, goal end
     return {}, goal
 end
+
+-- Cierto si el camino que se dibuja acaba donde el juego ya pone su propia marca.
+function Guide:Known() return self.known and stage == goal end
 
 function Guide:Flights() return NS.Taxi and NS.Taxi:Count() or 0 end
 

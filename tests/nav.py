@@ -154,8 +154,23 @@ def interface():
             assert(#G:Cut({{100,0},{110,0}},poly,poly)==0)
             G:Stop() assert(not G:Inside() and not G:Zone())
         end
+        local tx,ty={0,10,20},{0,0,0} local a,b=Trailwise.Line.Trim(tx,ty,3,4,12) assert(a==1 and b==2 and tx[1]==4 and tx[2]==8)
+        a,b=Trailwise.Line.Trim({0,10},{0,0},2,6,6) assert(a>b,"un tramo más corto que el hueco no se dibuja")
         local c={NS.Mini.Clip(0,0,100,0,50)} assert(c[3]==50) assert(not NS.Mini.Clip(60,-9,60,9,50))
         c={NS.Mini.Clip(0,0,100,100,50,true)} assert(c[3]==50 and c[4]==50)""")
+    runtime().execute("""
+        do  -- el camino para antes de la parada, y no la marca si ya lo hace el juego
+            local G,ends,made=Trailwise,{},0
+            local pin,draw=NS.Line.Pin,NS.Line.Draw
+            NS.Line.Pin=function() made=made+1 end NS.Line.Draw=function(_,_,_,_,_,x) ends[#ends+1]=x end
+            local function update() for k in pairs(ends) do ends[k]=nil end NS.Mini:Update(1) return ends[#ends] end
+            G:Stop() POS[1],POS[2],POS[3]=0,0,7
+            G:Follow(7,0,-50,{owner="route",title="x",known=true}) driver.f(driver,0.3)
+            assert(G:Known(),"parada conocida") made=0
+            local x=update() assert(x and math.abs(x-(35-9))<0.1,tostring(x)) assert(made==0,"ahí la marca es la del juego")
+            G:Stop() G:Follow(7,0,-60,{owner="route",title="y"}) driver.f(driver,0.3) assert(not G:Known() and update() and made==1)
+            NS.Line.Pin,NS.Line.Draw=pin,draw G:Stop()
+        end""")
     print("ok  puntos, flecha y minimapa")
 
 
