@@ -13,7 +13,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Arrow to the next turn, with destination and walking distance; size, opacity and texts can be changed.
 - The path on the world map and the minimap, updated as you move.
 - Waypoints with /way or Alt+click on the map, kept between sessions.
-- Without TomTom installed, addons that use it (such as Questie) set their waypoints here.
+- Without TomTom installed, addons that use it (such as Questie) set their waypoints here. With TomTom, Trailwise walks you to whatever its arrow points at.
 
 ### Español
 
@@ -22,4 +22,4 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Flecha hacia el siguiente giro, con destino y distancia andando; se pueden cambiar tamaño, opacidad y textos.
 - El camino en el mapa del mundo y en el minimapa, que se rehace mientras te mueves.
 - Puntos con /way o Alt+clic en el mapa, que se conservan al salir.
-- Sin TomTom instalado, los addons que lo usan (como Questie) ponen aquí sus puntos.
+- Sin TomTom instalado, los addons que lo usan (como Questie) ponen aquí sus puntos. Con TomTom, Trailwise te lleva al punto que señale su flecha.

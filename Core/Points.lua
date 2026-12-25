@@ -11,12 +11,13 @@ local ARRIVE = 10
 
 local list, handlers = {}, {}
 local lead
+local target            -- punto de TomTom al que lleva `lead`, si TomTom está instalado
 local version = 0
 
 -- Los marcados a mano se conservan al salir del juego; los de otros addons los vuelve a poner cada uno.
 local function save()
     version = version + 1
-    if Nav.integrated then return end
+    if Nav.integrated or Points.mirror then return end
     _G.TrailwiseCharDB = _G.TrailwiseCharDB or {}
     local saved = {}
     for _, one in ipairs(list) do
@@ -63,10 +64,12 @@ function Points:Leads(uid) return lead == uid end
 function Points:Version() return version end
 function Points:List()
     local ready = {}
+    if self.mirror then return ready end    -- TomTom ya dibuja los suyos
     for _, uid in ipairs(list) do if world(uid) then ready[#ready + 1] = uid end end
     return ready
 end
 function Points:Restore()
+    if self.mirror then return end
     local first
     for _, one in ipairs(_G.TrailwiseCharDB and _G.TrailwiseCharDB.points or {}) do
         local uid = self.API:AddWaypoint(one[1], one[2], one[3], { title = one.title, from = one.from, crazy = false })
@@ -75,7 +78,10 @@ function Points:Restore()
     if first then self.API:SetCrazyArrow(first) end
 end
 function Points:Leading() return Nav.owner == "points" and lead ~= nil end
-function Points:Skip() if self:Leading() then self.API:RemoveWaypoint(lead) end end
+function Points:Skip()
+    if not self:Leading() then return end
+    if target then _G.TomTom:RemoveWaypoint(target) else self.API:RemoveWaypoint(lead) end
+end
 
 local API = { waypoints = {}, Trailwise = true, version = "Trailwise" }
 Points.API = API
@@ -196,9 +202,22 @@ function Points:Update(elapsed)
         and math.sqrt((lead.north - me.x) ^ 2 + (lead.west - me.y) ^ 2) < ARRIVE then API:RemoveWaypoint(lead) end
 end
 
--- Con TomTom instalado se le deja su sitio.
+-- Con TomTom instalado, los puntos son suyos: Trailwise lleva por el terreno al que señale su flecha. Se sigue una copia
+-- porque TomTom guarda los suyos entre sesiones.
+local function mirror(_, uid)
+    if Nav.integrated then return end
+    target = uid
+    lead = uid and { uid[1], uid[2], uid[3], title = uid.title } or nil
+    list = { lead }
+    follow()
+end
+
 function Points:Enable()
-    if _G.TomTom then return end
+    if _G.TomTom then
+        self.mirror = true
+        if type(_G.TomTom.RegisterCallback) == "function" then _G.TomTom.RegisterCallback(self, "ArrowTargetChanged", mirror) end
+        return
+    end
     _G.TomTom = API
     _G.SLASH_TRAILWISE1 = "/way"
     SlashCmdList.TRAILWISE = way

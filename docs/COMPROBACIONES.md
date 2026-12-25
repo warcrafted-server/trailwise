@@ -11,7 +11,7 @@ Probada por el usuario el 2026-12-25 (falta lo que está sin marcar). Con la cop
 - [x] Alt+clic en el mapa marca un punto; clic derecho lo quita. Los puntos siguen tras `/reload`.
 - [x] Al desviarte, el camino se rehace desde donde estás.
 - [ ] Un punto de Questie llega a Trailwise.
-- [ ] Con TomTom activado, `/way` sigue siendo de TomTom y no hay errores.
+- [ ] Con TomTom activado y sin Uniframe, `/way` es de TomTom y la flecha de Trailwise lleva al mismo punto por el terreno.
 
 Con Uniframe:
 

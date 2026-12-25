@@ -25,8 +25,8 @@ LINKS = {
 }
 
 
-def runtime(ready=True):
-    """ready: con todo lo que aún no se ha estrenado (Core/Options.lua, LATER)."""
+def runtime(ready=True, before=""):
+    """ready: con todo lo que aún no se ha estrenado (Core/Options.lua, LATER). before: Lua previo a cargar el addon."""
     lua = lua51.LuaRuntime(unpack_returned_tuples=True, encoding="latin-1")
     g = lua.globals()
     g.debugprofilestop = lambda: time.perf_counter() * 1000
@@ -52,6 +52,7 @@ def runtime(ready=True):
             if k:match("^%u") then return function() end end end}
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
+    lua.execute(before)
     for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
@@ -124,6 +125,27 @@ def interface():
     print("ok  puntos, flecha y minimapa")
 
 
+def tomtom():
+    """Con TomTom instalado los puntos son suyos y Trailwise lleva por el terreno al que señale su flecha."""
+    lua = runtime(before="""GONE={} TrailwiseCharDB={points={{9,0.5,0,title="viejo",from="Nav/way",lead=true}}}
+        TomTom={RegisterCallback=function(_,event,fn) if event=="ArrowTargetChanged" then TARGET=function(uid) fn(event,uid) end end end,
+            RemoveWaypoint=function(_,uid) GONE[uid]=true TARGET(nil) end}""")
+    lua.execute("""POS[1],POS[2],POS[3]=0,0,7
+        local N,real=Trailwise,TomTom
+        assert(real.Trailwise==nil and not SlashCmdList.TRAILWISE,"no se toca lo de TomTom")
+        NS.Points:Restore() assert(not N:Next(),"los puntos de antes no reaparecen")
+        local a={9,0.1,0,title="a"} TARGET(a) driver.f(driver,0.3)
+        assert(N:Next()[1]==100 and N.title=="a" and TrailwiseArrow.on)
+        assert(a.north==nil and #NS.Points:List()==0,"el punto de TomTom queda intacto y lo dibuja él")
+        local b={9,0.2,0,title="b"} TARGET(b) assert(N.title=="b")
+        N:Follow(7,0,50,{owner="route",title="ruta"}) TARGET(a) assert(N.title=="ruta") N:Stop("route") assert(N.title=="a")
+        NS.Points:Skip() assert(GONE[a] and not N:Next(),"quitarlo en una flecha lo quita en las dos")
+        TARGET(b) POS[1]=195 driver.f(driver,0.6) driver.f(driver,0.6) assert(not N:Next() and not GONE[b],"al llegar, TomTom decide sobre su punto")
+        assert(#TrailwiseCharDB.points==1,"lo guardado se conserva")
+        N.integrated=true TARGET(a) assert(not N:Next())""")
+    print("ok  con TomTom")
+
+
 def stages():
     """Lo que se estrena en otra versión está apagado para quien instala el addon suelto y encendido al integrarlo."""
     lua = runtime(ready=False)
@@ -153,6 +175,7 @@ def stages():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     interface()
+    tomtom()
     stages()
     only = int(sys.argv[1]) if len(sys.argv) > 1 else None
     part = int(sys.argv[2]) if len(sys.argv) > 2 else None

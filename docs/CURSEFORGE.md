@@ -27,7 +27,7 @@
 - Adapts as you move: wander off and it finds a new way from where you are.
 - Shows the walking distance, not the straight line.
 - Waypoints with `/way 45.2 61.8 name` or Alt+click on the map, kept between sessions.
-- No TomTom? Addons that use it, such as Questie, set their waypoints in Trailwise. Got TomTom? Trailwise stays out of its way.
+- No TomTom? Addons that use it, such as Questie, set their waypoints in Trailwise. Got TomTom? Keep using it: Trailwise walks you to whatever its arrow points at.
 
 Options: `/trailwise`. English and Spanish. Each continent loads only when needed.
 
@@ -42,7 +42,7 @@ Options: `/trailwise`. English and Spanish. Each continent loads only when neede
 - Se adapta mientras te mueves: si te desvías, busca otro camino desde donde estés.
 - Dice la distancia andando, no la línea recta.
 - Puntos con `/way 45.2 61.8 nombre` o Alt+clic en el mapa, que se conservan al salir.
-- ¿Sin TomTom? Los addons que lo usan, como Questie, ponen sus puntos en Trailwise. ¿Con TomTom? Trailwise le deja su sitio.
+- ¿Sin TomTom? Los addons que lo usan, como Questie, ponen sus puntos en Trailwise. ¿Con TomTom? Sigue usándolo: Trailwise te lleva por el terreno al punto que señale su flecha.
 
 Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al necesitarlo.
 
@@ -52,7 +52,7 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 
 | Archivo | Qué enseña | Estado |
 |---|---|---|
-| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El camino en el mapa, de las puertas de Ventormenta al bosque | Hecha |
+| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El camino en el mapa, de Ventormenta a Villanorte | Hecha |
 | `docs/img/trailwise-0.1.0-flecha.png` | La flecha: verde de frente, dorada de lado y roja a la espalda | Hecha |
 | `docs/img/trailwise-0.1.0-minimapa.png` | El camino en el minimapa | Hecha |
 
