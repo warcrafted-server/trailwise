@@ -7,3 +7,5 @@
 - [ ] El resto de los idiomas del cliente.
 - [ ] Coste en tiempo y no en yardas, para comparar mejor con los vuelos.
 - [ ] Ruta de misiones (hoy solo en Uniframe).
+- [ ] Sitios guardados: marcar un punto con nombre y volver a él con un clic (propuesta).
+- [ ] Tiempo de llegada bajo la flecha (propuesta).
