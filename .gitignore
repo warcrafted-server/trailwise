@@ -26,3 +26,6 @@ tools/navegador/m.*
 tools/navegador/package-lock.json
 tools/navegador/mapa-*.json
 tools/navegador/*.txt
+
+# Lo genera la publicación
+docs/RELEASE_NOTES.md
