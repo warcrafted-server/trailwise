@@ -10,6 +10,7 @@
 | Versión de juego | WoW Forever 1.60.1 (Interface 16001) |
 | Licencia | «Other» → WNCL-TP-1.0, https://github.com/warcrafted-server/trailwise/blob/master/LICENSE |
 | Código e incidencias | https://github.com/warcrafted-server/trailwise y `/issues` |
+| Web | https://campfire.techmarc.es/trailwise |
 | Project ID | 1901995 |
 
 ## Resumen
@@ -20,15 +21,19 @@
 
 ## Descripción
 
-En [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera, inglés y español.
+[CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera, con el editor en modo Markdown. Inglés primero (lo exige CurseForge) y comandos en **negrita**, nunca entre acentos graves. Las láminas se generan en el repositorio de la web (`herramientas/laminas.py`) y se sirven desde `https://campfire.techmarc.es/curseforge/`: al cambiarlas allí cambian aquí sin tocar el texto.
+
+Al publicar la 0.2.0 se añade compartir sitios de misiones y el tiempo de llegada, y se rehacen las láminas con capturas del aspecto nuevo.
 
 ## Imágenes
 
-| Archivo | Qué enseña | Estado |
-|---|---|---|
-| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El camino en el mapa, de Ventormenta a Villanorte | Hecha |
-| `docs/img/trailwise-0.1.0-flecha.png` | La flecha: verde de frente, dorada de lado y roja a la espalda | Hecha |
-| `docs/img/trailwise-0.1.0-minimapa.png` | El camino en el minimapa | Hecha |
+Galería, en este orden:
+
+| Archivo | Título en CurseForge |
+|---|---|
+| `trailwise-mapa-en.jpg` (carpeta `publico/curseforge/` de la web) (principal) | Around the mountain, along the road |
+| `trailwise-flecha-en.gif` (carpeta `publico/curseforge/` de la web) | The arrow: ahead, turn, behind you |
+| `trailwise-minimapa-en.jpg` (carpeta `publico/curseforge/` de la web) | On your minimap |
 
 ## Primera subida
 
