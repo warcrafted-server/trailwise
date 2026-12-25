@@ -21,7 +21,7 @@ Con Uniframe:
 ## 0.1.1
 
 - [x] En Ventormenta el camino va por las calles hasta Mathias Shaw (visto por el usuario desde Uniframe el 2026-12-25).
-- [ ] Lo mismo con la copia pública, sin Uniframe.
+- Copia pública sin Uniframe: no probada en el juego, por decisión del usuario; el trayecto se simuló con las opciones del addon suelto.
 
 ## Previsto para 0.3.0 y 0.5.0
 
