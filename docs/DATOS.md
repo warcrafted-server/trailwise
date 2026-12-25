@@ -6,6 +6,12 @@
 - **Seguimiento** (`Core/Guide.lua`): mientras andas se vuelve a trazar desde donde estés hasta un punto lejano; cada 15 s se mira si hay un camino mejor.
 - El juego no da la altura del personaje: con varios pisos se sigue el del último trazado.
 
+## Sitios de misiones y cómo se comparten
+
+- **Lo que ya tenemos** (`Data/World.lua`): sitios de cada misión, sacados solo de lo observado jugando. Lo genera `python tools/mundo.py <wowdata/datos/obs.sqlite>`. Cada dato (quién la da, quién la recoge, cada objetivo) lleva la marca de completo o de que aún faltan sitios. Un objetivo está completo con tres sitios distintos.
+- **Lo que falta** (`Core/Learn.lua`): al jugar se compara cada sitio con esa lista. Si está completo no se apunta; si falta, se guarda en `TrailwiseDB.world.found`. Lo ya compartido pasa a `sent` y no se vuelve a pedir. Al actualizar, lo que ya viene completo se olvida.
+- **El enlace** (`Core/Share.lua`): `<web>#1~versión~compilación~instalación~misión.clase.mapa.x.y.quién~…`, hasta 250 sitios (unos 7.500 caracteres). `clase`: `a` la da, `t` la recoge, `1`, `2`… objetivo. `x`, `y`: milésimas de mapa. `quién`: `n` PNJ u `o` objeto con su número, o vacío. `instalación`: ocho cifras al azar para no contar dos veces al mismo; no salen del personaje ni de la cuenta. Lo que va tras `#` no llega al servidor hasta pulsar «Enviar».
+
 ## Lo que se estrena más adelante
 
 El código de vuelos, barcos, ascensores, peligro, cuerpo, enemigos, bajadas y atascos ya está, apagado en la tabla `LATER` de `Core/Options.lua`. Para estrenar algo: quitar sus claves de esa tabla, probarlo en el juego y contarlo en las notas, el README y la ficha. Las pruebas del navegador lo ejercitan todo encendido; `stages()` comprueba lo que ve quien instala la versión.

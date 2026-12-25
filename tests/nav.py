@@ -53,7 +53,7 @@ def runtime(ready=True, before=""):
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
-    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "Panel"):
+    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:

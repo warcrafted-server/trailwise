@@ -32,4 +32,7 @@ Core/Links.lua
 Core/Taxi.lua
 Core/Map.lua
 Core/Corpse.lua
+Data/World.lua
+Core/Learn.lua
+Core/Share.lua
 Core/Panel.lua

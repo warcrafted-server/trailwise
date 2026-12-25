@@ -34,7 +34,32 @@ local ROWS = {
     { "map", T("Dibujar el camino y los puntos en el mapa", "Draw the path and waypoints on the map") },
     { "mapSize", T("Tamaño en el mapa (%)", "Size on the map (%)"), nil, min = 60, max = 180, step = 10 },
     { "points", T("Alt+clic en el mapa marca un punto", "Alt+click on the map sets a waypoint") },
+    { T("Ayudar a completar el mapa", "Help complete the map") },
+    { "share", T("Apuntar los sitios de misiones que falten", "Note down missing quest spots"), T("Solo misiones y coordenadas, y se queda en tu ordenador hasta que tú lo compartas. Al desactivarlo se borra lo apuntado.",
+        "Only quests and coordinates, and it stays on your computer until you share it. Turning it off deletes what was noted.") },
+    { "shareNotice", T("Avisarme cuando haya bastante que compartir", "Remind me when there is enough to share"), T("Como mucho cada 5 días.", "Every 5 days at most.") },
+    { "share", T("Compartir lo apuntado", "Share what was noted"), T("Abre un enlace para copiar. Verás los datos antes de enviarlos.", "Opens a link to copy. You will see the data before sending it."),
+        button = T("Compartir…", "Share…"), click = function() NS.Share:Link() end },
 }
+
+function Panel:Option(key, label, tip, row)
+    local default = Nav:Default(key)
+    local setting = Settings.RegisterAddOnSetting(category, "Trailwise_" .. key, key, NS.DB(), type(default), label, default)
+    setting:SetValueChangedCallback(function() Nav:Changed(key) end)
+    if row.choices then
+        Settings.CreateDropdown(category, setting, function()
+            local box = Settings.CreateControlTextContainer()
+            for _, choice in ipairs(row.choices) do box:Add(choice[1], choice[2]) end
+            return box:GetData()
+        end, tip)
+    elseif row.min then
+        local options = Settings.CreateSliderOptions(row.min, row.max, row.step)
+        options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right)
+        Settings.CreateSlider(category, setting, options, tip)
+    else
+        Settings.CreateCheckbox(category, setting, tip)
+    end
+end
 
 function Panel:Build()
     local layout, head
@@ -49,27 +74,20 @@ function Panel:Build()
                 layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(head))
                 head = nil
             end
-            local default = Nav:Default(key)
-            local setting = Settings.RegisterAddOnSetting(category, "Trailwise_" .. key, key, NS.DB(), type(default), label, default)
-            setting:SetValueChangedCallback(function() Nav:Changed(key) end)
-            if row.choices then
-                Settings.CreateDropdown(category, setting, function()
-                    local box = Settings.CreateControlTextContainer()
-                    for _, choice in ipairs(row.choices) do box:Add(choice[1], choice[2]) end
-                    return box:GetData()
-                end, tip)
-            elseif row.min then
-                local options = Settings.CreateSliderOptions(row.min, row.max, row.step)
-                options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right)
-                Settings.CreateSlider(category, setting, options, tip)
+            if row.button then
+                layout:AddInitializer(CreateSettingsButtonInitializer(label, row.button, row.click, tip, true))
             else
-                Settings.CreateCheckbox(category, setting, tip)
+                self:Option(key, label, tip, row)
             end
         end
     end
     Settings.RegisterAddOnCategory(category)
     _G.SLASH_TRAILWISEOPTIONS1 = "/trailwise"
-    SlashCmdList.TRAILWISEOPTIONS = function() Panel:Open() end
+    SlashCmdList.TRAILWISEOPTIONS = function(text)
+        text = text or ""
+        if (text:match("^%s*comp") or text:match("^%s*share")) and Nav:Get("share") then return NS.Share:Link() end
+        Panel:Open()
+    end
 end
 
 function Panel:Open()

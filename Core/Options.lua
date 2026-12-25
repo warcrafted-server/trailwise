@@ -5,19 +5,20 @@ local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
     spells = true, deadly = true,
-    corpse = true, map = true, mapSize = 100,
+    corpse = true, map = true, mapSize = 100, share = true, shareNotice = true,
 }
 local overrides = {}
 
 -- Lo que ya está hecho pero se estrena en otra versión, con el valor que tiene mientras tanto. Si otro addon (Uniframe)
 -- lleva el navegador, está todo disponible.
 local LATER = {
-    flights = false, links = false,                             -- 0.2.0
-    spells = false,                                             -- 0.3.0
-    corpse = false,                                             -- 0.4.0
-    roads = "always", roadsMargin = 0, deadly = false,          -- 0.5.0
-    camps = false,                                              -- 0.6.0
-    falls = false, snags = false,                               -- 0.7.0
+    share = false, shareNotice = false,                        -- 0.2.0
+    flights = false, links = false,                             -- 0.3.0
+    spells = false,                                             -- 0.4.0
+    corpse = false,                                             -- 0.5.0
+    roads = "always", roadsMargin = 0, deadly = false,          -- 0.6.0
+    camps = false,                                              -- 0.7.0
+    falls = false, snags = false,                               -- 0.8.0
 }
 NS.LATER, Nav.LATER = LATER, LATER
 
@@ -44,6 +45,7 @@ function Nav:Changed(key)
     if TRACED[key] then self:Forget() end
     if NS.Arrow then NS.Arrow:Apply() end
     if NS.Corpse then NS.Corpse:Check() end
+    if key == "share" and not self:Get(key) then NS.Learn:Wipe() end
 end
 
 -- El addon que lo integra manda sobre lo guardado (Uniframe tiene sus propias opciones). shared: solo lo usa, y las opciones
