@@ -22,7 +22,8 @@ function Share:Due()
     if Nav.integrated or not Nav:Get("share") or not Nav:Get("shareNotice") then return false end
     local world = Learn.Store()
     if not world.asked then world.asked = time() - EVERY + FIRST end
-    return time() - world.asked >= EVERY and Learn:Count() >= ENOUGH and IsResting() and not InCombatLockdown()
+    -- Un solo aviso por sesión, sea del addon nuestro que sea.
+    return not _G.CampfireAsked and time() - world.asked >= EVERY and Learn:Count() >= ENOUGH and IsResting() and not InCombatLockdown()
         and not IsInInstance()
 end
 
@@ -95,6 +96,7 @@ end
 
 function Share:Ask()
     Learn.Store().asked = time()
+    _G.CampfireAsked = true
     show()
     frame.text:SetText(string.format(T(
         "Jugando has descubierto |cffffd100%d|r sitios de misiones que al mapa de Trailwise aún le faltan. Compártelos y mejoraremos el addon día a día.\n\n|cff9d9d9dSolo van misiones y coordenadas. Nada de tu personaje ni de tu cuenta.|r",

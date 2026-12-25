@@ -77,7 +77,7 @@ lua.execute("""
     FIGHT=true assert(not S:Due()) FIGHT=false REST=false assert(not S:Due()) REST=true
     TrailwiseDB.shareNotice=false assert(not S:Due()) TrailwiseDB.shareNotice=nil
     S:Try() assert(S.frame:IsShown() and S.frame.text.text:find("20",1,true) and S.frame.yes:IsShown() and S.frame.never:IsShown())
-    assert(not S:Due(),"ya se ha avisado") NOW=NOW+4*86400 assert(not S:Due()) NOW=NOW+86400 assert(S:Due())
+    assert(not S:Due(),"ya se ha avisado") NOW=NOW+4*86400 assert(not S:Due()) NOW=NOW+86400 assert(not S:Due(),"uno por sesión") CampfireAsked=nil assert(S:Due())
 
     -- El enlace: al copiarlo se dan por enviados y no se vuelven a apuntar; el último se puede recuperar.
     S:Link() CODE=S.code assert(S.frame.box.text==S.URL.."#"..CODE and not S.frame.never:IsShown() and L:Count()==20)
