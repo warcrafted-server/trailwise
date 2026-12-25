@@ -2,8 +2,7 @@
 
 ## Antes de publicar la 0.1.0
 
-- [ ] Acabar de probarla en el juego: con Questie y con TomTom (`docs/COMPROBACIONES.md`).
-- [ ] Proyecto en CurseForge y clave (`docs/CURSEFORGE.md`).
+- [ ] Clave en GitHub, subida y tag, con la aprobación del usuario (`docs/CURSEFORGE.md`).
 
 ## Después
 
