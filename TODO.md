@@ -4,8 +4,7 @@
 
 - [ ] Licencia (con la autorización del usuario) y revisión del material de terceros.
 - [ ] Acabar de probarla en el juego: con Questie y con TomTom (`docs/COMPROBACIONES.md`).
-- [ ] Icono y logo propios: ahora son provisionales, con las iniciales.
-- [ ] Capturas, proyecto en CurseForge y clave (`docs/CURSEFORGE.md`).
+- [ ] Capturas del mapa y de las opciones, proyecto en CurseForge y clave (`docs/CURSEFORGE.md`).
 
 ## Después
 

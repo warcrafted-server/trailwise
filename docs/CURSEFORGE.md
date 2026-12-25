@@ -48,11 +48,14 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 
 **Es una de las primeras versiones y crecerá a menudo.** ¿Un sitio donde el camino está mal? Dinos la zona y las coordenadas.
 
-## Imágenes que faltan (las hace el usuario)
+## Imágenes
 
-1. `docs/img/trailwise-0.1.0-mapa.png` (principal): el mapa con un camino que rodea una montaña.
-2. `docs/img/trailwise-0.1.0-flecha.png`: la flecha en el juego con el minimapa a la vista.
-3. `docs/img/trailwise-0.1.0-opciones.png`: la página de opciones.
+| Archivo | Qué enseña | Estado |
+|---|---|---|
+| `docs/img/trailwise-0.1.0-mapa.png` (principal) | El mapa con un camino que rodea una montaña | Falta: con Trailwise solo, sin paradas numeradas de Uniframe |
+| `docs/img/trailwise-0.1.0-flecha.png` | La flecha: verde de frente, dorada de lado y roja a la espalda | Hecha |
+| `docs/img/trailwise-0.1.0-minimapa.png` | El camino en el minimapa | Hecha |
+| `docs/img/trailwise-0.1.0-opciones.png` | La página de opciones | Falta |
 
 ## Primera subida
 
@@ -67,8 +70,8 @@ Opciones: `/trailwise`. En español e inglés. Cada continente se carga solo al 
 | Qué | Estado |
 |---|---|
 | Textos en los dos idiomas | Hechos |
-| Logo e icono | Provisionales (iniciales) |
-| Licencia | Espera al usuario |
-| Capturas | Esperan al usuario |
+| Logo e icono | Hechos (imagen del usuario, `tools/preparar_icono.py`) |
+| Licencia | Propuesta; espera autorización |
+| Capturas | Dos hechas; faltan el mapa y las opciones |
 | Project ID y clave | Esperan al usuario |
 | Prueba en el juego | Hecha; falta con Questie y con TomTom |
