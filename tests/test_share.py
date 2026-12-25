@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Lo que se apunta mientras se juega y el enlace para compartirlo."""
+import base64
+import random
 import re
 import sys
+import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -20,6 +23,24 @@ lua = runtime(before="""
     IsControlKeyDown=function() return true end IsMetaKeyDown=function() return false end TrailwiseDB={}
     function set(n) OBJ={[99900]={{type="monster",numFulfilled=n[1]},{type="item",numFulfilled=n[2]}}} end LOG={{questID=99900}} set({0,0})
 """)
+
+
+def comprimir(texto, _):
+    z = zlib.compressobj(9, zlib.DEFLATED, -15)
+    return (z.compress(texto.encode("latin-1")) + z.flush()).decode("latin-1")
+
+
+def abrir(codigo):
+    """Lo que hará la web: el texto original de un enlace."""
+    assert re.fullmatch(r"trailwise\.1z\.[\w-]+", codigo), codigo[:80]
+    datos = codigo[len("trailwise.1z."):]
+    return zlib.decompress(base64.urlsafe_b64decode(datos + "=" * (-len(datos) % 4)), -15).decode("latin-1")
+
+
+lua.globals().C_EncodingUtil.CompressString = comprimir
+lua.globals().C_EncodingUtil.EncodeBase64 = lambda s: base64.b64encode(s.encode("latin-1")).decode()
+azar = random.Random(1)
+lua.globals().AZAR = lambda n: azar.randrange(n)
 lua.execute("""
     local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end
     local L,S,W=NS.Learn,NS.Share,NS.World
@@ -61,20 +82,28 @@ lua.execute("""
     -- Una versión nueva que ya lo trae completo: se olvida.
     W[990000]="a!9,500,500,n1" L:Prune() assert(not TrailwiseDB.world.sent["990000.a"] and TrailwiseDB.world.sent["990001.a"])
     -- Muchos: van por tandas.
-    for q=992000,992399 do L:Add(q,"a",{1429,500,500,"n123456"}) end LONG,N=L:Code() assert(N==250)
+    for q=992000,993199 do L:Add(q,"a",{1429,AZAR(1000),AZAR(1000),"n"..AZAR(270000)}) end S:Link() LONG=S.code
+    S:Copied() assert(L:Count()==200 and S.frame.yes:IsShown() and S.frame.yes.text=="Siguiente" and S.frame.text.text:find("200",1,true))
+    S:Link() S:Copied() assert(L:Count()==0 and not S.frame.yes:IsShown())
+    -- Un cliente que no sepa comprimir manda el texto tal cual.
+    L:Add(994000,"a",{9,1,1,""}) local keep=C_EncodingUtil.CompressString C_EncodingUtil.CompressString=nil assert(L:Code():find("^trailwise%.1%.0%.2%.0~")) C_EncodingUtil.CompressString=keep
     -- Apagarlo borra lo apuntado y deja de apuntar. Integrado en otro addon, tampoco.
     TrailwiseDB.share=false Trailwise:Changed("share") assert(TrailwiseDB.world==nil) QUEST=99950 GUID.npc="Creature-0-1-2-3-77-000ABC"
     L:OnEvent("QUEST_DETAIL") assert(L:Count()==0) TrailwiseDB.share=nil
     Trailwise:Configure({}) L:OnEvent("QUEST_DETAIL") assert(L:Count()==0 and not S:Due()) Trailwise:Release()
 """)
 code, long = str(lua.globals().CODE), str(lua.globals().LONG)
-assert re.fullmatch(r"1~0\.2\.0~70009~[0-9a-f]{8}(~\d+\.\w+\.\d+\.\d+\.\d+\.(?:[no]\d+)?)+", code), code
-assert len(long) < 9000, len(long)
-print(f"ok  apuntar y compartir ({len(code)} caracteres con 20 sitios, {len(long)} con 250)")
+texto = abrir(code)
+assert re.fullmatch(r"0\.2\.0~70009~[0-9a-f]{8}(~\d+\.\w+\.\d+\.\d+\.\d+\.(?:[no]\d+)?)+", texto), texto
+assert abrir(long).count("~") == 1002 and len(long) < 18000, len(long)
+print(f"ok  apuntar y compartir ({len(code)} caracteres con 20 sitios, {len(long)} con 1000)")
 
 # Lo que aún no se ha estrenado no apunta ni avisa a quien instala el addon.
 suelto = runtime(ready=False)
-suelto.execute("assert(NS.LATER.share==false and Trailwise:Get('share')==false and not NS.Share:Due())")
+if suelto.eval("NS.LATER.share==false"):
+    suelto.execute("assert(Trailwise:Get('share')==false and not NS.Share:Due())")
+else:
+    assert suelto.eval("NS.Share.URL").startswith("https://"), "falta la dirección pública de la web"
 
 # Los datos incluidos salen solo de lo observado y tienen la forma que lee el addon.
 mundo = (Path(__file__).resolve().parents[1] / "Data" / "World.lua").read_text(encoding="utf-8")

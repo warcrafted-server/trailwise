@@ -9,8 +9,8 @@ NS.Learn = Learn
 local Nav = _G.Trailwise
 local NEAR = 15         -- milésimas de mapa: más cerca es el mismo sitio (igual que en tools/mundo.py)
 local PLACES = 5        -- sitios por dato
-local MAX = 2000        -- datos guardados sin enviar
-local BATCH = 250       -- datos por envío: cabe de sobra en la dirección de cualquier navegador
+local MAX = 5000        -- datos guardados sin enviar
+local BATCH = 1000      -- datos por enlace: unos 16.000 caracteres comprimidos; si hay más, van en el siguiente
 local SETTLE = 10       -- al entrar, los contadores llegan de cero a su valor: eso no es avanzar
 local LOOT = 5          -- segundos en que un avance se atribuye al último botín
 
@@ -88,8 +88,20 @@ local function here(who)
     return { map, math.floor(x * 1000 + 0.5), math.floor(y * 1000 + 0.5), who or "" }
 end
 
--- Texto para enviar: «1~versión~compilación~instalación~misión.clase.mapa.x.y.quién~…». Todo son números de misiones y de
--- sitios, a la vista y sin cifrar. «instalación» es un número al azar para no contar dos veces al mismo; no dice quién es.
+-- Comprimido y apto para una dirección, o tal cual si el cliente no sabe comprimir.
+local function pack(text)
+    local util, method = _G.C_EncodingUtil, Enum.CompressionMethod
+    if util and util.CompressString and util.EncodeBase64 and method then
+        local ok, packed = pcall(function() return util.EncodeBase64(util.CompressString(text, method.Deflate)) end)
+        if ok and type(packed) == "string" then
+            return "trailwise.1z." .. packed:gsub("[+/=]", { ["+"] = "-", ["/"] = "_", ["="] = "" })
+        end
+    end
+    return "trailwise.1." .. text
+end
+
+-- Texto para enviar: «trailwise.1.versión~compilación~instalación~misión.clase.mapa.x.y.quién~…» (1z: comprimido). Todo son
+-- números de misiones y de sitios. «instalación» es un número al azar para no contar dos veces al mismo; no dice quién es.
 function Learn:Code()
     local world, lines, batch = store(), {}, {}
     if not world.id then
@@ -110,7 +122,7 @@ function Learn:Code()
     end
     if #lines == 0 then return nil, 0 end
     local version = C_AddOns.GetAddOnMetadata("Trailwise", "Version") or C_AddOns.GetAddOnMetadata("TrailwiseDev", "Version") or "0"
-    return table.concat({ "1", version, (select(2, GetBuildInfo())), world.id, table.concat(lines, "~") }, "~"), #lines, batch
+    return pack(table.concat({ version, (select(2, GetBuildInfo())), world.id, table.concat(lines, "~") }, "~")), #lines, batch
 end
 
 -- El jugador ha copiado ese envío: no se le vuelve a pedir. Se conserva el texto por si no llegó a pegarlo.

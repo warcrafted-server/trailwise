@@ -8,7 +8,9 @@ NS.Share = Share
 local Nav, Learn = _G.Trailwise, NS.Learn
 local T = NS.T
 
-Share.URL = ""              -- web que recibe los datos; mientras no la haya, `share` sigue en LATER (Options.lua)
+-- Web que recibe los datos (repositorio addons-web). De momento la de pruebas, en este mismo ordenador: antes de quitar `share`
+-- de LATER (Options.lua) hay que poner la definitiva, y las pruebas lo comprueban.
+Share.URL = "http://127.0.0.1:8787/"
 local DAY = 86400
 local EVERY = 5 * DAY       -- como mucho un aviso cada tanto…
 local FIRST = 1 * DAY       -- …y el primero, al poco de instalarlo
@@ -76,7 +78,6 @@ local function build()
     end
     frame.no = button(100, -18, function() frame:Hide() end)
     frame.yes = button(110, -122, function() Share:Link() end)
-    frame.yes:SetText(T("Compartir", "Share"))
 end
 
 local function show(link)
@@ -84,6 +85,7 @@ local function show(link)
     frame.link = link
     frame.box:SetShown(link ~= nil)
     frame.yes:SetShown(link == nil and Learn:Count() > 0)
+    frame.yes:SetText(T("Compartir", "Share"))
     frame.never:SetShown(link == nil)
     frame.never:SetChecked(not Nav:Get("shareNotice"))
     frame.no:SetText(link and T("Cerrar", "Close") or T("Ahora no", "Not now"))
@@ -95,8 +97,8 @@ function Share:Ask()
     Learn.Store().asked = time()
     show()
     frame.text:SetText(string.format(T(
-        "Jugando has descubierto |cffffd100%d|r sitios de misiones que al mapa de Trailwise aún le faltan. ¿Los compartes para que todos los tengan?\n\n|cff9d9d9dSolo van misiones y coordenadas. Nada de tu personaje ni de tu cuenta.|r",
-        "While playing you found |cffffd100%d|r quest spots still missing from the Trailwise map. Share them so everyone gets them?\n\n|cff9d9d9dOnly quests and coordinates. Nothing about your character or account.|r"),
+        "Jugando has descubierto |cffffd100%d|r sitios de misiones que al mapa de Trailwise aún le faltan. Compártelos y mejoraremos el addon día a día.\n\n|cff9d9d9dSolo van misiones y coordenadas. Nada de tu personaje ni de tu cuenta.|r",
+        "While playing you found |cffffd100%d|r quest spots still missing from the Trailwise map. Share them and the addon will get better every day.\n\n|cff9d9d9dOnly quests and coordinates. Nothing about your character or account.|r"),
         Learn:Count()))
 end
 
@@ -126,7 +128,11 @@ function Share:Copied()
     Learn:Taken(self.code, self.batch)
     Learn.Store().asked = time()
     self.batch = nil
-    frame.text:SetText(T("¡Copiado, gracias! Pégalo en tu navegador y pulsa Enviar.", "Copied, thank you! Paste it in your browser and press Send."))
+    local left = Learn:Count()
+    frame.yes:SetShown(left > 0)
+    frame.yes:SetText(T("Siguiente", "Next"))
+    frame.text:SetText(T("¡Copiado, gracias! Pégalo en tu navegador y pulsa Enviar.", "Copied, thank you! Paste it in your browser and press Send.")
+        .. (left > 0 and "\n" .. string.format(T("Quedan %d sitios más: van en otro enlace.", "%d more spots left: they go in another link."), left) or ""))
 end
 
 function Share:Try() if self:Due() then self:Ask() end end
