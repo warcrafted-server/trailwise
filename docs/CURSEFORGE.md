@@ -47,5 +47,5 @@ En [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega en
 | Licencia | Aplicada: WNCL-TP-1.0 |
 | Capturas | Hechas |
 | Project ID | Hecho: 1901995 |
-| Clave `CF_API_KEY` en GitHub | Espera confirmación del usuario |
+| Clave `CF_API_KEY` en GitHub | Puesta por el usuario |
 | Prueba en el juego | Hecha |

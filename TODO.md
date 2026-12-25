@@ -1,10 +1,6 @@
 # TODO
 
-## Antes de publicar la 0.1.0
-
-- [ ] Clave en GitHub, subida y tag, con la aprobación del usuario (`docs/CURSEFORGE.md`).
-
-## Después
+## Pendiente
 
 - [ ] Estrenar lo que ya está hecho, por versiones (`docs/PUBLICACIONES.md`).
 - [ ] Recorrido por varios puntos (idea del usuario, 25-12-2026, para una actualización): unir los puntos en orden, tramo actual en vivo y los siguientes apagados; clic en uno para ir directo.
