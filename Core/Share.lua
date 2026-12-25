@@ -8,9 +8,8 @@ NS.Share = Share
 local Nav, Learn = _G.Trailwise, NS.Learn
 local T = NS.T
 
--- Web que recibe los datos (repositorio addons-web). De momento la de pruebas, en este mismo ordenador: antes de quitar `share`
--- de LATER (Options.lua) hay que poner la definitiva, y las pruebas lo comprueban.
-Share.URL = "http://127.0.0.1:8787/"
+-- Web que recibe los datos (repositorio addons-web).
+Share.URL = "https://campfire.techmarc.es/"
 local DAY = 86400
 local EVERY = 5 * DAY       -- como mucho un aviso cada tanto…
 local FIRST = 1 * DAY       -- …y el primero, al poco de instalarlo

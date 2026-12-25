@@ -3,7 +3,7 @@
 ## Pendiente
 
 - [ ] Ver en el juego el aspecto nuevo (0.2.0) y hacer capturas nuevas para la ficha.
-- [ ] 0.3.0, compartir sitios de misiones: la web que los recibe, su dirección en `Share.URL`, la prueba en el juego y contarlo en el README y la ficha.
+- [ ] 0.3.0, compartir sitios de misiones (la web ya recibe en campfire.techmarc.es): la prueba en el juego y contarlo en el README y la ficha.
 - [ ] Estrenar lo que ya está hecho, por versiones (`docs/PUBLICACIONES.md`).
 - [ ] Recorrido por varios puntos (idea del usuario, 25-12-2026, para una actualización): unir los puntos en orden, tramo actual en vivo y los siguientes apagados; clic en uno para ir directo.
 - [ ] El resto de los idiomas del cliente.
