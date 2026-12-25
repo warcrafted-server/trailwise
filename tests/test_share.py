@@ -102,12 +102,11 @@ assert re.fullmatch(r"0\.2\.0~70009~[0-9a-f]{8}(~\d+\.\w+\.\d+\.\d+\.\d+\.(?:[no
 assert abrir(long).count("~") == 1002 and len(long) < 18000, len(long)
 print(f"ok  apuntar y compartir ({len(code)} caracteres con 20 sitios, {len(long)} con 1000)")
 
-# Lo que aún no se ha estrenado no apunta ni avisa a quien instala el addon.
+# Quien instala el addon suelto puede compartir, y se puede apagar.
 suelto = runtime(ready=False)
-if suelto.eval("NS.LATER.share==false"):
-    suelto.execute("assert(Trailwise:Get('share')==false and not NS.Share:Due())")
-else:
-    assert suelto.eval("NS.Share.URL").startswith("https://"), "falta la dirección pública de la web"
+suelto.execute("assert(Trailwise:Get('share') and Trailwise:Get('shareNotice'))")
+suelto.execute("TrailwiseDB={share=false} assert(not Trailwise:Get('share') and not NS.Share:Due())")
+assert suelto.eval("NS.Share.URL").startswith("https://"), "falta la dirección pública de la web"
 
 # Los datos incluidos salen solo de lo observado y tienen la forma que lee el addon.
 mundo = (Path(__file__).resolve().parents[1] / "Data" / "World.lua").read_text(encoding="utf-8")

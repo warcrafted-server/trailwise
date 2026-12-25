@@ -31,21 +31,19 @@ Con Uniframe:
 - [ ] Al llegar a un punto sale «Has llegado» y la flecha se desvanece sola; al marcar otro, vuelve.
 - [ ] El fondo de los textos se ve suave, sin un recuadro.
 
-## Previsto para 0.5.0 y 0.7.0
-
-Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
-
-- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.5.0).
-- [x] Para volver propone el vuelo (0.5.0).
-- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.5.0).
-- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.5.0). Sin ver con la Horda, a Cima del Trueno.
-- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.7.0).
-
-## Previsto para 0.3.0
-
-Con Trailwise y Uniframe activos (así está disponible lo que aún no se ha estrenado):
+Compartir (vale con Uniframe activo o sin él):
 
 - [ ] Al aceptar, avanzar y entregar misiones que falten, `/trailwise compartir` enseña cuántos sitios hay.
 - [ ] Ctrl+C en la ventana copia el enlace entero y da las gracias; al volver a abrirla no hay nada nuevo.
 - [ ] El aviso sale en una posada o ciudad, se cierra con un clic y no vuelve en 5 días; «No volver a avisar» se respeta.
 - [ ] Al entrar en combate, la ventana se cierra sola.
+
+## Previsto para 0.4.0 y 0.6.0
+
+Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
+
+- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.4.0).
+- [x] Para volver propone el vuelo (0.4.0).
+- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.4.0).
+- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.4.0). Sin ver con la Horda, a Cima del Trueno.
+- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.6.0).

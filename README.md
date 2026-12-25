@@ -8,6 +8,7 @@ Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por e
 - **Camino dibujado** en el mapa del mundo y en el minimapa.
 - **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
 - **Puntos** con `/way` o con Alt+clic en el mapa. Se conservan al salir del juego.
+- **Comparte lo que descubres:** apunta los sitios de misiones que aún faltan en su mapa y, si quieres, los envías desde el navegador. Solo misiones y coordenadas, nada de tu personaje.
 - **Compatible con otros addons:** si no tienes TomTom, los que ponen puntos en TomTom (como Questie) los ponen en Trailwise. Si lo tienes, Trailwise te lleva por el terreno al punto que señale su flecha.
 
 ## Requisitos
@@ -25,6 +26,7 @@ Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warc
 | `/way 45.2 61.8 nombre` | Marca un punto en tu zona y te lleva |
 | `/way clear` | Quita todos los puntos |
 | `/trailwise` | Abre las opciones |
+| `/trailwise compartir` | Enlace con los sitios de misiones que has descubierto |
 | Alt+clic en el mapa | Marca un punto |
 | Clic en un punto del mapa | Ir a ese. Con el botón derecho, se quita |
 | Ctrl+arrastrar la flecha | La mueve. Clic derecho: quita el punto actual |

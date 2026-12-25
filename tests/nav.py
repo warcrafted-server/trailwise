@@ -183,12 +183,13 @@ def stages():
         -- Página de opciones: solo lo estrenado, sin secciones vacías.
         local rows,heads={},{} N:Release() assert(not N.integrated) TrailwiseDB={}
         MinimalSliderWithSteppersMixin={Label={Right=1}} CreateSettingsListSectionHeaderInitializer=function(t) return t end
+        CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTON=text end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
         Settings={RegisterVerticalLayoutCategory=function(t) assert(t=="Trailwise") return {GetID=function() return 7 end},{AddInitializer=function(_,t) heads[#heads+1]=t end} end,
             RegisterAddOnSetting=function(_,id,key) rows[key]=id return {SetValueChangedCallback=function() end} end,CreateDropdown=function() end,CreateSlider=function() end,CreateCheckbox=function() end,
             CreateSliderOptions=function() return {SetLabelFormatter=function() end} end,RegisterAddOnCategory=function() end,OpenToCategory=function(id) OPENED=id end}
         NS.Panel:Build() assert(rows.arrow and rows.map and not rows.flights and not rows.roads and not rows.camps)
-        assert(#heads==2 and heads[1]=="Flecha",heads[1])
+        assert(rows.share and rows.shareNotice and BUTTON:find("^Compartir") and #heads==3 and heads[1]=="Flecha",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)""")
     print("ok  estrenos y página de opciones")
 

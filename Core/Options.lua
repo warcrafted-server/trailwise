@@ -12,13 +12,12 @@ local overrides = {}
 -- Lo que ya está hecho pero se estrena en otra versión, con el valor que tiene mientras tanto. Si otro addon (Uniframe)
 -- lleva el navegador, está todo disponible.
 local LATER = {
-    share = false, shareNotice = false,                        -- 0.3.0
-    flights = false, links = false,                             -- 0.4.0
-    spells = false,                                             -- 0.5.0
-    corpse = false,                                             -- 0.6.0
-    roads = "always", roadsMargin = 0, deadly = false,          -- 0.7.0
-    camps = false,                                              -- 0.8.0
-    falls = false, snags = false,                               -- 0.9.0
+    flights = false, links = false,                             -- 0.3.0
+    spells = false,                                             -- 0.4.0
+    corpse = false,                                             -- 0.5.0
+    roads = "always", roadsMargin = 0, deadly = false,          -- 0.6.0
+    camps = false,                                              -- 0.7.0
+    falls = false, snags = false,                               -- 0.8.0
 }
 NS.LATER, Nav.LATER = LATER, LATER
 
