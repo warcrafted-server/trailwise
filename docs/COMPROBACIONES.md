@@ -24,5 +24,6 @@ Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
 
 - [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.3.0).
 - [x] Para volver propone el vuelo (0.3.0).
-- [ ] El maestro de vuelo de Claro de la Luna ofrece ese vuelo y la flecha lleva bien desde donde deja el hechizo (0.3.0).
+- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.3.0).
+- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.3.0). Sin ver con la Horda, a Cima del Trueno.
 - [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.5.0).

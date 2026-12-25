@@ -8,4 +8,5 @@
 - [ ] Coste en tiempo y no en yardas, para comparar mejor con los vuelos.
 - [ ] Ruta de misiones (hoy solo en Uniframe).
 - [ ] Sitios guardados: marcar un punto con nombre y volver a él con un clic (propuesta).
+- [ ] Destinos en la planta de arriba de un edificio: la flecha se queda a 10-15 m (visto en Claro de la Luna el 25-12-2026). Poca prioridad: el personaje ya se ve.
 - [ ] Tiempo de llegada bajo la flecha (propuesta).
