@@ -108,6 +108,12 @@ def interface():
                 assert(i==2 or i==n or math.abs(ox[i]-100)<=10 and oy[i]<=10,"la curva no pasa del radio")
             end
             assert(NS.Line.Curve({0,50,100},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({0,0,5},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({4},{4},1,10,ox,oy)==1)
+            do  -- ningún trozo queda más corto que gruesa es la línea
+                local seen={} local one={SetVertexColor=function() end,SetAlpha=function() end,SetThickness=function() end,Show=function() end,
+                    SetStartPoint=function(_,_,_,x,y) seen[1],seen[2]=x,y end,SetEndPoint=function(_,_,_,x,y) seen[3],seen[4]=x,y end}
+                NS.Line.Draw({one,one},nil,"CENTER",0,0,1,0,3,2.5,NS.Line.GOLD) assert(math.abs(seen[3]-seen[1]-6.5)<0.001 and math.abs(seen[1]+seen[3]-1)<0.001,"trozo corto")
+                NS.Line.Draw({one,one},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.GOLD) assert(seen[1]==0 and seen[3]==50)
+            end
             n=NS.Line.Curve({0,10,0},{0,0,0},3,10,ox,oy) for i=1,n do assert(ox[i]==ox[i] and ox[i]>=0 and ox[i]<=10,"media vuelta") end
         end
         -- Al llegar se dice, y se apaga solo; si queda otro punto se sigue sin despedida.

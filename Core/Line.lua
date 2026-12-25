@@ -21,7 +21,15 @@ function Line.New(layer)
     return pair
 end
 
+-- El juego no siempre pinta una línea más corta que gruesa y el camino quedaba con cortes en las curvas:
+-- los trozos cortos se alargan por los dos extremos, sobre los de al lado.
 function Line.Draw(pair, layer, corner, x1, y1, x2, y2, width, edge, color, alpha)
+    local dx, dy = x2 - x1, y2 - y1
+    local long, least = sqrt(dx * dx + dy * dy), width + edge + 1
+    if long > 0 and long < least then
+        local more = (least / long - 1) / 2
+        x1, y1, x2, y2 = x1 - dx * more, y1 - dy * more, x2 + dx * more, y2 + dy * more
+    end
     pair[2]:SetVertexColor(color[1], color[2], color[3])
     for index, one in ipairs(pair) do
         one:SetAlpha(alpha or 1)

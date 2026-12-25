@@ -1,13 +1,14 @@
-"""Dibuja las texturas del camino y de la sombra del texto. Uso: python tools/trazo.py   (necesita Pillow)
+"""Dibuja las texturas del camino, de la sombra del texto y del botón del minimapa. Uso: python tools/trazo.py   (necesita Pillow)
 
-Van en blanco y gris: el color lo pone el addon (dorado a pie, azul volando, oscuro el borde).
+El camino y la sombra van en blanco y gris: el color lo pone el addon (dorado a pie, azul volando, oscuro el borde).
   Media/Path.tga   corte transversal de la línea: canto suave y algo más claro por el centro; se estira a lo largo
   Media/Shade.tga  mancha oscura y difuminada para que el texto se lea sobre cualquier fondo
+  Media/MinimapIcon.tga  flecha dorada sobre fondo oscuro: a 20 píxeles el dibujo de Icon.tga no se distingue
 """
 from math import cos, pi
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 MEDIA = Path(__file__).resolve().parents[1] / "Media"
 
@@ -38,6 +39,27 @@ def sombra(ancho=128, alto=64):
     return m
 
 
+def boton(lado=32, detalle=16):
+    n = lado * detalle
+    m = Image.new("RGBA", (n, n), (0, 0, 0, 255))
+    d = ImageDraw.Draw(m)
+    for paso in range(60):                                        # fondo verde azulado, más claro por el centro
+        r, t = n * .72 * (1 - paso / 60), paso / 60
+        d.ellipse((n / 2 - r, n / 2 - r, n / 2 + r, n / 2 + r), fill=(round(8 + 14 * t), round(26 + 44 * t), round(34 + 50 * t), 255))
+
+    def poner(puntos, escala=1.0):                                # girada hacia arriba a la derecha
+        c = cos(pi / 4)
+        return [(n * (.47 + (x - y) * c * escala), n * (.53 + (x + y) * c * escala)) for x, y in puntos]
+
+    punta, izquierda, muesca, derecha = (0, -.46), (-.31, .33), (0, .17), (.31, .33)
+    contorno = poner((punta, izquierda, muesca, derecha))
+    d.line(contorno + contorno[:2], fill=(20, 10, 0, 255), width=round(n * .11), joint="curve")
+    d.polygon(poner((punta, izquierda, muesca)), fill=(255, 226, 96, 255))
+    d.polygon(poner((punta, derecha, muesca)), fill=(226, 140, 22, 255))
+    return m.resize((lado, lado), Image.LANCZOS)
+
+
 if __name__ == "__main__":
     linea().save(MEDIA / "Path.tga")
     sombra().save(MEDIA / "Shade.tga")
+    boton().save(MEDIA / "MinimapIcon.tga")
