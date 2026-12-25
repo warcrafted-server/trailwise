@@ -9,8 +9,10 @@
 | Categorías | Map & Minimap (principal), Quests & Leveling |
 | Versión de juego | WoW Forever 1.60.1 (Interface 16001) |
 | Licencia | «Other» → WNCL-TP-1.0, https://github.com/warcrafted-server/trailwise/blob/master/LICENSE |
-| Código e incidencias | https://github.com/warcrafted-server/trailwise y `/issues` |
-| Web | https://campfire.techmarc.es/trailwise |
+| Wiki | https://campfire.techmarc.es/trailwise |
+| Source | https://github.com/warcrafted-server/trailwise |
+| Issues | El propio de CurseForge |
+| Website (Social links) | https://campfire.techmarc.es |
 | Project ID | 1901995 |
 
 ## Resumen
