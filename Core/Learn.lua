@@ -164,11 +164,13 @@ function Learn:Check()
         if id and id > 0 then
             fresh[id] = {}
             for n, objective in ipairs(C_QuestLog.GetQuestObjectives(id) or {}) do
-                local count = clean(objective.numFulfilled) or 0
-                if count == 0 and objective.finished then count = 1 end
-                fresh[id][n] = count
                 local before = counts[id] and counts[id][n]
-                if before and count > before and GetTime() >= quiet then advanced(id, n, clean(objective.type)) end
+                local count = objective.numFulfilled or 0
+                -- Oculto por el juego: se sigue con el último conocido, que tomarlo por cero daría un avance falso.
+                if NS.Secret(count) then count = before end
+                if count == 0 and clean(objective.finished) then count = 1 end
+                fresh[id][n] = count
+                if before and count and count > before and GetTime() >= quiet then advanced(id, n, clean(objective.type)) end
             end
         end
     end
@@ -200,8 +202,9 @@ local handlers = {
     end,
 }
 
+-- La entrada al mundo se atiende siempre: `share` puede encenderse justo después, cuando otro addon lo configura.
 function Learn:OnEvent(event)
-    if on() then handlers[event]() end
+    if on() or event == "PLAYER_ENTERING_WORLD" then handlers[event]() end
 end
 
 local events = CreateFrame("Frame")

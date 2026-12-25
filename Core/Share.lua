@@ -28,7 +28,7 @@ function Share:Due()
 end
 
 local function build()
-    frame = CreateFrame("Frame", nil, UIParent, "ButtonFrameTemplateNoPortrait")
+    frame = CreateFrame("Frame", nil, UIParent, "ButtonFrameTemplate")
     frame:SetSize(400, 190)
     frame:SetPoint("TOP", 0, -140)
     frame:SetFrameStrata("DIALOG")
@@ -38,6 +38,7 @@ local function build()
     frame:SetScript("OnDragStart", frame.StartMoving)
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     if frame.SetTitle then frame:SetTitle("Trailwise") end
+    if _G.ButtonFrameTemplate_HidePortrait then _G.ButtonFrameTemplate_HidePortrait(frame) end
     if _G.ButtonFrameTemplate_HideButtonBar then _G.ButtonFrameTemplate_HideButtonBar(frame) end
     if frame.Inset then frame.Inset:Hide() end
 

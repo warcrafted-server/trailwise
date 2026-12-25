@@ -42,7 +42,9 @@ lua.globals().C_EncodingUtil.EncodeBase64 = lambda s: base64.b64encode(s.encode(
 azar = random.Random(1)
 lua.globals().AZAR = lambda n: azar.randrange(n)
 lua.execute("""
-    local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end
+    -- Solo las plantillas que se han visto funcionar en este cliente.
+    local REAL={ButtonFrameTemplate=1,InputBoxTemplate=1,UICheckButtonTemplate=1,UIPanelButtonTemplate=1}
+    local plain=CreateFrame CreateFrame=function(...) local t=select(4,...) assert(not t or REAL[t],t) local f=plain(...) f.Inset=plain() return f end
     local L,S,W=NS.Learn,NS.Share,NS.World
     W[99901]="a!9,500,500,n1;1:9,500,500,n1"
     -- Quien da la misión: su sitio y quién es. Lo que ya está completo no se apunta; lo incompleto, sí.
@@ -61,6 +63,8 @@ lua.execute("""
     AT={9,0.205,0.3} set({5,0}) L:OnEvent("QUEST_LOG_UPDATE") assert(#TrailwiseDB.world.found["99900.1"]==1,"mismo sitio")
     GUID.loot="GameObject-0-1-2-3-66-000ABC" L:OnEvent("LOOT_OPENED") set({5,1}) L:OnEvent("QUEST_LOG_UPDATE")
     assert(TrailwiseDB.world.found["99900.2"][1][4]=="o66")
+    -- Un contador oculto no es un cero: al volver a verse no cuenta como avance.
+    SECRET[4242]=true set({4242,1}) L:OnEvent("QUEST_LOG_UPDATE") AT={9,0.6,0.6} set({5,1}) L:OnEvent("QUEST_LOG_UPDATE") assert(#TrailwiseDB.world.found["99900.1"]==1,"oculto")
     -- Del banco no se aprende nada; dentro de una mazmorra no hay sitio; una posición oculta no se guarda.
     BankFrame=CreateFrame() set({5,2}) AT={9,0.9,0.9} L:OnEvent("QUEST_LOG_UPDATE") BankFrame=nil assert(#TrailwiseDB.world.found["99900.2"]==1)
     AT={9} set({5,3}) L:OnEvent("QUEST_LOG_UPDATE") SECRET[0.77]=true AT={9,0.77,0.1} set({5,4}) L:OnEvent("QUEST_LOG_UPDATE")
