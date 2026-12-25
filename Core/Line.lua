@@ -9,7 +9,7 @@ local acos, ceil, max, min, sqrt, pi = math.acos, math.ceil, math.max, math.min,
 local TEXTURE = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Path"
 local TURN = 0.2        -- giros menores (en radianes) se dejan como están
 local STEP = 0.35       -- lo que gira como mucho cada trozo de una curva
-local THIN, DULL = 0.6, 0.68    -- los tramos de después: grosor y color respecto al que toca seguir
+local THIN, DULL = 0.72, 0.84    -- los tramos de después: grosor y color respecto al que toca seguir
 
 Line.GOLD = { 1, 0.84, 0.16 }    -- a pie: aquí se deja el color elegido en las opciones
 local COLORS = { gold = { 1, 0.84, 0.16 }, white = { 1, 1, 1 }, green = { 0.35, 1, 0.3 }, orange = { 1, 0.5, 0.1 },
