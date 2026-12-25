@@ -172,6 +172,18 @@ def stages():
     print("ok  estrenos y página de opciones")
 
 
+def cellars(lua):
+    """Bajo Ventormenta hay suelo sin salida: el camino va por las calles, no en línea recta por debajo de las casas."""
+    lua.execute("""local S,D=NS.Search,NS.Data local M=D.Map(0)
+        for _,p in ipairs({{-8745,583},{-8814,362},{-8835,490},{-8816,660}}) do
+            for _,s in ipairs(S.Floors(M,D.ToGrid(p[1],p[2]))) do assert(s[5]>80,p[1].." "..s[5]) end end
+        local r=S.Route(0,-8745,583,-8814,362,1e9) assert(r and not r.partial and #r.points>12)
+        for i=2,#r.points do local a,b=r.points[i-1],r.points[i] assert((a[1]-b[1])^2+(a[2]-b[2])^2<80^2,"tramo recto por debajo de las casas") end
+        -- Entrañas solo se une al resto por ascensor y cuenta como sitio de verdad.
+        local deep=false for _,s in ipairs(S.Floors(M,D.ToGrid(1595,188))) do deep=deep or s[5]<-30 end assert(deep,"Entrañas")""")
+    print("ok  suelos ocultos bajo Ventormenta")
+
+
 def spells(lua):
     """A un nivel bajo no se le manda por una zona mortal; el druida va a Claro de la Luna con su hechizo y vuelve volando."""
     lua.execute("""local N,shore,glade=Trailwise,{6341,558},{7848,-2216}
@@ -334,8 +346,11 @@ def main():
                 return ready,n,(os.clock()-s)*1000,worst*1000,known,short,N:Cost(nil,N.CostKey(l[2][1],l[2][2])) and true or false,NS.Survey.problem or "" end""")(m, lua.table_from([lua.table_from(p) for p in spots]))
             print(f"costes entre 40 sitios: {got[1]} fotogramas, {got[2]:.0f} ms de trabajo, peor {got[3]:.0f} ms, {got[4]} pares, {got[5]} imposibles {got[7]}")
             bad += not got[0] or got[4] < 1560 or got[5] > 0 or not got[6]
+            if m == 0:
+                cellars(lua)
             if m == 1:
                 spells(lua)
+                lua.execute("""local top=false for _,s in ipairs(NS.Search.Floors(NS.Data.Map(1),NS.Data.ToGrid(-1285,185))) do top=top or s[5]>120 end assert(top,"Cima del Trueno")""")
             # Los enlaces fijos se usan aunque el viaje sea corto, y desde otro continente se va al embarque.
             for name, o, d, want in LINKS[m]:
                 got = lua.eval("""function(m,ax,ay,dm,bx,by) TrailwiseCharDB={taxi={}} NS.Taxi.air=nil local N=Trailwise N:Stop() N:Forget() POS[1],POS[2],POS[3]=ax,ay,m

@@ -5,6 +5,7 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | Versión | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|
 | 0.1.0 | Flecha, camino por el terreno, mapa, minimapa y puntos | sí | 2026-12-25 |
+| 0.1.1 (prevista) | Corrección: en Ventormenta el camino pasaba por debajo de las casas; dibujo más fino en el mapa | | |
 | 0.2.0 (prevista) | Vuelos, barcos, zepelines, tranvía y ascensores | | |
 | 0.3.0 (prevista) | Recorrido por varios puntos: 1 → 2 → 3; hechizo del druida a Claro de la Luna y su vuelo de vuelta | | |
 | 0.4.0 (prevista) | Guía hasta el cuerpo al morir | | |

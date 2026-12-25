@@ -10,7 +10,7 @@ local Nav = _G.Trailwise
 local abs = math.abs
 local EVERY = 0.1
 local PIN, SHADOW, LINE = 16, 6, 3
-local BEND = 12         -- los giros a menos yardas del anterior no se aprecian en el mapa
+local BEND = 4         -- los giros a menos yardas del anterior no se aprecian en el mapa
 
 local layer
 local lines, pins, signature, wait = {}, {}, nil, 0

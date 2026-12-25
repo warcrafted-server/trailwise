@@ -225,6 +225,80 @@ function Search.Fine(M, starts, goals, allowed, limit, forward)
     return best, cross, ids, { PX[id], PZ[id] }, { want[last][3], want[last][4] }
 end
 
+-- Bajo algunas ciudades y dentro de las montañas hay suelo que nadie pisa, sin salida al resto del mundo. Un paso es bueno
+-- si su grupo es grande o si a él lleva un enlace fijo (Cima del Trueno solo se une al resto por sus ascensores).
+local GROUP, NEXT = 400, 60 / CELL
+local function connected(M)
+    if M.good then return M.good end
+    local first, to, group, sizes, good = M.first, M.to, {}, {}, {}
+    for g = 1, M.gates do
+        if not group[g] then
+            local id, queue, n, i = #sizes + 1, { g }, 1, 1
+            group[g] = id
+            while i <= n do
+                local a = queue[i]
+                for k = first[a], first[a + 1] - 1 do
+                    local b = to[k]
+                    if not group[b] then
+                        n = n + 1
+                        group[b], queue[n] = id, b
+                    end
+                end
+                i = i + 1
+                if i % 2000 == 0 then NS.Pause() end
+            end
+            sizes[id] = n
+            good[id] = n >= GROUP
+        end
+    end
+    for _, link in ipairs(NS.LinkData or {}) do
+        for _, place in ipairs({ link.a, link.b }) do
+            if place[1] == M.id then
+                local x, z = Data.ToGrid(place[2], place[3])
+                local best, id = NEXT * NEXT, nil
+                for g = 1, M.gates do
+                    local d = (M.x[g] - x) ^ 2 + (M.z[g] - z) ^ 2
+                    if d < best and math.abs(M.y[g] - place[4]) < 12 then best, id = d, group[g] end
+                end
+                if id then good[id] = true end
+                NS.Pause()
+            end
+        end
+    end
+    for g = 1, M.gates do group[g] = good[group[g]] end
+    M.good = group
+    return group
+end
+
+-- Polígonos de un sector desde los que se sale al mundo.
+local function open(M, key)
+    local S = Data.Sub(M, key)
+    if S and not S.open then
+        local good, starts = connected(M), {}
+        for _, g in ipairs(M.bySub[key] or {}) do
+            for _, id in ipairs({ M.a[g], M.b[g] }) do
+                if good[g] and floor(id / POLYS) == key then starts[#starts + 1] = { id, 0, M.x[g], M.z[g] } end
+            end
+        end
+        S.open = Search.Fine(M, starts)
+    end
+    return S and S.open or {}
+end
+
+-- Locate sin los suelos aislados, si hay otro igual de cerca o están muy por debajo de él (el sótano de una ciudad). Los demás
+-- se dejan: pueden ser una cima, un canal o una isla de verdad.
+local CLOSE, UNDER = 3, 20
+function Search.Floors(M, gx, gz)
+    local all, least, top = Search.Locate(M, gx, gz), huge, -huge
+    local out, live = {}, {}
+    for i, s in ipairs(all) do
+        live[i] = open(M, floor(s[1] / POLYS))[s[1]] ~= nil
+        if live[i] then least, top = math.min(least, s[2]), max(top, s[5]) end
+    end
+    for i, s in ipairs(all) do if live[i] or s[2] < least - CLOSE and s[5] > top - UNDER then out[#out + 1] = s end end
+    return out
+end
+
 -- Tira de la cuerda por el corredor: deja solo los giros necesarios (algoritmo del embudo).
 function Search.Pull(cross, sx, sz, ex, ez, last)
     -- Al girar en una esquina se pasa por varios cruces que la tocan: vale el polígono del que ya se sale en línea recta.
@@ -327,7 +401,7 @@ end
 -- Suelos de un extremo de enlace: con la altura se descartan los demás pisos.
 local function landing(M, x, z, height)
     local all = Search.Locate(M, x, z)
-    if not height then return all end
+    if not height then return Search.Floors(M, x, z) end
     local out = {}
     for _, s in ipairs(all) do if math.abs(s[5] - height) < 12 then out[#out + 1] = s end end
     return out[1] and out or all
@@ -526,7 +600,7 @@ function Search.Route(map, ax, ay, bx, by, detail, air, start)
     Data.Weigh(M, NS.Risk:Profile(M))
     local gx, gz = Data.ToGrid(ax, ay)
     local hx, hz = Data.ToGrid(bx, by)
-    local S, E = Search.Locate(M, gx, gz), Search.Locate(M, hx, hz)
+    local S, E = Search.Floors(M, gx, gz), Search.Floors(M, hx, hz)
     if not S[1] then return nil, "start" end
     local narrowed
     if start and start.spots then S = start.spots else S, narrowed = settle(M, S, start, gx, gz) end
@@ -669,7 +743,7 @@ function Search.Distances(map, ax, ay, list, air)
     local M = Data.Map(map)
     if not M then return end
     Data.Weigh(M, NS.Risk:Profile(M))
-    local S = Search.Locate(M, Data.ToGrid(ax, ay))
+    local S = Search.Floors(M, Data.ToGrid(ax, ay))
     local out, inside = toGates(M, S, true)
     if air then
         attach(M, air)
@@ -687,7 +761,7 @@ function Search.Distances(map, ax, ay, list, air)
         local key = p[1] .. ":" .. p[2]
         local b = back[key]
         if not b then
-            local E = Search.Locate(M, Data.ToGrid(p[1], p[2]))
+            local E = Search.Floors(M, Data.ToGrid(p[1], p[2]))
             b = { (toGates(M, E)), E }
             back[key] = b
         end
