@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Pruebas del addon fuera del juego: sintaxis, TOC, idiomas, notas y los tests de Lua (con lupa)."""
 from pathlib import Path
+import os
 import re
 import subprocess
 import sys
@@ -71,5 +72,7 @@ for pareja in ([("0", "1"), ("1", "1")], [("0", "2"), ("1", "2")]):
                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)) for partes in pareja]
     for partes, proceso in procesos:
         salida = proceso.communicate()[0].decode("utf-8", "replace")
+        if proceso.returncode and os.environ.get("GITHUB_ACTIONS"):
+            print("::error::" + salida[-3000:].replace("%", "%25").replace("\n", "%0A"))
         assert proceso.returncode == 0, f"nav.py {' '.join(partes)}\n{salida[-3000:]}"
 print(f"{nombre}: todas las comprobaciones pasaron.")

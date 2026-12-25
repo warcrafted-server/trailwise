@@ -226,8 +226,12 @@ def main():
                 local n,frames=0,0
                 for i=2,#t do N:Between(m,t[i-1][1],t[i-1][2],t[i][1],t[i][2]) end
                 N:Follow(m,t[2][1],t[2][2],{})
-                for k=1,2000 do driver.f(driver,0.02) end
-                for i=2,#t do local l=N:Between(m,t[i-1][1],t[i-1][2],t[i][1],t[i][2]) if l and l.yards>0 and #l.points>2 then n=n+1 end end
+                -- El trabajo se reparte por tiempo real: en un equipo lento hacen falta más fotogramas.
+                for k=1,20 do
+                    for j=1,1000 do driver.f(driver,0.02) end
+                    n=0 for i=2,#t do local l=N:Between(m,t[i-1][1],t[i-1][2],t[i][1],t[i][2]) if l and l.yards>0 and #l.points>2 then n=n+1 end end
+                    if n==#t-1 then break end
+                end
                 return n end""")(m, lua.table_from([lua.table_from(p[1:]) for p in places]))
             print(f"tramos entre paradas: {legs} de {len(places) - 1}")
             bad += legs != len(places) - 1

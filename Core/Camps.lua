@@ -5,7 +5,7 @@ local _, NS = ...
 local Camps = { version = 0 }
 NS.Camps = Camps
 
-local floor, sqrt, max, min, pi = math.floor, math.sqrt, math.max, math.min, math.pi
+local floor, max, min, pi = math.floor, math.max, math.min, math.pi
 -- Un enemigo de tu nivel ataca a unas 20 yardas, una menos por cada nivel que le saques.
 local AGGRO, MIN, MAX, MARGIN = 20, 10, 32, 2
 local PRICE, ELITE, TOP = 1.5, 2, 5     -- lo que encarece cada yarda pasar junto a uno, si es de élite, y lo más que suma

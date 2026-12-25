@@ -375,28 +375,28 @@ local function coarse(M, starts, goals, tx, tz, air, need, back)
     local extra, n0 = air and air.extra, M.gates
     -- Volando se avanza más deprisa que andando: la estimación hasta el destino tiene que ser más prudente. Con un
     -- enlace fijo (un portal, un barco) cuenta además lo que falta desde el embarque.
-    local CELL = air and CELL * air.k or CELL
+    local SCALE = air and CELL * air.k or CELL
     local hops = {}
     if tx and air then
         for i, h in ipairs(air.hops) do
             local ax, az = Data.ToGrid(h[1], h[2])
             local bx, bz = Data.ToGrid(h[3], h[4])
-            hops[i] = { ax, az, bx, bz, h[5], h[5] + dist(bx, bz, tx, tz) * CELL }
+            hops[i] = { ax, az, bx, bz, h[5], h[5] + dist(bx, bz, tx, tz) * SCALE }
         end
         for _ = 1, 3 do
             for _, h in ipairs(hops) do
-                for _, o in ipairs(hops) do h[6] = math.min(h[6], h[5] + dist(h[3], h[4], o[1], o[2]) * CELL + o[6]) end
+                for _, o in ipairs(hops) do h[6] = math.min(h[6], h[5] + dist(h[3], h[4], o[1], o[2]) * SCALE + o[6]) end
             end
         end
         for i = #hops, 1, -1 do
-            if hops[i][6] >= dist(hops[i][1], hops[i][2], tx, tz) * CELL then table.remove(hops, i) end
+            if hops[i][6] >= dist(hops[i][1], hops[i][2], tx, tz) * SCALE then table.remove(hops, i) end
         end
     end
     local function left(x, z)
-        local best = dist(x, z, tx, tz) * CELL
+        local best = dist(x, z, tx, tz) * SCALE
         for i = 1, #hops do
             local h = hops[i]
-            local d = dist(x, z, h[1], h[2]) * CELL + h[6]
+            local d = dist(x, z, h[1], h[2]) * SCALE + h[6]
             if d < best then best = d end
         end
         return best
