@@ -10,8 +10,19 @@ local TEXTURE = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Path"
 local TURN = 0.2        -- giros menores (en radianes) se dejan como están
 local STEP = 0.35       -- lo que gira como mucho cada trozo de una curva
 
-Line.GOLD = { 1, 0.84, 0.16 }
+Line.GOLD = { 1, 0.84, 0.16 }    -- a pie: aquí se deja el color elegido en las opciones
+local COLORS = { gold = { 1, 0.84, 0.16 }, white = { 1, 1, 1 }, green = { 0.35, 1, 0.3 }, orange = { 1, 0.5, 0.1 },
+    red = { 1, 0.25, 0.2 }, pink = { 1, 0.45, 0.8 }, purple = { 0.72, 0.45, 1 } }
+local opacity = 1
 Line.SKY = { 0.45, 0.8, 1 }      -- volando: esa línea no se anda
+
+-- Pone el color y la opacidad elegidos; devuelve algo que cambia cuando cambian, para saber si hay que volver a dibujar.
+function Line.Look()
+    local name, alpha = _G.Trailwise:Get("pathColor"), _G.Trailwise:Get("pathAlpha")
+    local color = COLORS[name] or COLORS.gold
+    Line.GOLD[1], Line.GOLD[2], Line.GOLD[3], opacity = color[1], color[2], color[3], alpha / 100
+    return name .. alpha
+end
 
 -- Dos líneas: el borde oscuro y, encima, el color.
 function Line.New(layer)
@@ -32,7 +43,8 @@ function Line.Draw(pair, layer, corner, x1, y1, x2, y2, width, edge, color, alph
     end
     pair[2]:SetVertexColor(color[1], color[2], color[3])
     for index, one in ipairs(pair) do
-        one:SetAlpha(alpha or 1)
+        -- El borde, aún más tenue: queda debajo y ensuciaría el color.
+        one:SetAlpha((alpha or 1) * (index == 1 and opacity * opacity or opacity))
         one:SetThickness(index == 1 and width + edge or width)
         one:SetStartPoint(corner, layer, x1, y1)
         one:SetEndPoint(corner, layer, x2, y2)

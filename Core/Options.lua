@@ -5,7 +5,7 @@ local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowTime = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
     spells = true, deadly = true,
-    corpse = true, map = true, mapSize = 100, share = true, shareNotice = true, button = true,
+    corpse = true, map = true, mapSize = 100, pathColor = "gold", pathAlpha = 100, share = true, shareNotice = true, button = true,
 }
 local overrides = {}
 
@@ -30,6 +30,11 @@ NS.DB = db
 function Nav:Get(key)
     if LATER[key] ~= nil and not self.whole then return LATER[key] end
     if overrides[key] ~= nil then return overrides[key] end
+    return self:Saved(key)
+end
+
+-- Lo elegido en las opciones de aquí, mande quien mande: Uniframe lo respeta al dibujar su mapa.
+function Nav:Saved(key)
     local value = db()[key]
     if value == nil then return defaults[key] end
     return value

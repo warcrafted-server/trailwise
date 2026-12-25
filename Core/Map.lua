@@ -139,7 +139,7 @@ function Map:Update()
     local api, scale = openMap(), world:GetCanvasScale()
     local width, height = canvas:GetSize()
     local me = Nav:Here()
-    local now = table.concat({ map, scale or 1, width, height, api and 1 or 0, Nav:Version(), NS.Points:Version(), Nav:Get("mapSize"),
+    local now = table.concat({ map, scale or 1, width, height, api and 1 or 0, Nav:Version(), NS.Points:Version(), Nav:Get("mapSize"), Line.Look(),
         me and math.floor(me.x / 10) or 0, me and math.floor(me.y / 10) or 0 }, ":")
     if now == signature then return end
     signature = now

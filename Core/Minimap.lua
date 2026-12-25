@@ -85,6 +85,7 @@ function Mini:Update(elapsed)
         layer:SetAllPoints(Minimap)
         layer:SetFrameLevel(Minimap:GetFrameLevel() + 4)
     end
+    Line.Look()
     local half = Minimap:GetWidth() / 2
     local scale = half / C_Minimap.GetViewRadius()
     local turn = GetCVar("rotateMinimap") == "1" and GetPlayerFacing() or 0

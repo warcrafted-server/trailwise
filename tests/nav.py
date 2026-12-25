@@ -108,6 +108,13 @@ def interface():
                 assert(i==2 or i==n or math.abs(ox[i]-100)<=10 and oy[i]<=10,"la curva no pasa del radio")
             end
             assert(NS.Line.Curve({0,50,100},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({0,0,5},{0,0,0},3,10,ox,oy)==3 and NS.Line.Curve({4},{4},1,10,ox,oy)==1)
+            do  -- color y opacidad elegidos
+                local look,old=NS.Line.Look(),TrailwiseDB TrailwiseDB={pathColor="green",pathAlpha=50}
+                assert(NS.Line.Look()~=look and NS.Line.GOLD[1]==0.35)
+                local alphas={} local function one(i) return setmetatable({SetAlpha=function(_,a) alphas[i]=a end},{__index=function() return function() end end}) end
+                NS.Line.Draw({one(1),one(2)},nil,"CENTER",0,0,50,0,3,2.5,NS.Line.GOLD) assert(alphas[1]==0.25 and alphas[2]==0.5)
+                TrailwiseDB=old assert(NS.Line.Look()==look and NS.Line.GOLD[1]==1)
+            end
             do  -- ningún trozo queda más corto que gruesa es la línea
                 local seen={} local one={SetVertexColor=function() end,SetAlpha=function() end,SetThickness=function() end,Show=function() end,
                     SetStartPoint=function(_,_,_,x,y) seen[1],seen[2]=x,y end,SetEndPoint=function(_,_,_,x,y) seen[3],seen[4]=x,y end}
