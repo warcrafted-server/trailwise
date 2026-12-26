@@ -1,9 +1,8 @@
 local ADDON, NS = ...
 
--- El trazo del camino: el mismo en el mapa, en el minimapa y en la ruta de misiones de Uniframe.
+-- El trazo del camino: el mismo en el mapa, en el minimapa y en la ruta de misiones.
 local Line = {}
 NS.Line = Line
-_G.Trailwise.Line = Line
 
 local acos, ceil, max, min, sqrt, pi = math.acos, math.ceil, math.max, math.min, math.sqrt, math.pi
 local TEXTURE = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Path"

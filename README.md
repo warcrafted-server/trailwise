@@ -7,7 +7,8 @@ Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por e
 - **Flecha** hacia el siguiente giro del camino, no hacia el destino en línea recta, con la distancia andando y lo que tardarás.
 - **Camino dibujado** en el mapa del mundo y en el minimapa.
 - **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
-- **Puntos** con `/way` o con Alt+clic en el mapa. Se conservan al salir del juego.
+- **Ruta de misiones:** ordena tus misiones en un recorrido corto y te lleva de una a otra, con una barra, una lista que puedes reordenar y los mismos números en el mapa. Le basta el registro del juego; con Questie conoce todos los sitios.
+- **Puntos** con Alt+clic en el mapa. Se conservan al salir del juego.
 - **Comparte lo que descubres:** apunta los sitios de misiones que aún faltan en su mapa y, si quieres, los envías desde el navegador. Solo misiones y coordenadas, nada de tu personaje.
 - **Compatible con otros addons:** si no tienes TomTom, los que ponen puntos en TomTom (como Questie) los ponen en Trailwise. Si lo tienes, Trailwise te lleva por el terreno al punto que señale su flecha.
 
@@ -23,6 +24,17 @@ Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warc
 
 ## Uso
 
+| Dónde | Qué hace |
+|---|---|
+| Clic en el botón del minimapa | Menú: ruta de misiones, compartir, quitar puntos, guía y opciones |
+| Ratón sobre la barra de la ruta | Las próximas paradas |
+| Clic en la barra | La lista entera: arrastra para reordenar, clic derecho para ir allí primero |
+| Alt+clic en el mapa | Marca un punto |
+| Clic en un punto del mapa | Ir a ese. Con el botón derecho, se quita |
+| Ctrl+arrastrar la flecha o la barra | La mueve. Clic derecho en la flecha: quita el punto actual |
+
+Los comandos son solo un atajo:
+
 | Orden | Qué hace |
 |---|---|
 | `/way 45.2 61.8 nombre` | Marca un punto en tu zona y te lleva |
@@ -30,11 +42,6 @@ Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warc
 | `/trailwise` | Abre las opciones |
 | `/trailwise ayuda` | Dirección de la guía con imágenes |
 | `/trailwise compartir` | Enlace con los sitios de misiones que has descubierto |
-
-No hace falta ninguno: el botón del minimapa abre un menú para compartir, quitar puntos, ver la guía y abrir las opciones.
-| Alt+clic en el mapa | Marca un punto |
-| Clic en un punto del mapa | Ir a ese. Con el botón derecho, se quita |
-| Ctrl+arrastrar la flecha | La mueve. Clic derecho: quita el punto actual |
 
 Con TomTom instalado, los puntos se ponen y se quitan en TomTom. Verás las dos flechas; la de TomTom se puede apagar en sus opciones.
 

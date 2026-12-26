@@ -53,7 +53,7 @@ def runtime(ready=True, before=""):
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
-    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "Button", "Panel"):
+    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "../Route/Plan", "../Route/Route", "../Route/Bar", "../Route/List", "../Route/Map", "Button", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:
@@ -90,14 +90,14 @@ def interface():
         TomTom:AddWaypoint(9,0.3,0,{title="c",from="Questie",crazy=false})
         local keep=TrailwiseCharDB.points assert(#keep==2 and keep[1].lead)
         SlashCmdList.TRAILWISE("clear") TrailwiseCharDB.points=keep NS.Points:Restore() assert(#NS.Points:List()==2 and N.title=="a")
-        -- Mapa del mundo: posición, línea y marcas; integrado en otro addon no dibuja.
+        -- Mapa del mundo: posición, línea y marcas; las de la ruta de misiones las pinta ella con su número.
         local px,py=NS.Map.Place(9,7,250,500) assert(px==0.5 and py==0.25,tostring(px).." "..tostring(py)) assert(not NS.Map.Place(9,8,0,0))
         driver.f(driver,0.3)
         WorldMapFrame.GetCanvas=function() return WorldMapFrame end WorldMapFrame.GetMapID=function() return 9 end WorldMapFrame.GetSize=function() return 1000,700 end
         WorldMapFrame.GetCanvasScale=function() return 1 end
         MADE={} local make=CreateFrame CreateFrame=function(...) local f=make(...) MADE[#MADE+1]=f return f end
         NS.Map:Update() assert(#MADE==3 and MADE[2].uid.title=="a" and MADE[3].uid.title=="b",#MADE)
-        N.integrated=true NS.Map:Update() assert(MADE[1].on==false) N.integrated=nil CreateFrame=make
+        local owns=NS.Route.Owns NS.Route.Owns=function(_,uid) return uid.title=="a" end local count=NS.Route.Version NS.Route.Version=function() return 99 end NS.Map:Update() assert(MADE[2].uid.title=="b" and MADE[3].on==false) NS.Route.Owns,NS.Route.Version=owns,count CreateFrame=make
         SlashCmdList.TRAILWISE("clear")
         -- Los giros se redondean sin mover los extremos ni salirse de la esquina.
         do
@@ -159,8 +159,8 @@ def interface():
             assert(#G:Cut({{100,0},{110,0}},poly,poly)==0)
             G:Stop() assert(not G:Inside() and not G:Zone())
         end
-        local tx,ty={0,10,20},{0,0,0} local a,b=Trailwise.Line.Trim(tx,ty,3,4,12) assert(a==1 and b==2 and tx[1]==4 and tx[2]==8)
-        a,b=Trailwise.Line.Trim({0,10},{0,0},2,6,6) assert(a>b,"un tramo más corto que el hueco no se dibuja")
+        local tx,ty={0,10,20},{0,0,0} local a,b=NS.Line.Trim(tx,ty,3,4,12) assert(a==1 and b==2 and tx[1]==4 and tx[2]==8)
+        a,b=NS.Line.Trim({0,10},{0,0},2,6,6) assert(a>b,"un tramo más corto que el hueco no se dibuja")
         local c={NS.Mini.Clip(0,0,100,0,50)} assert(c[3]==50) assert(not NS.Mini.Clip(60,-9,60,9,50))
         c={NS.Mini.Clip(0,0,100,100,50,true)} assert(c[3]==50 and c[4]==50)""")
     runtime().execute("""
@@ -199,34 +199,31 @@ def tomtom():
         N:Follow(7,0,50,{owner="route",title="ruta"}) TARGET(a) assert(N.title=="ruta") N:Stop("route") assert(N.title=="a")
         NS.Points:Skip() assert(GONE[a] and not N:Next(),"quitarlo en una flecha lo quita en las dos")
         TARGET(b) POS[1]=195 driver.f(driver,0.6) driver.f(driver,0.6) assert(not N:Next() and not GONE[b],"al llegar, TomTom decide sobre su punto")
-        assert(#TrailwiseCharDB.points==1,"lo guardado se conserva")
-        N.integrated=true TARGET(a) assert(not N:Next())""")
+        assert(#TrailwiseCharDB.points==1,"lo guardado se conserva")""")
     print("ok  con TomTom")
 
 
 def stages():
-    """Lo que se estrena en otra versión está apagado para quien instala el addon suelto y encendido al integrarlo."""
+    """Lo que se estrena en otra versión está apagado y sin anunciar, salvo si otro addon lo pide."""
     lua = runtime(ready=False)
     lua.execute("""local N=Trailwise
         assert(N:Get("flights")==false and N:Get("links")==false and N:Get("camps")==false and N:Get("roads")=="always" and N:Get("spells")==false and N:Get("deadly")==false)
         TrailwiseDB={flights=true,arrowSize=120} assert(N:Get("flights")==false and N:Get("arrowSize")==120)
-        -- Otro addon que solo lo usa: manda en lo que pasa y nada más.
-        N:Configure({map=false},true) assert(not N.integrated and N:Get("map")==false and N:Get("arrowSize")==120)
-        -- Mientras lo usa, está todo; al soltarlo, vuelve a lo estrenado y a sus opciones.
-        assert(N:Get("falls")==true and N:Get("links")==true and N.LATER.camps==false)
-        N:Release() assert(N:Get("map")==true and N:Get("falls")==false and N:Get("arrowSize")==120)
-        -- Integrado: todo a su cargo.
-        N:Configure({flights=true,arrowSize=80}) assert(N.integrated and N:Get("flights")==true and N:Get("links")==true and N:Get("roads")=="danger" and N:Get("arrowSize")==80)
+        -- Otro addon que lo usa: está todo y manda en lo que pasa; al soltarlo, vuelve a lo estrenado y a sus opciones.
+        N:Configure({map=false}) assert(N:Get("map")==false and N:Get("arrowSize")==120 and N:Get("flights")==true)
+        assert(N:Get("falls")==true and N:Get("links")==true and N.LATER.camps==false and N:Offered("camps"))
+        N:Release() assert(N:Get("map")==true and N:Get("falls")==false and N:Get("arrowSize")==120 and not N:Offered("camps"))
+        N:Configure({}) assert(N:Get("map")==true and N:Get("flights")==true and N:Get("camps")==true and N:Get("roads")=="danger")
         -- Página de opciones: solo lo estrenado, sin secciones vacías.
-        local rows,heads={},{} N:Release() assert(not N.integrated) TrailwiseDB={}
+        local rows,heads={},{} N:Release() TrailwiseDB={}
         MinimalSliderWithSteppersMixin={Label={Right=1}} CreateSettingsListSectionHeaderInitializer=function(t) return t end
         BUTTONS={} CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTONS[#BUTTONS+1]=text end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
         Settings={RegisterVerticalLayoutCategory=function(t) assert(t=="Trailwise") return {GetID=function() return 7 end},{AddInitializer=function(_,t) heads[#heads+1]=t end} end,
             RegisterAddOnSetting=function(_,id,key) rows[key]=id return {SetValueChangedCallback=function() end} end,CreateDropdown=function() end,CreateSlider=function() end,CreateCheckbox=function() end,
             CreateSliderOptions=function() return {SetLabelFormatter=function() end} end,RegisterAddOnCategory=function() end,OpenToCategory=function(id) OPENED=id end}
-        NS.Panel:Build() assert(rows.arrow and rows.map and not rows.flights and not rows.roads and not rows.camps)
-        assert(rows.share and rows.shareNotice and BUTTONS[1]:find("gu") and BUTTONS[2]:find("^Compartir") and #heads==5 and heads[1]=="Ayuda",#heads..heads[1])
+        NS.Panel:Build() assert(rows.arrow and rows.map and rows.route and rows.routeStops and not rows.routeAbroad and not rows.flights and not rows.roads and not rows.camps)
+        assert(rows.share and rows.shareNotice and BUTTONS[1]:find("gu") and BUTTONS[2]:find("^Compartir") and #heads==6 and heads[1]=="Ayuda" and heads[2]=="Ruta de misiones",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
         local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") assert(NS.OpenWeb("Trailwise","trailwise").link=="https://campfire.techmarc.es/trailwise")""")
     print("ok  estrenos y página de opciones")

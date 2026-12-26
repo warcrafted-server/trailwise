@@ -19,7 +19,7 @@ local frame
 
 -- Hay algo que pedir y es buen momento: descansando, fuera de combate y pasado el tiempo.
 function Share:Due()
-    if Nav.integrated or not Nav:Get("share") or not Nav:Get("shareNotice") then return false end
+    if not Nav:Get("share") or not Nav:Get("shareNotice") then return false end
     local world = Learn.Store()
     if not world.asked then world.asked = time() - EVERY + FIRST end
     -- Un solo aviso por sesión, sea del addon nuestro que sea.
@@ -149,7 +149,7 @@ if events.RegisterEvent then
             if frame then frame:Hide() end
             return
         end
-        if event == "PLAYER_ENTERING_WORLD" and login and not Nav.integrated then Learn:Prune() end
+        if event == "PLAYER_ENTERING_WORLD" and login then Learn:Prune() end
         C_Timer.After(8, function() Share:Try() end)
     end)
 end

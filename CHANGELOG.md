@@ -4,6 +4,30 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-26
+
+### English
+
+#### Added
+- Quest route. Trailwise sorts your quests into a short round and walks you from one to the next. It works with the quest log alone; with Questie it also knows every spot of each objective and every turn-in.
+- A bar with the stop you are heading to: hover over it for the next ones, click it for the whole list. Buttons to skip a stop, ignore a quest or go back.
+- The list of stops: drag them into the order you want, right-click one to go there first, click it to open the quest and see it on the map. What is left out says why.
+- Order numbers on the world map, the same ones as in the list, with a "?" next to the ones where you turn something in. Point at a quest in the log and its number lights up.
+- Quests done in the same area go together, with its outline on the map.
+- Your waypoints join the route: each new one goes first.
+- Options for the route: which quests go in by level, elite and group quests, your zone first or all of them in a row, the size of the bar and what the map shows. It can be turned off there or from the minimap button.
+
+### Español
+
+#### Añadido
+- Ruta de misiones. Trailwise ordena tus misiones en un recorrido corto y te lleva andando de una a otra. Le basta el registro de misiones; con Questie conoce además todos los sitios de cada objetivo y de cada entrega.
+- Una barra con la parada a la que vas: pasa el ratón por encima para ver las siguientes y haz clic para ver la lista entera. Con botones para saltar una parada, ignorar una misión o volver atrás.
+- La lista de paradas: arrástralas para ponerlas en el orden que quieras, haz clic derecho en una para ir allí primero y clic para abrir la misión y verla en el mapa. Lo que queda fuera dice por qué.
+- Números de orden en el mapa del mundo, los mismos que en la lista, con un «?» al lado de los sitios donde entregas algo. Señala una misión en el registro y su número se enciende.
+- Las misiones que se hacen en el mismo sitio van juntas, con su contorno en el mapa.
+- Tus puntos se suman a la ruta: cada punto nuevo va el primero.
+- Opciones de la ruta: qué misiones entran por nivel, las de élite y de grupo, primero tu zona o todas encadenadas, el tamaño de la barra y qué se dibuja en el mapa. Se apaga ahí o desde el botón del minimapa.
+
 ## [0.2.0] - 2026-12-25
 
 ### English

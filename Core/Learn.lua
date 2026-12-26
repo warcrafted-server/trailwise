@@ -1,4 +1,4 @@
-local _, NS = ...
+local ADDON, NS = ...
 
 -- Apunta los sitios de misiones que faltan en Data/World.lua: quién las da, quién las recoge y dónde sube cada objetivo.
 -- No sale nada del ordenador: lo apuntado solo se envía si el jugador lo comparte (Share.lua). Nunca se guarda nada del
@@ -23,7 +23,7 @@ local function store()
 end
 Learn.Store = store
 
-local function on() return not Nav.integrated and Nav:Get("share") end
+local function on() return Nav:Get("share") end
 
 -- Cierto si de ese dato ya no hace falta nada.
 function Learn.Complete(quest, kind)
@@ -121,7 +121,7 @@ function Learn:Code()
         end
     end
     if #lines == 0 then return nil, 0 end
-    local version = C_AddOns.GetAddOnMetadata("Trailwise", "Version") or C_AddOns.GetAddOnMetadata("TrailwiseDev", "Version") or "0"
+    local version = C_AddOns.GetAddOnMetadata(ADDON, "Version") or "0"
     return pack(table.concat({ version, (select(2, GetBuildInfo())), world.id, table.concat(lines, "~") }, "~")), #lines, batch
 end
 

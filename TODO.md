@@ -5,10 +5,10 @@
 - [ ] Ver en el juego el aspecto nuevo (0.2.0) y hacer capturas nuevas para la ficha.
 - [ ] Probar compartir en el juego, del aviso al envío en campfire.techmarc.es (0.2.0).
 - [ ] Estrenar lo que ya está hecho, por versiones (`docs/PUBLICACIONES.md`).
-- [ ] Recorrido por varios puntos (idea del usuario, 25-12-2026, para una actualización): unir los puntos en orden, tramo actual en vivo y los siguientes apagados; clic en uno para ir directo.
 - [ ] El resto de los idiomas del cliente.
 - [ ] Coste en tiempo y no en yardas, para comparar mejor con los vuelos.
-- [ ] Ruta de misiones (hoy solo en Uniframe).
+- [ ] Ver en el juego la ruta de misiones ya desde Trailwise (0.3.0).
+- [ ] Al publicar la 0.3.0: contar la ruta de misiones en la ficha de CurseForge y en la guía de la web, con capturas de la barra, la lista y el mapa.
 - [ ] Sitios guardados: marcar un punto con nombre y volver a él con un clic (propuesta).
 - [ ] Destinos en la planta de arriba de un edificio: la flecha se queda a 10-15 m (visto en Claro de la Luna el 25-12-2026). Poca prioridad: el personaje ya se ve.
 - [ ] Ventana con la lista de puntos (ver, elegir y quitar) y una bienvenida breve con la guía de la web la primera vez (revisión del 25-12-2026).

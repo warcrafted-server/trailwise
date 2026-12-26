@@ -1,7 +1,6 @@
 local ADDON, NS = ...
 
 -- Botón del minimapa: al hacer clic abre un menú con todo lo que se puede hacer sin saberse ningún comando.
--- Integrado en otro addon no se crea: manda su interfaz.
 local Button = {}
 NS.Button = Button
 
@@ -28,15 +27,28 @@ end
 -- Lo que se puede hacer ahora mismo: { texto, qué hace }.
 function Button:Items()
     local items = {}
+    local route = NS.Route:Active()
+    if route then
+        items[1] = { T("Ruta de misiones", "Quest route"), function() NS.RouteList:Toggle() end }
+        local stop = NS.Route:GetCurrent()
+        if stop and stop.kind == "point" then
+            items[2] = { T("Quitar el punto al que voy", "Remove the waypoint I am heading to"), function() NS.Route:Drop() end }
+        end
+    else
+        items[1] = { T("Activar la ruta de misiones", "Turn on the quest route"), function() Nav:Set("route", true) end }
+    end
     if Nav:Get("share") then
         local count = NS.Learn:Count()
-        items[1] = { T("Compartir lo descubierto", "Share what you found") .. (count > 0 and " (" .. count .. ")" or ""), function() NS.Share:Link() end }
+        items[#items + 1] = { T("Compartir lo descubierto", "Share what you found") .. (count > 0 and " (" .. count .. ")" or ""), function() NS.Share:Link() end }
     end
-    if NS.Points:Leading() then
+    if NS.Points:Leading() and Nav.owner ~= "route" then
         items[#items + 1] = { T("Quitar el punto al que voy", "Remove the waypoint I am heading to"), function() NS.Points:Skip() end }
     end
     if #NS.Points:List() > 1 then
         items[#items + 1] = { T("Quitar todos los puntos", "Remove every waypoint"), function() NS.Points:Clear() end }
+    end
+    if route then
+        items[#items + 1] = { T("Apagar la ruta de misiones", "Turn off the quest route"), function() Nav:Set("route", false) end }
     end
     items[#items + 1] = { T("Guía con imágenes", "Illustrated guide"), function() NS.OpenWeb("Trailwise", "trailwise") end }
     items[#items + 1] = { T("Opciones", "Options"), function() NS.Panel:Open() end }
@@ -60,7 +72,7 @@ end
 local function tooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:SetText("Trailwise")
-    GameTooltip:AddLine(T("Clic: compartir, guía y opciones.", "Click: sharing, guide and options."), 1, 1, 1, true)
+    GameTooltip:AddLine(T("Clic: ruta de misiones, compartir, guía y opciones.", "Click: quest route, sharing, guide and options."), 1, 1, 1, true)
     GameTooltip:AddLine(T("Alt+clic en el mapa del mundo: marcar adónde vas.", "Alt+click on the world map: set where you are going."), 1, 1, 1, true)
     GameTooltip:AddLine(T("Arrastrar: moverlo alrededor del minimapa.", "Drag: move it around the minimap."), 0.6, 0.6, 0.6, true)
     GameTooltip:Show()
@@ -97,7 +109,7 @@ local function build()
 end
 
 function Button:Apply()
-    local shown = not Nav.integrated and Nav:Get("button")
+    local shown = Nav:Get("button")
     if shown and not button then build() end
     if button then button:SetShown(shown) end
 end

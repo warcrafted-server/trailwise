@@ -8,7 +8,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NOMBRE = next(p.stem for p in sorted(ROOT.glob("*.toc")) if not p.stem.endswith("Dev"))
 MAPAS = sorted(p for p in (ROOT / "Maps").iterdir() if p.is_dir())
-ADDON_DIRS = ("Core", "Data", "Media")
+ADDON_DIRS = ("Core", "Data", "Route", "Media")
 ADDON_FILES = (f"{NOMBRE}.toc", "LICENSE", "README.md", "README.en.md", "CHANGELOG.md")
 
 

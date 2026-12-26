@@ -1,7 +1,7 @@
 local _, NS = ...
 
 -- Camino y puntos marcados sobre el mapa del mundo, también en el mapa continuo de OpenMap.
--- Dentro de Uniframe lo dibuja la ruta de misiones, con sus paradas, y esto no se usa.
+-- Mientras guía la ruta de misiones, el camino y los puntos que son paradas suyas los dibuja Route/Map.lua.
 local Map = {}
 NS.Map = Map
 
@@ -55,7 +55,11 @@ local function pin(index)
     glow:SetAllPoints()
     if glow.SetAtlas then glow:SetAtlas("Waypoint-MapPin-Highlight") end
     frame:SetScript("OnClick", function(self, mouse)
-        if mouse == "RightButton" then NS.Points.API:RemoveWaypoint(self.uid) else NS.Points.API:SetCrazyArrow(self.uid) end
+        if mouse == "RightButton" then
+            NS.Points.API:RemoveWaypoint(self.uid)
+        elseif not NS.Route:Take(self.uid) then
+            NS.Points.API:SetCrazyArrow(self.uid)
+        end
     end)
     frame:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
@@ -92,7 +96,7 @@ local function draw(where, width, height, scale)
         X[count], Y[count] = x * width, -y * height
     end
     local me, points, at = Nav:Here(), Nav:Path()
-    if me and points then
+    if me and points and Nav.owner ~= "route" then
         local seen = { me.x, me.y }
         local x, y = where(me.map, me.x, me.y)
         if x then go(x, y) end
@@ -107,7 +111,8 @@ local function draw(where, width, height, scale)
         flush()
     end
     for _, uid in ipairs(NS.Points:List()) do
-        local x, y = where(uid.instance, uid.north, uid.west)
+        local x, y
+        if not NS.Route:Owns(uid) then x, y = where(uid.instance, uid.north, uid.west) end
         if x and x >= 0 and x <= 1 and y >= 0 and y <= 1 then
             shown = shown + 1
             local frame = pin(shown)
@@ -127,7 +132,7 @@ function Map:Update()
     local world = _G.WorldMapFrame
     local canvas, map = world:GetCanvas(), world:GetMapID()
     if not canvas or not map then return end
-    if Nav.integrated or not Nav:Get("map") then
+    if not Nav:Get("map") then
         if layer then layer:Hide() end
         signature = nil
         return
@@ -139,7 +144,7 @@ function Map:Update()
     local api, scale = openMap(), world:GetCanvasScale()
     local width, height = canvas:GetSize()
     local me = Nav:Here()
-    local now = table.concat({ map, scale or 1, width, height, api and 1 or 0, Nav:Version(), NS.Points:Version(), Nav:Get("mapSize"), Line.Look("map"),
+    local now = table.concat({ map, scale or 1, width, height, api and 1 or 0, Nav.owner or "", Nav:Version(), NS.Points:Version(), NS.Route:Version(), Nav:Get("mapSize"), Line.Look("map"),
         me and math.floor(me.x / 10) or 0, me and math.floor(me.y / 10) or 0 }, ":")
     if now == signature then return end
     signature = now

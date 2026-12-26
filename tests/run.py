@@ -35,7 +35,7 @@ assert changelog.returncode == 0, changelog.stderr or changelog.stdout
 
 # Todo el Lua está en el TOC y compila
 listed = set(line.strip() for line in toc.splitlines() if line.strip().endswith(".lua"))
-dirs = ["Core", "Locales", "Data", "State", "Engine", "UI", "Modules"]
+dirs = ["Core", "Locales", "Data", "State", "Engine", "UI", "Modules", "Route"]
 sources = {str(path.relative_to(root)).replace("\\", "/") for folder in dirs
            if (root / folder).exists() for path in (root / folder).rglob("*.lua")}
 assert sources <= listed, f"Lua no listado en TOC: {sorted(sources - listed)}"

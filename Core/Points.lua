@@ -17,7 +17,7 @@ local version = 0
 -- Los marcados a mano se conservan al salir del juego; los de otros addons los vuelve a poner cada uno.
 local function save()
     version = version + 1
-    if Nav.integrated or Points.mirror then return end
+    if Points.mirror then return end
     _G.TrailwiseCharDB = _G.TrailwiseCharDB or {}
     local saved = {}
     for _, one in ipairs(list) do
@@ -166,7 +166,7 @@ local function way(text)
     if text:match("^%s*clear") then
         return Points:Clear()
     end
-    if text:match("^%s*op") and not Nav.integrated then return NS.Panel:Open() end
+    if text:match("^%s*op") then return NS.Panel:Open() end
     local x, y, name = Points.Parse(text)
     local map = C_Map.GetBestMapForUnit("player")
     if not x or not map then
@@ -209,7 +209,6 @@ end
 -- Con TomTom instalado, los puntos son suyos: Trailwise lleva por el terreno al que señale su flecha. Se sigue una copia
 -- porque TomTom guarda los suyos entre sesiones.
 local function mirror(_, uid)
-    if Nav.integrated then return end
     target = uid
     lead = uid and { uid[1], uid[2], uid[3], title = uid.title } or nil
     list = { lead }

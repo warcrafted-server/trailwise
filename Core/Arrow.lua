@@ -100,11 +100,13 @@ local function timeText(yards)
     return string.format("%d s", math.max(5, floor(seconds / 5 + 0.5) * 5))
 end
 
+-- Una distancia tal como se lee en todo el addon.
 local function distanceText(yards)
     if not Nav:Get("arrowMetric") then return string.format("%d yd", yards) end
     local meters = yards * 0.9144
     return meters >= 1000 and string.format("%.1f km", meters / 1000) or string.format("%d m", meters)
 end
+Arrow.Distance = distanceText
 
 local function paint(angle)
     local index = floor(angle / (2 * pi) * CELLS + 0.5) % CELLS
