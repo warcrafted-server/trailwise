@@ -18,9 +18,9 @@
 
 ## Resumen
 
-**English:** An arrow and a path that follow the real terrain: around mountains, along roads and bridges, on the map and minimap. Set waypoints with /way or Alt+click. No TomTom needed.
+**English:** An arrow and a path that follow the real terrain: around mountains, along roads and bridges, on the map and minimap. Set waypoints with /way or Alt+click.
 
-**Español:** Una flecha y un camino que siguen el terreno real: rodean montañas y usan caminos y puentes, en el mapa y el minimapa. Marca puntos con /way o Alt+clic. Sin TomTom.
+**Español:** Una flecha y un camino que siguen el terreno real: rodean montañas y usan caminos y puentes, en el mapa y el minimapa. Marca puntos con /way o Alt+clic.
 
 ## Descripción
 

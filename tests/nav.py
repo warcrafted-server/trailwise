@@ -25,8 +25,9 @@ LINKS = {
 }
 
 
-def runtime(ready=True, before=""):
-    """ready: con todo lo que aún no se ha estrenado (Core/Options.lua, LATER). before: Lua previo a cargar el addon."""
+def runtime(ready=True, before="", folder="Trailwise"):
+    """ready: con todo lo que aún no se ha estrenado (Core/Options.lua, LATER). before: Lua previo a cargar el addon.
+    folder: carpeta desde la que se carga; la publicada es «Trailwise»."""
     lua = lua51.LuaRuntime(unpack_returned_tuples=True, encoding="latin-1")
     g = lua.globals()
     g.debugprofilestop = lambda: time.perf_counter() * 1000
@@ -53,9 +54,10 @@ def runtime(ready=True, before=""):
         CreateFrame=function(_,name) local f=setmetatable({},mt) if name then _G[name]=f end return f end
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
+    g.FOLDER = folder
     for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "../Route/Plan", "../Route/Route", "../Route/Bar", "../Route/List", "../Route/Map", "Button", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
-        lua.eval("function(s,n) return assert(loadstring(s,n))('Trailwise',NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
+        lua.eval("function(s,n) return assert(loadstring(s,n))(FOLDER,NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:
         lua.execute("for key in pairs(NS.LATER) do NS.LATER[key]=nil end")
     return lua
@@ -183,39 +185,23 @@ def interface():
     print("ok  puntos, flecha y minimapa")
 
 
-def tomtom():
-    """Con TomTom instalado los puntos son suyos y Trailwise lleva por el terreno al que señale su flecha."""
-    lua = runtime(before="""GONE={} TrailwiseCharDB={points={{9,0.5,0,title="viejo",from="Nav/way",lead=true}}}
-        TomTom={RegisterCallback=function(_,event,fn) if event=="ArrowTargetChanged" then TARGET=function(uid) fn(event,uid) end end end,
-            RemoveWaypoint=function(_,uid) GONE[uid]=true TARGET(nil) end}""")
+def ajena():
+    """Si la global de puntos ya es de otro addon, no se toca y Trailwise lleva sus propios puntos."""
+    lua = runtime(before="""TrailwiseCharDB={points={{9,0.5,0,title="viejo",from="Nav/way",lead=true}}} TomTom={}""")
     lua.execute("""POS[1],POS[2],POS[3]=0,0,7
-        local N,real=Trailwise,TomTom
-        assert(real.Trailwise==nil and not SlashCmdList.TRAILWISE,"no se toca lo de TomTom")
-        NS.Points:Restore() assert(not N:Next(),"los puntos de antes no reaparecen")
-        local a={9,0.1,0,title="a"} TARGET(a) driver.f(driver,0.3)
-        assert(N:Next()[1]==100 and N.title=="a" and TrailwiseArrow.on)
-        assert(a.north==nil and #NS.Points:List()==0,"el punto de TomTom queda intacto y lo dibuja él")
-        local b={9,0.2,0,title="b"} TARGET(b) assert(N.title=="b")
-        N:Follow(7,0,50,{owner="route",title="ruta"}) TARGET(a) assert(N.title=="ruta") N:Stop("route") assert(N.title=="a")
-        NS.Points:Skip() assert(GONE[a] and not N:Next(),"quitarlo en una flecha lo quita en las dos")
-        TARGET(b) POS[1]=195 driver.f(driver,0.6) driver.f(driver,0.6) assert(not N:Next() and not GONE[b],"al llegar, TomTom decide sobre su punto")
-        assert(#TrailwiseCharDB.points==1,"lo guardado se conserva")""")
-    print("ok  con TomTom")
+        assert(next(TomTom)==nil and not SlashCmdList.TRAILWISE)
+        NS.Points:Restore() assert(Trailwise.title=="viejo" and #NS.Points:List()==1)""")
+    print("ok  con los puntos de otro addon")
 
 
 def stages():
-    """Lo que se estrena en otra versión está apagado y sin anunciar, salvo si otro addon lo pide."""
+    """Lo que se estrena en otra versión está apagado y sin anunciar en la publicada, y encendido en la de desarrollo."""
     lua = runtime(ready=False)
     lua.execute("""local N=Trailwise
         assert(N:Get("flights")==false and N:Get("links")==false and N:Get("camps")==false and N:Get("roads")=="always" and N:Get("spells")==false and N:Get("deadly")==false)
         TrailwiseDB={flights=true,arrowSize=120} assert(N:Get("flights")==false and N:Get("arrowSize")==120)
-        -- Otro addon que lo usa: está todo y manda en lo que pasa; al soltarlo, vuelve a lo estrenado y a sus opciones.
-        N:Configure({map=false}) assert(N:Get("map")==false and N:Get("arrowSize")==120 and N:Get("flights")==true)
-        assert(N:Get("falls")==true and N:Get("links")==true and N.LATER.camps==false and N:Offered("camps"))
-        N:Release() assert(N:Get("map")==true and N:Get("falls")==false and N:Get("arrowSize")==120 and not N:Offered("camps"))
-        N:Configure({}) assert(N:Get("map")==true and N:Get("flights")==true and N:Get("camps")==true and N:Get("roads")=="danger")
         -- Página de opciones: solo lo estrenado, sin secciones vacías.
-        local rows,heads={},{} N:Release() TrailwiseDB={}
+        local rows,heads={},{} TrailwiseDB={}
         MinimalSliderWithSteppersMixin={Label={Right=1}} CreateSettingsListSectionHeaderInitializer=function(t) return t end
         BUTTONS={} CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTONS[#BUTTONS+1]=text end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
@@ -226,6 +212,9 @@ def stages():
         assert(rows.share and rows.shareNotice and BUTTONS[1]:find("gu") and BUTTONS[2]:find("^Compartir") and #heads==6 and heads[1]=="Ayuda" and heads[2]=="Ruta de misiones",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
         local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") assert(NS.OpenWeb("Trailwise","trailwise").link=="https://campfire.techmarc.es/trailwise")""")
+    lua = runtime(ready=False, folder="TrailwiseDev")
+    lua.execute("""local N=Trailwise assert(N:Offered("camps") and N:Get("flights")==true and N:Get("roads")=="danger")
+        TrailwiseDB={flights=false} assert(N:Get("flights")==false)""")
     print("ok  estrenos y página de opciones")
 
 
@@ -281,7 +270,7 @@ def spells(lua):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     interface()
-    tomtom()
+    ajena()
     stages()
     only = int(sys.argv[1]) if len(sys.argv) > 1 else None
     part = int(sys.argv[2]) if len(sys.argv) > 2 else None

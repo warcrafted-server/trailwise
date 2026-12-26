@@ -17,6 +17,9 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Your waypoints join the route: each new one goes first.
 - Options for the route: which quests go in by level, elite and group quests, your zone first or all of them in a row, the size of the bar and what the map shows. It can be turned off there or from the minimap button.
 
+#### Removed
+- What Trailwise did only when TomTom was installed (copying its arrow). Trailwise always uses its own waypoints.
+
 ### Español
 
 #### Añadido
@@ -27,6 +30,9 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Las misiones que se hacen en el mismo sitio van juntas, con su contorno en el mapa.
 - Tus puntos se suman a la ruta: cada punto nuevo va el primero.
 - Opciones de la ruta: qué misiones entran por nivel, las de élite y de grupo, primero tu zona o todas encadenadas, el tamaño de la barra y qué se dibuja en el mapa. Se apaga ahí o desde el botón del minimapa.
+
+#### Eliminado
+- Lo que Trailwise hacía solo con TomTom instalado (seguir a su flecha). Trailwise usa siempre sus propios puntos.
 
 ## [0.2.0] - 2026-12-25
 

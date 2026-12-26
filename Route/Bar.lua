@@ -7,45 +7,101 @@ NS.RouteBar = Bar
 local Nav = _G.Trailwise
 local Route, Plan, T = NS.Route, NS.Plan, NS.T
 local WIDTH, HEIGHT, FADE = 320, 44, 24
-local frame, painter
+local frame
 
-local function strip(layer, color, alpha, height, edge)
-    for _, side in ipairs({ "LEFT", "MIDDLE", "RIGHT" }) do
-        local part = frame.back:CreateTexture(nil, "BACKGROUND", nil, layer)
-        part:SetPoint(edge .. "LEFT", frame.back, edge .. (side == "RIGHT" and "RIGHT" or "LEFT"), side == "LEFT" and 0 or side == "RIGHT" and -FADE or FADE, 0)
-        if side == "MIDDLE" then part:SetPoint(edge .. "RIGHT", frame.back, edge .. "RIGHT", -FADE, 0) else part:SetWidth(FADE) end
-        part:SetHeight(height)
-        part:SetColorTexture(1, 1, 1, 1)
-        local from, to = side == "LEFT" and 0 or alpha, side == "RIGHT" and 0 or alpha
-        if part.SetGradient and _G.CreateColor then
-            part:SetGradient("HORIZONTAL", CreateColor(color[1], color[2], color[3], from), CreateColor(color[1], color[2], color[3], to))
-        else
-            part:SetColorTexture(color[1], color[2], color[3], side == "MIDDLE" and alpha or alpha / 2)
+-- El fondo es el de la cabecera del medidor de daño del juego: devuelve su textura y la ventana de la que cuelga.
+local function meterHeader()
+    local function find(window, depth)
+        local header = window.Header
+        if type(header) == "table" and header.GetAtlas and header:GetAtlas() then return header, window end
+        for _, region in ipairs({ window:GetRegions() }) do
+            local atlas = region.GetAtlas and region:GetAtlas()
+            if type(atlas) == "string" and atlas:lower():find("header", 1, true) then return region, window end
+        end
+        if depth == 0 or not window.GetChildren then return end
+        for _, child in ipairs({ window:GetChildren() }) do
+            local texture, owner = find(child, depth - 1)
+            if texture then return texture, owner end
+        end
+    end
+    for _, name in ipairs({ "DamageMeterSessionWindow1", "DamageMeterSessionWindow2", "DamageMeter" }) do
+        local window = _G[name]
+        if type(window) == "table" and window.GetRegions then
+            local ok, texture, owner = pcall(find, window, 3)
+            if ok and texture then return texture, owner end
         end
     end
 end
 
--- Negro transparente que se desvanece a los lados, con filetes dorados: como los rótulos sueltos del juego.
-local function background()
-    if frame.back then return end
-    frame.back = CreateFrame("Frame", nil, frame)
-    frame.back:SetAllPoints()
-    frame.back:SetFrameLevel(math.max(0, frame:GetFrameLevel() - 1))
-    strip(0, { 0, 0, 0 }, 0.55, HEIGHT, "TOP")
-    strip(1, { 0.72, 0.58, 0 }, 0.45, 1, "TOP")
-    strip(1, { 0.72, 0.58, 0 }, 0.92, 1, "BOTTOM")
+local function gradient(texture, axis, color, from, to)
+    texture:SetColorTexture(1, 1, 1, 1)
+    if texture.SetGradient and _G.CreateColor then
+        texture:SetGradient(axis, CreateColor(color[1], color[2], color[3], from), CreateColor(color[1], color[2], color[3], to))
+    else
+        texture:SetColorTexture(color[1], color[2], color[3], from == to and from or math.max(from, to) / 2)
+    end
 end
 
--- Otro addon puede dar a la barra su propio aspecto (Uniframe, el de las suyas): fn(marco), que se repite en cada cambio.
-function Nav:PaintRoute(fn)
-    painter = fn
-    if frame and frame.back then frame.back:SetShown(not painter) end
-    Bar:Paint()
+-- La misma cabecera, medida en pantalla, por si el medidor no está cargado.
+local function measured(back)
+    local parts = CreateFrame("Frame", nil, back)
+    parts:SetAllPoints()
+    parts:SetFrameLevel(back:GetFrameLevel())
+    local function strip(layer, color, alpha, height, edge)
+        for _, side in ipairs({ "LEFT", "MIDDLE", "RIGHT" }) do
+            local part = parts:CreateTexture(nil, "BACKGROUND", nil, layer)
+            part:SetPoint(edge .. "LEFT", parts, edge .. (side == "RIGHT" and "RIGHT" or "LEFT"), side == "LEFT" and 0 or side == "RIGHT" and -FADE or FADE, 0)
+            if side == "MIDDLE" then part:SetPoint(edge .. "RIGHT", parts, edge .. "RIGHT", -FADE, 0) else part:SetWidth(FADE) end
+            part:SetHeight(height)
+            gradient(part, "HORIZONTAL", color, side == "LEFT" and 0 or alpha, side == "RIGHT" and 0 or alpha)
+        end
+    end
+    strip(0, { 0, 0, 0 }, 0.48, HEIGHT, "TOP")
+    strip(2, { 0.72, 0.58, 0 }, 0.45, 1, "TOP")
+    strip(2, { 0.72, 0.58, 0 }, 0.92, 1, "BOTTOM")
+    local glow = parts:CreateTexture(nil, "BACKGROUND", nil, 1)
+    glow:SetPoint("BOTTOMLEFT", parts, "BOTTOMLEFT", FADE / 2, 1)
+    glow:SetPoint("TOPRIGHT", parts, "RIGHT", -FADE / 2, 0)
+    gradient(glow, "VERTICAL", { 0.42, 0.28, 0.06 }, 0.5, 0)
+    return parts
 end
 
+-- Se repite en cada cambio hasta encontrar la cabecera: el juego puede cargar el medidor después, o tenerlo desvanecido.
 function Bar:Paint()
+    local back = frame and frame.back
     if not frame then return end
-    if painter then painter(frame) else background() end
+    if not back then
+        back = CreateFrame("Frame", nil, frame)
+        frame.back = back
+        back:SetAllPoints()
+        back:SetFrameLevel(math.max(0, frame:GetFrameLevel() - 1))
+    end
+    if back.native then return end
+    local source, window = meterHeader()
+    local parent = UIParent:GetEffectiveAlpha()
+    local alpha = source and source:GetAlpha() * window:GetEffectiveAlpha() / (parent > 0 and parent or 1) or 0
+    if alpha < 0.05 then
+        back.parts = back.parts or measured(back)
+        return
+    end
+    -- Se dibuja a su altura y se escala entera: estirada, el juego repite el centro de la textura.
+    local natural = tonumber(source:GetHeight()) or 0
+    natural = natural >= 16 and natural <= 64 and natural or 32
+    back.native = CreateFrame("Frame", nil, back)
+    back.native:SetPoint("CENTER")
+    back.native:SetFrameLevel(back:GetFrameLevel())
+    back.native:SetScale(HEIGHT / natural)
+    back.native:SetSize(WIDTH * natural / HEIGHT, natural)
+    local texture = back.native:CreateTexture(nil, "BACKGROUND")
+    texture:SetAtlas(source:GetAtlas())
+    -- El atlas trae repetición propia: sin quitarla, el degradado sale dos veces.
+    if texture.ClearTextureSlice then texture:ClearTextureSlice() end
+    if texture.SetVertTile then texture:SetVertTile(false) end
+    if texture.SetHorizTile then texture:SetHorizTile(false) end
+    texture:SetVertexColor(source:GetVertexColor())
+    texture:SetAlpha(math.min(1, alpha))
+    texture:SetAllPoints(back.native)
+    if back.parts then back.parts:Hide() end
 end
 
 local function tooltip(self)
@@ -140,7 +196,6 @@ local function build()
         function() Route:Back() end)
     frame.last:SetPoint("RIGHT", frame.skip, "LEFT", -3, 0)
     frame.last:SetDisabledTexture("Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Disabled")
-    Bar:Paint()
 end
 
 function Bar:Text(message)
@@ -166,6 +221,7 @@ function Bar:Apply()
     local shown = Route:Active() and Nav:Get("routeBar")
     if shown and not frame then build() end
     if not frame then return end
+    if shown then self:Paint() end
     frame:SetScale(Nav:Get("routeScale") / 100)
     frame:SetShown(shown)
 end

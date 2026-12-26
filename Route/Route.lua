@@ -10,8 +10,7 @@ local Plan, T = NS.Plan, NS.T
 local EVENT_DELAY, EVERY = 1, 10
 local METERS = 0.9144
 -- Puntos que pone el jugador, a mano o con las órdenes de Questie; los automáticos de otros no se suman a la ruta.
-local MARK_SOURCES = { ["TomTom/wm"] = true, ["TomTom/way"] = true, ["TomTom/wayb"] = true, OpenMap = true,
-    ["Nav/map"] = true, ["Nav/way"] = true, Questie = true }
+local MARK_SOURCES = { ["Nav/map"] = true, ["Nav/way"] = true, OpenMap = true, Questie = true }
 local SAME_PLACE = 5
 
 local active, scheduled, pendingCombat = false, false, false
@@ -537,7 +536,7 @@ function Route:RemovePoint(id, silent)
             for uid, linked in pairs(links) do
                 if linked == id then
                     links[uid] = nil
-                    pcall(_G.TomTom.RemoveWaypoint, _G.TomTom, uid)
+                    NS.Points.API:RemoveWaypoint(uid)
                 end
             end
             if not silent then self:Refresh(true) end
@@ -575,14 +574,7 @@ end
 
 function Route:OnMarkAdded(uid)
     if not active or type(uid) ~= "table" or not MARK_SOURCES[uid.from or ""] then return end
-    -- silent: TomTom recupera al entrar los puntos guardados; solo se enlazan con los que ya teníamos.
-    if uid.silent then
-        linkSaved(uid)
-    elseif uid.from == "TomTom/wm" then
-        links[uid] = self:AddPoint(uid[1], uid[2], uid[3], nil, uid.from)
-    else
-        self:Take(uid)
-    end
+    self:Take(uid)
 end
 
 function Route:OnMarkRemoved(uid)
@@ -590,7 +582,7 @@ function Route:OnMarkRemoved(uid)
     links[uid] = nil
     if not id or not active then return end
     local before = marksAdded
-    -- TomTom quita y repone al recargar, y OpenMap quita el pin anterior al poner otro: se mira después.
+    -- OpenMap quita el pin anterior al poner otro: se mira después.
     C_Timer.After(0, function()
         if not active or not hasPoint(id) then return end
         if uid.from == "OpenMap" and marksAdded ~= before then return end
@@ -633,18 +625,17 @@ end
 
 local listening = false
 local function listen()
-    local tomtom = _G.TomTom
-    if type(tomtom) ~= "table" then return end
-    if not listening and type(tomtom.RegisterCallback) == "function" then
+    local marks = NS.Points.API
+    if not listening then
         listening = true
-        pcall(tomtom.RegisterCallback, Route, "WaypointAdded", function(_, uid) Route:OnMarkAdded(uid) end)
-        pcall(tomtom.RegisterCallback, Route, "WaypointRemoved", function(_, uid) Route:OnMarkRemoved(uid) end)
+        marks.RegisterCallback(Route, "WaypointAdded", function(_, uid) Route:OnMarkAdded(uid) end)
+        marks.RegisterCallback(Route, "WaypointRemoved", function(_, uid) Route:OnMarkRemoved(uid) end)
     end
-    -- Los marcados con la ruta apagada se suman a ella; los de TomTom, que los guarda él, solo se enlazan.
+    -- Los marcados con la ruta apagada se suman a ella.
     pcall(function()
-        for _, entries in pairs(tomtom.waypoints or {}) do
+        for _, entries in pairs(marks.waypoints) do
             for _, uid in pairs(entries) do
-                if MARK_SOURCES[uid.from or ""] and not linkSaved(uid) and tomtom.Trailwise then Route:Take(uid) end
+                if MARK_SOURCES[uid.from or ""] and not linkSaved(uid) then Route:Take(uid) end
             end
         end
     end)

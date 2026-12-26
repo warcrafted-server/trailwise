@@ -64,7 +64,7 @@ local function widget(state, name, parent)
     end })
 end
 
--- El juego justo después de cargar el addon, sin TomTom ni Questie salvo que before los ponga.
+-- El juego justo después de cargar el addon, sin otros addons salvo que before los ponga.
 local function boot(before)
     local state = { frames = {}, strokes = {}, later = {}, errors = {} }
     local env = {}
@@ -499,7 +499,7 @@ test("Puntos marcados, llegada y orden a mano", function()
     local route, nav, tomtom = ns.Route, env.Trailwise, env.TomTom
     assertEqual(route:GetCurrent().id, "a")
     assertEqual(nav.owner .. " " .. nav.title, "route Q1", "la guía lleva a la primera parada")
-    local mark = tomtom:AddWaypoint(5, 0.5, 0, { from = "TomTom/wm", title = "TomTom waypoint" })
+    local mark = tomtom:AddWaypoint(5, 0.5, 0, { from = "Nav/map", title = "Punto" })
     assertEqual(route:GetCurrent().kind, "point", "el punto marcado pasa a ser la primera parada")
     assertTrue(route:Owns(mark), "lo pinta la ruta con su número")
     tomtom:AddWaypoint(5, 0.9, 0, { from = "Otro" })
@@ -525,12 +525,12 @@ test("Puntos marcados, llegada y orden a mano", function()
     assertEqual(plan.route[1].id, first, "el orden a mano se mantiene")
     route:Reorder()
     assertFalse(route:IsManual())
-    tomtom:AddWaypoint(5, 0.95, 0, { from = "TomTom/wm" })
+    tomtom:AddWaypoint(5, 0.95, 0, { from = "Nav/map" })
     assertEqual(route:GetCurrent().kind, "point")
     route:Reorder()
     _, plan = route:GetCurrent()
     assertEqual(plan.route[3].kind, "point", "reordenar mete el punto donde menos rodeo supone")
-    tomtom:AddWaypoint(5, 0.95, 0, { from = "TomTom/wm", title = "otra vez" })
+    tomtom:AddWaypoint(5, 0.95, 0, { from = "Nav/map", title = "otra vez" })
     assertEqual(route:GetCurrent().kind, "point", "marcado otra vez, vuelve a ir el primero")
     route:RemovePoint(route:GetCurrent().id)
     route:Skip()
@@ -538,31 +538,12 @@ test("Puntos marcados, llegada y orden a mano", function()
     _, plan = route:GetCurrent()
     assertEqual(#plan.route, 0)
     assertEqual(plan.out[1].reason, "skipped")
-    tomtom:AddWaypoint(5, 0.7, 0, { from = "TomTom/wm" })
+    tomtom:AddWaypoint(5, 0.7, 0, { from = "Nav/map" })
     route:Reset()
     _, plan = route:GetCurrent()
     assertEqual(#plan.route, 2, "restablecer devuelve las misiones y quita los puntos")
     assertEqual(#plan.out, 0)
     assertEqual(#state.errors, 0, state.errors[1])
-end)
-
-test("Con TomTom instalado, los puntos marcados en él entran en la ruta y se quitan de los dos", function()
-    local callbacks, alive = {}, {}
-    local env, ns = running({ routeStop("a", 100) }, function(env)
-        env.TomTom = {
-            RegisterCallback = function(owner, event, fn) callbacks[event] = callbacks[event] or {} callbacks[event][owner] = fn end,
-            RemoveWaypoint = function(_, uid)
-                if alive[uid] then alive[uid] = nil for _, fn in pairs(callbacks.WaypointRemoved) do fn("WaypointRemoved", uid) end end
-            end,
-        }
-    end)
-    local uid = { 5, 0.5, 0, from = "TomTom/wm" }
-    alive[uid] = true
-    for _, fn in pairs(callbacks.WaypointAdded) do fn("WaypointAdded", uid) end
-    assertEqual(ns.Route:GetCurrent().kind, "point")
-    ns.Route:Drop()
-    assertEqual(ns.Route:GetCurrent().id, "a")
-    assertTrue(alive[uid] == nil and #env.TrailwiseCharDB.route.points == 0)
 end)
 
 test("Saltar, ignorar y volver atrás", function()
@@ -605,19 +586,29 @@ test("La ruta se apaga, se enciende y se abre desde el menú del botón", functi
     assertEqual(ns.Route:GetCurrent().id, "a")
 end)
 
-test("Otro addon puede dar a la barra su aspecto", function()
-    local env, ns = running({ routeStop("a", 10) })
-    local painted
-    env.Trailwise:PaintRoute(function(frame) painted = frame end)
-    assertTrue(painted ~= nil and painted.title ~= nil)
-    assertFalse(painted.back:IsShown(), "sin el fondo propio")
-    assertEqual(painted.title.text, "a")
-    env.IsControlKeyDown = function() return true end
-    painted.scripts.OnDragStop(painted)
+test("La barra copia la cabecera del medidor del juego y, sin él, lleva la misma medida", function()
+    local meter
+    local env, ns, state = running({ routeStop("a", 10) }, function(env) env.UIParent.GetEffectiveAlpha = function() return 1 end meter = env end)
+    local bar
+    for _, frame in ipairs(state.frames) do if rawget(frame, "back") and frame.last then bar = frame end end
+    assertTrue(bar.back.parts:IsShown(), "sin medidor, la medida en pantalla")
+    assertEqual(rawget(bar.back, "native"), nil)
+    -- El juego carga el medidor después: en el siguiente cambio se copia y la medida se quita.
+    local window = env.CreateFrame()
+    window.GetEffectiveAlpha = function() return 0.8 end
+    window.Header = env.CreateFrame()
+    window.Header.GetAtlas = function() return "damagemeters-header" end
+    window.Header.GetAlpha, window.Header.GetHeight = function() return 1 end, function() return 22 end
+    window.Header.GetVertexColor = function() return 1, 1, 1, 1 end
+    window.GetRegions = function() end
+    meter.DamageMeterSessionWindow1 = window
+    env.Trailwise:Changed("routeBar")
+    assertTrue(bar.back.native ~= nil and not bar.back.parts:IsShown())
+    bar.scripts.OnDragStop(bar)
     assertEqual(env.TrailwiseCharDB.route.position[3], 12, "guarda dónde se deja")
     env.TrailwiseDB.routeBar = false
     env.Trailwise:Changed("routeBar")
-    assertFalse(painted:IsShown())
+    assertFalse(bar:IsShown())
 end)
 
 test("La lista y el mapa pintan las paradas con los mismos números", function()

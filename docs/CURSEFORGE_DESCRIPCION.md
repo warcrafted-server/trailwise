@@ -16,7 +16,7 @@
 1. **Alt+click** on the map, or type **/way 45.2 61.8**.
 2. Follow the arrow.
 
-No TomTom needed: addons that use it, such as Questie, set their waypoints in Trailwise. If you have TomTom, Trailwise walks you to whatever its arrow points at. Everything else is in the minimap button: sharing, guide and options. English and Spanish.
+The waypoints Questie sets show up in Trailwise too. Everything else is in the minimap button: sharing, guide and options. English and Spanish.
 
 **It is young and grows often.** Is the path wrong somewhere? Tell us the zone and the coordinates.
 
@@ -42,7 +42,7 @@ No TomTom needed: addons that use it, such as Questie, set their waypoints in Tr
 1. **Alt+clic** en el mapa, o escribe **/way 45.2 61.8**.
 2. Sigue la flecha.
 
-No hace falta TomTom: los addons que lo usan, como Questie, ponen sus puntos en Trailwise. Si tienes TomTom, Trailwise te lleva por el terreno al punto que señale su flecha. Lo demás está en el botón del minimapa: compartir, guía y opciones. En español e inglés.
+Los puntos que pone Questie salen también en Trailwise. Lo demás está en el botón del minimapa: compartir, guía y opciones. En español e inglés.
 
 **Es joven y crece a menudo.** ¿Un sitio donde el camino está mal? Dinos la zona y las coordenadas.
 

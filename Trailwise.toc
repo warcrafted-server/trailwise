@@ -7,7 +7,7 @@
 ## Version: 0.3.0
 ## X-Curse-Project-ID: 1901995
 ## X-Website: https://github.com/warcrafted-server/trailwise
-## OptionalDeps: TomTom, OpenMap, Questie
+## OptionalDeps: OpenMap, Questie
 ## SavedVariables: TrailwiseDB
 ## SavedVariablesPerCharacter: TrailwiseCharDB
 ## AddonCompartmentFunc: Trailwise_OnCompartmentClick

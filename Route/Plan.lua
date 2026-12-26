@@ -785,7 +785,7 @@ function game:GetZoneCoordinatesFromWorld(wx, wy, map)
     if c then return (wx - c[3]) / (c[5] - c[3]), (wy - c[2]) / (c[4] - c[2]) end
 end
 
--- Conversor de coordenadas: el de Questie, el que cargue TomTom u otro addon o, sin ninguno, el propio.
+-- Conversor de coordenadas: el de Questie, el que cargue otro addon o, sin ninguno, el propio.
 local function converter()
     local ok, hbd = pcall(function() return questieModule("HBD") end)
     if ok and type(hbd) == "table" and hbd.GetPlayerWorldPosition then return hbd end

@@ -91,10 +91,10 @@ lua.execute("""
     S:Link() S:Copied() assert(L:Count()==0 and not S.frame.yes:IsShown())
     -- Un cliente que no sepa comprimir manda el texto tal cual.
     L:Add(994000,"a",{9,1,1,""}) local keep=C_EncodingUtil.CompressString C_EncodingUtil.CompressString=nil assert(L:Code():find("^trailwise%.1%.0%.2%.0~")) C_EncodingUtil.CompressString=keep
-    -- Apagarlo borra lo apuntado y deja de apuntar. Con otro addon que lo configure, sigue apuntando.
+    -- Apagarlo borra lo apuntado y deja de apuntar.
     TrailwiseDB.share=false Trailwise:Changed("share") assert(TrailwiseDB.world==nil) QUEST=99950 GUID.npc="Creature-0-1-2-3-77-000ABC"
     L:OnEvent("QUEST_DETAIL") assert(L:Count()==0) TrailwiseDB.share=nil
-    Trailwise:Configure({}) L:OnEvent("QUEST_DETAIL") assert(L:Count()==1) Trailwise:Release()
+    L:OnEvent("QUEST_DETAIL") assert(L:Count()==1)
 """)
 code, long = str(lua.globals().CODE), str(lua.globals().LONG)
 texto = abrir(code)

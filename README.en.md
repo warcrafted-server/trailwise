@@ -10,7 +10,7 @@ An addon exclusive to **WoW Forever** that walks you from place to place over th
 - **Quest route:** it sorts your quests into a short round and takes you from one to the next, with a bar, a list you can reorder and the same numbers on the map. The game's quest log is enough; with Questie it knows every spot.
 - **Waypoints** with Alt+click on the map. They are kept between sessions.
 - **Share what you discover:** it notes down the quest spots its map is still missing and, if you want, you send them from your browser. Only quests and coordinates, nothing about your character.
-- **Works with other addons:** without TomTom, addons that set TomTom waypoints (such as Questie) set them in Trailwise. If you have TomTom, Trailwise walks you to whatever its arrow points at.
+- **Works with other addons:** the waypoints Questie sets show up in Trailwise.
 
 Illustrated guide: <https://campfire.techmarc.es/trailwise>
 
@@ -42,8 +42,6 @@ Commands are only a shortcut:
 | `/trailwise` | Opens the options |
 | `/trailwise help` | Address of the illustrated guide |
 | `/trailwise share` | Link with the quest spots you have discovered |
-
-With TomTom installed, waypoints are set and removed in TomTom. You will see both arrows; TomTom's can be turned off in its options.
 
 ## Languages
 

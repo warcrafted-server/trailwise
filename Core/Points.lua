@@ -1,7 +1,6 @@
 local _, NS = ...
 
--- Puntos marcados a mano o por otros addons. Si TomTom no está, ofrece su misma interfaz pública para que
--- Questie y los demás sigan pudiendo poner puntos.
+-- Puntos marcados a mano o por otros addons.
 local Points = {}
 NS.Points = Points
 
@@ -11,13 +10,11 @@ local ARRIVE = 10
 
 local list, handlers = {}, {}
 local lead
-local target            -- punto de TomTom al que lleva `lead`, si TomTom está instalado
 local version = 0
 
 -- Los marcados a mano se conservan al salir del juego; los de otros addons los vuelve a poner cada uno.
 local function save()
     version = version + 1
-    if Points.mirror then return end
     _G.TrailwiseCharDB = _G.TrailwiseCharDB or {}
     local saved = {}
     for _, one in ipairs(list) do
@@ -64,12 +61,10 @@ function Points:Leads(uid) return lead == uid end
 function Points:Version() return version end
 function Points:List()
     local ready = {}
-    if self.mirror then return ready end    -- TomTom ya dibuja los suyos
     for _, uid in ipairs(list) do if world(uid) then ready[#ready + 1] = uid end end
     return ready
 end
 function Points:Restore()
-    if self.mirror then return end
     local first
     for _, one in ipairs(_G.TrailwiseCharDB and _G.TrailwiseCharDB.points or {}) do
         local uid = self.API:AddWaypoint(one[1], one[2], one[3], { title = one.title, from = one.from, crazy = false })
@@ -80,7 +75,7 @@ end
 function Points:Leading() return Nav.owner == "points" and lead ~= nil end
 function Points:Skip()
     if not self:Leading() then return end
-    if target then _G.TomTom:RemoveWaypoint(target) else self.API:RemoveWaypoint(lead) end
+    self.API:RemoveWaypoint(lead)
 end
 
 function Points:Clear() while list[1] do self.API:RemoveWaypoint(list[#list]) end end
@@ -206,24 +201,13 @@ function Points:Update(elapsed)
     end
 end
 
--- Con TomTom instalado, los puntos son suyos: Trailwise lleva por el terreno al que señale su flecha. Se sigue una copia
--- porque TomTom guarda los suyos entre sesiones.
-local function mirror(_, uid)
-    target = uid
-    lead = uid and { uid[1], uid[2], uid[3], title = uid.title } or nil
-    list = { lead }
-    follow()
-end
-
 function Points:Enable()
-    if _G.TomTom then
-        self.mirror = true
-        if type(_G.TomTom.RegisterCallback) == "function" then _G.TomTom.RegisterCallback(self, "ArrowTargetChanged", mirror) end
-        return
+    -- Questie y otros addons solo saben poner puntos en esta global; si ya es de otro, no se toca.
+    if not _G.TomTom then
+        _G.TomTom = API
+        _G.SLASH_TRAILWISE1 = "/way"
+        SlashCmdList.TRAILWISE = way
     end
-    _G.TomTom = API
-    _G.SLASH_TRAILWISE1 = "/way"
-    SlashCmdList.TRAILWISE = way
     if WorldMapFrame and WorldMapFrame.AddCanvasClickHandler then WorldMapFrame:AddCanvasClickHandler(onMapClick) end
 end
 Points:Enable()
