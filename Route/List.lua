@@ -306,7 +306,8 @@ local function build()
     window = CreateFrame("Frame", NAME, UIParent, "ButtonFrameTemplate")
     window:Hide()
     window:SetSize(WIDTH, HEIGHT)
-    window:SetPoint("CENTER")
+    local place = Route.Store().window
+    if place then window:SetPoint(place[1], UIParent, place[2], place[3], place[4]) else window:SetPoint("CENTER") end
     window:SetFrameStrata("MEDIUM")
     window:SetToplevel(true)
     window:SetClampedToScreen(true)
@@ -314,7 +315,11 @@ local function build()
     window:SetMovable(true)
     window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving)
-    window:SetScript("OnDragStop", window.StopMovingOrSizing)
+    window:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, relative, x, y = self:GetPoint()
+        Route.Store().window = { point, relative, x, y }
+    end)
     if window.SetTitle then window:SetTitle(T("Ruta de misiones", "Quest route")) end
     if _G.ButtonFrameTemplate_HidePortrait then _G.ButtonFrameTemplate_HidePortrait(window) end
     if _G.ButtonFrameTemplate_HideButtonBar then _G.ButtonFrameTemplate_HideButtonBar(window) end
