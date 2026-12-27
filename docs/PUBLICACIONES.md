@@ -5,7 +5,7 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | Versión | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|
 | 0.1.0 | Flecha, camino por el terreno, mapa, minimapa y puntos | sí | 2026-12-25 |
-| 0.3.0 | Ruta de misiones: barra, lista para reordenar y números en el mapa. Lleva dentro la 0.1.1 (calles de Ventormenta) y la 0.2.0 (aspecto nuevo, tiempo de llegada, compartir), que no salieron por separado (decisión del usuario, 27-12-2026) | sí, copia pública (27-12-2026) | |
+| 0.3.0 | Ruta de misiones: barra, lista para reordenar y números en el mapa. Lleva dentro la 0.1.1 (calles de Ventormenta) y la 0.2.0 (aspecto nuevo, tiempo de llegada, compartir), que no salieron por separado (decisión del usuario, 27-12-2026) | sí, copia pública (27-12-2026) | 2026-12-27 |
 | 0.4.0 (prevista) | Vuelos, barcos, zepelines, tranvía y ascensores | | |
 | 0.5.0 (prevista) | Hechizo del druida a Claro de la Luna y su vuelo de vuelta | | |
 | 0.6.0 (prevista) | Guía hasta el cuerpo al morir | | |
