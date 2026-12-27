@@ -21,4 +21,5 @@ ignore:
   - .gitignore
   - .luacheckrc
   - TrailwiseDev.toc
+  - "Maps/*/TrailwiseDev_*.toc"
   - .pkgmeta

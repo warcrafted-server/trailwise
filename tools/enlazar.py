@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Pone el addon en el juego para probarlo antes de publicar.
 
-  python tools/enlazar.py dev        AddOns/TrailwiseDev y los mapas -> este repo (enlaces): los cambios se ven con /reload
+  python tools/enlazar.py dev        AddOns/TrailwiseDev y sus mapas (TrailwiseDev_0…) -> este repo (enlaces): los cambios se ven con /reload
   python tools/enlazar.py publico    AddOns/Trailwise y los mapas = copia real de lo que se publica
   python tools/enlazar.py estado     qué hay ahora en AddOns
   python tools/enlazar.py quitar     quita lo que haya puesto esta herramienta
 
 Carpeta AddOns: --addons RUTA, la variable WOW_ADDONS o, si no, la única C:/Wow/*/_forever_/Interface/AddOns.
-Los mapas se comparten: «publico» no copia encima de un enlace, así que antes hay que quitar «dev».
+Los dos pueden estar a la vez, cada uno con sus mapas; en el juego se activa solo uno.
 En Windows el enlace es una unión de directorios (no pide permisos de administrador).
 """
 import argparse
@@ -61,12 +61,16 @@ def describir(ruta):
     return "copia real" if ruta.exists() else "no existe"
 
 
+def mapas_dev(addons):
+    return [(addons / m.name.replace(NOMBRE, f"{NOMBRE}Dev", 1), m) for m in MAPAS]
+
+
 def carpetas(addons):
-    return [addons / f"{NOMBRE}Dev", addons / NOMBRE] + [addons / m.name for m in MAPAS]
+    return [addons / f"{NOMBRE}Dev", *(e for e, _ in mapas_dev(addons)), addons / NOMBRE, *(addons / m.name for m in MAPAS)]
 
 
 def dev(addons):
-    for enlace, destino in [(addons / f"{NOMBRE}Dev", ROOT)] + [(addons / m.name, m) for m in MAPAS]:
+    for enlace, destino in [(addons / f"{NOMBRE}Dev", ROOT)] + mapas_dev(addons):
         crear_enlace(enlace, destino)
 
 

@@ -79,7 +79,7 @@ local function tooltip(self)
 end
 
 local function build()
-    button = CreateFrame("Button", nil, Minimap)
+    button = CreateFrame("Button", "TrailwiseMinimapButton", Minimap)
     button:SetSize(31, 31)
     button:SetFrameStrata("MEDIUM")
     button:SetFrameLevel(8)

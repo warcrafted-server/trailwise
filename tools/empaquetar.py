@@ -18,7 +18,7 @@ def archivos():
         if (ROOT / nombre).is_file():
             yield ROOT / nombre, f"{NOMBRE}/{nombre}"
     for base, destino in [(ROOT / d, f"{NOMBRE}/{d}") for d in ADDON_DIRS] + [(m, m.name) for m in MAPAS]:
-        for ruta in sorted(p for p in base.rglob("*") if p.is_file()):
+        for ruta in sorted(p for p in base.rglob("*") if p.is_file() and not p.name.startswith(f"{NOMBRE}Dev")):
             yield ruta, f"{destino}/{ruta.relative_to(base).as_posix()}"
 
 
