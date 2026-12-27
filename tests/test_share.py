@@ -19,7 +19,7 @@ lua = runtime(before="""
     GetQuestID=function() return QUEST end GetNumLootItems=function() return 1 end GetLootSourceInfo=function() return GUID.loot end
     C_QuestLog={GetNumQuestLogEntries=function() return #LOG end,GetInfo=function(i) return LOG[i] end,GetQuestObjectives=function(id) return OBJ[id] end}
     GetBuildInfo=function() return "1.60.1","70009" end C_AddOns.GetAddOnMetadata=function() return "0.2.0" end
-    IsResting=function() return REST end InCombatLockdown=function() return FIGHT end IsInInstance=function() return false end
+    UnitName=function() return 'Th\\195\\182rn' end IsResting=function() return REST end InCombatLockdown=function() return FIGHT end IsInInstance=function() return false end
     IsControlKeyDown=function() return true end IsMetaKeyDown=function() return false end TrailwiseDB={}
     function set(n) OBJ={[99900]={{type="monster",numFulfilled=n[1]},{type="item",numFulfilled=n[2]}}} end LOG={{questID=99900}} set({0,0})
 """)
@@ -80,9 +80,9 @@ lua.execute("""
     assert(not S:Due(),"ya se ha avisado") NOW=NOW+4*86400 assert(not S:Due()) NOW=NOW+86400 assert(not S:Due(),"uno por sesión") CampfireAsked=nil assert(S:Due())
 
     -- El enlace: al copiarlo se dan por enviados y no se vuelven a apuntar; el último se puede recuperar.
-    S:Link() CODE=S.code assert(S.frame.box.text==S.URL.."#"..CODE and not S.frame.never:IsShown() and L:Count()==20)
+    S:Link() CODE=S.code NAME="!5468c3b6726e" assert(S.frame.box.text==S.URL.."#"..CODE..NAME and not S.frame.never:IsShown() and L:Count()==20)
     S:Copied() assert(L:Count()==0 and not S:Due() and not L:Add(990000,"a",{9,505,500,"n1"}))
-    S:Copied() S:Link() assert(S.frame.box.text==S.URL.."#"..CODE,"el último")
+    S:Copied() S:Link() assert(S.frame.box.text==S.URL.."#"..CODE..NAME,"el último")
     -- Una versión nueva que ya lo trae completo: se olvida.
     W[990000]="a!9,500,500,n1" L:Prune() assert(not TrailwiseDB.world.sent["990000.a"] and TrailwiseDB.world.sent["990001.a"])
     -- Muchos: van por tandas.

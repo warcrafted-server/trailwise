@@ -15,6 +15,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Order numbers on the world map, the same ones as in the list, with a "?" next to the ones where you turn something in. Point at a quest in the log and its number lights up.
 - Quests done in the same area go together, with its outline on the map.
 - Your waypoints join the route: each new one goes first.
+- The ranking on our web page: when you send what you discovered, you can choose to appear with your character's name. Without choosing it, no name is sent.
 - Options for the route: which quests go in by level, elite and group quests, your zone first or all of them in a row, the size of the bar and what the map shows. It can be turned off there or from the minimap button.
 
 #### Removed
@@ -29,6 +30,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 - Números de orden en el mapa del mundo, los mismos que en la lista, con un «?» al lado de los sitios donde entregas algo. Señala una misión en el registro y su número se enciende.
 - Las misiones que se hacen en el mismo sitio van juntas, con su contorno en el mapa.
 - Tus puntos se suman a la ruta: cada punto nuevo va el primero.
+- El ranking de la web: al enviar lo que has descubierto puedes elegir salir con el nombre de tu personaje. Si no lo eliges, no se envía ningún nombre.
 - Opciones de la ruta: qué misiones entran por nivel, las de élite y de grupo, primero tu zona o todas encadenadas, el tamaño de la barra y qué se dibuja en el mapa. Se apaga ahí o desde el botón del minimapa.
 
 #### Eliminado

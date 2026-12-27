@@ -9,7 +9,7 @@ An addon exclusive to **WoW Forever** that walks you from place to place over th
 - **It adapts** when you wander off: it never sends you back to rejoin the line.
 - **Quest route:** it sorts your quests into a short round and takes you from one to the next, with a bar, a list you can reorder and the same numbers on the map. The game's quest log is enough; with Questie it knows every spot.
 - **Waypoints** with Alt+click on the map. They are kept between sessions.
-- **Share what you discover:** it notes down the quest spots its map is still missing and, if you want, you send them from your browser. Only quests and coordinates, nothing about your character.
+- **Share what you discover:** it notes down the quest spots its map is still missing and, if you want, you send them from your browser. Only quests and coordinates, and your character's name if you want to be on the web page's ranking.
 - **Works with other addons:** the waypoints Questie sets show up in Trailwise.
 
 Illustrated guide: <https://campfire.techmarc.es/trailwise>

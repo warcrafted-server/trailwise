@@ -9,7 +9,7 @@ Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por e
 - **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
 - **Ruta de misiones:** ordena tus misiones en un recorrido corto y te lleva de una a otra, con una barra, una lista que puedes reordenar y los mismos números en el mapa. Le basta el registro del juego; con Questie conoce todos los sitios.
 - **Puntos** con Alt+clic en el mapa. Se conservan al salir del juego.
-- **Comparte lo que descubres:** apunta los sitios de misiones que aún faltan en su mapa y, si quieres, los envías desde el navegador. Solo misiones y coordenadas, nada de tu personaje.
+- **Comparte lo que descubres:** apunta los sitios de misiones que aún faltan en su mapa y, si quieres, los envías desde el navegador. Solo misiones y coordenadas, y el nombre de tu personaje si quieres salir en el ranking de la web.
 - **Compatible con otros addons:** los puntos que pone Questie salen en Trailwise.
 
 Guía con imágenes: <https://campfire.techmarc.es/trailwise>

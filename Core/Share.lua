@@ -17,6 +17,13 @@ local ENOUGH = 15           -- …y solo si hay al menos esto que compartir
 
 local frame
 
+-- El nombre va detrás de los datos y aparte: la web lo quita si el jugador no quiere salir en el ranking.
+local function signed(code)
+    local name = UnitName and UnitName("player")
+    if type(name) ~= "string" or issecretvalue and issecretvalue(name) then return code end
+    return code .. "!" .. (name:gsub(".", function(c) return string.format("%02x", c:byte()) end))
+end
+
 -- Hay algo que pedir y es buen momento: descansando, fuera de combate y pasado el tiempo.
 function Share:Due()
     if not Nav:Get("share") or not Nav:Get("shareNotice") then return false end
@@ -99,8 +106,8 @@ function Share:Ask()
     _G.CampfireAsked = true
     show()
     frame.text:SetText(string.format(T(
-        "Jugando has descubierto |cffffd100%d|r sitios de misiones que al mapa de Trailwise aún le faltan. Compártelos y mejoraremos el addon día a día.\n\n|cff9d9d9dSolo van misiones y coordenadas. Nada de tu personaje ni de tu cuenta.|r",
-        "While playing you found |cffffd100%d|r quest spots still missing from the Trailwise map. Share them and the addon will get better every day.\n\n|cff9d9d9dOnly quests and coordinates. Nothing about your character or account.|r"),
+        "Jugando has descubierto |cffffd100%d|r sitios de misiones que al mapa de Trailwise aún le faltan. Compártelos y mejoraremos el addon día a día.\n\n|cff9d9d9dSolo van misiones y coordenadas, y tu nombre si quieres salir en el ranking.|r",
+        "While playing you found |cffffd100%d|r quest spots still missing from the Trailwise map. Share them and the addon will get better every day.\n\n|cff9d9d9dOnly quests and coordinates, and your name if you want to be on the ranking.|r"),
         Learn:Count()))
 end
 
@@ -109,7 +116,7 @@ function Share:Link()
     local code, count, batch = Learn:Code()
     self.code, self.batch = code, batch
     local text = code or Learn.Store().last
-    show(text and self.URL .. "#" .. text)
+    show(text and self.URL .. "#" .. signed(text))
     if not text then
         frame.text:SetText(T("Todavía no hay nada que compartir. Sigue jugando: se apunta solo.",
             "Nothing to share yet. Keep playing: it is noted on its own."))
