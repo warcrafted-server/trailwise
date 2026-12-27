@@ -62,8 +62,15 @@ for source in sources:
     assert creadas <= permitidas, f"Globales no permitidas en {source}: {sorted(creadas - permitidas)}"
 
 # Los mapas llevan la misma versión que el addon
+cargados = re.findall(r'\[(\d+)\] = "(\w+)"', re.search(r"local MAPS = (.+)", (root / "Core" / "Guide.lua").read_text(encoding="utf-8")).group(1))
+assert sorted(f"{nombre}_Map_{lugar}" for _, lugar in cargados) == sorted(m.name for m in (root / "Maps").iterdir()), "carpetas de mapas"
+for numero, lugar in cargados:
+    with (root / "Maps" / f"{nombre}_Map_{lugar}" / "Data.lua").open(encoding="latin-1") as datos:
+        assert f"{nombre}.Register({numero}," in datos.read(400), f"{lugar} no es el mapa {numero}"
 for mapa in sorted((root / "Maps").iterdir()):
-    assert f"## Version: {version}\n" in (mapa / f"{mapa.name}.toc").read_text(encoding="utf-8"), mapa.name
+    cabecera = (mapa / f"{mapa.name}.toc").read_text(encoding="utf-8")
+    assert f"## Version: {version}\n" in cabecera, mapa.name
+    assert f"## Category: {nombre}\n## Group: {nombre}\n" in cabecera, f"{mapa.name}: fuera del grupo en la lista de addons"
     assert f"move-folders" in (root / ".pkgmeta").read_text(encoding="utf-8") and f"/{mapa.name}: {mapa.name}" in (root / ".pkgmeta").read_text(encoding="utf-8"), mapa.name
 
 # El navegador con los datos reales: dos partes a la vez como mucho, que cada una carga un continente entero

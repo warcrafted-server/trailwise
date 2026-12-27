@@ -4,19 +4,28 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
-## [0.3.0] - 2026-12-26
+## [0.3.0] - 2026-12-27
 
 ### English
 
 #### Added
-- Quest route. Trailwise sorts your quests into a short round and walks you from one to the next. It works with the quest log alone; with Questie it also knows every spot of each objective and every turn-in.
-- A bar with the stop you are heading to: hover over it for the next ones, click it for the whole list. Buttons to skip a stop, ignore a quest or go back.
-- The list of stops: drag them into the order you want, right-click one to go there first, click it to open the quest and see it on the map. What is left out says why.
-- Order numbers on the world map, the same ones as in the list, with a "?" next to the ones where you turn something in. Point at a quest in the log and its number lights up.
-- Quests done in the same area go together, with its outline on the map.
-- Your waypoints join the route: each new one goes first.
-- The ranking on our web page: when you send what you discovered, you can choose to appear with your character's name. Without choosing it, no name is sent.
-- Options for the route: which quests go in by level, elite and group quests, your zone first or all of them in a row, the size of the bar and what the map shows. It can be turned off there or from the minimap button.
+- **Quest route.** Trailwise sorts your quests into one short route and walks you from one to the next. It starts on its own and works with the game's quest log alone. With Questie it also knows every spot of each objective and every turn-in.
+- A bar with the stop you are heading to. Hover over it to see the next ones, click it for the whole list. Its buttons skip a stop, ignore a quest or go back.
+- The list of stops. Drag them into the order you want, right-click one to go there first, or click it to open the quest. What is left out says why.
+- Order numbers on the world map, the same as in the list, with a "?" where you turn something in. Point at a quest in the log and its number lights up. Quests done in the same area go together, with its outline on the map.
+- A minimap button with everything in one menu: quest route, sharing, waypoints, illustrated guide and options. No commands to remember.
+- Time to get there under the arrow, next to the distance, at the speed you are going.
+- Share what you discover. Trailwise notes down the quest spots its map is missing and gives you a link. You see every spot on a map and decide whether to send it: quests and coordinates only, plus your character's name if you choose to appear in the ranking. A short reminder shows up in inns and cities, every 5 days at most, and it can be turned off.
+- Options for the route (levels, elite and group quests, your zone first) and for the color and opacity of the path, separately for the map and the minimap.
+
+#### Changed
+- The path has a new look: rounded turns, a soft golden stroke and a dark outline that stands out on any terrain. The stretch to the next stop stands out from the ones after it.
+- Waypoints use the game's own map marker, and the arrow tells you when you arrive.
+- In the game's AddOns list, the four maps now sit inside Trailwise, under a heading you can fold. Their folders are named after each place (Trailwise_Map_Kalimdor) instead of a number. If you installed 0.1.0 by hand, you can delete the old Trailwise_0, Trailwise_1, Trailwise_2991 and Trailwise_2995.
+- New icon.
+
+#### Fixed
+- In Stormwind the path could cut straight under the houses. It now follows the streets and bridges.
 
 #### Removed
 - What Trailwise did only when TomTom was installed (copying its arrow). Trailwise always uses its own waypoints.
@@ -24,75 +33,26 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 ### Español
 
 #### Añadido
-- Ruta de misiones. Trailwise ordena tus misiones en un recorrido corto y te lleva andando de una a otra. Le basta el registro de misiones; con Questie conoce además todos los sitios de cada objetivo y de cada entrega.
-- Una barra con la parada a la que vas: pasa el ratón por encima para ver las siguientes y haz clic para ver la lista entera. Con botones para saltar una parada, ignorar una misión o volver atrás.
-- La lista de paradas: arrástralas para ponerlas en el orden que quieras, haz clic derecho en una para ir allí primero y clic para abrir la misión y verla en el mapa. Lo que queda fuera dice por qué.
-- Números de orden en el mapa del mundo, los mismos que en la lista, con un «?» al lado de los sitios donde entregas algo. Señala una misión en el registro y su número se enciende.
-- Las misiones que se hacen en el mismo sitio van juntas, con su contorno en el mapa.
-- Tus puntos se suman a la ruta: cada punto nuevo va el primero.
-- El ranking de la web: al enviar lo que has descubierto puedes elegir salir con el nombre de tu personaje. Si no lo eliges, no se envía ningún nombre.
-- Opciones de la ruta: qué misiones entran por nivel, las de élite y de grupo, primero tu zona o todas encadenadas, el tamaño de la barra y qué se dibuja en el mapa. Se apaga ahí o desde el botón del minimapa.
+- **Ruta de misiones.** Trailwise ordena tus misiones en una sola ruta corta y te lleva andando de una a otra. Empieza sola y le basta el registro de misiones del juego. Con Questie conoce además todos los sitios de cada objetivo y de cada entrega.
+- Una barra con la parada a la que vas. Pasa el ratón por encima para ver las siguientes y haz clic para ver la lista entera. Con sus botones saltas una parada, ignoras una misión o vuelves atrás.
+- La lista de paradas. Arrástralas para ponerlas en el orden que quieras, haz clic derecho en una para ir allí primero o clic para abrir la misión. Lo que queda fuera dice por qué.
+- Números de orden en el mapa del mundo, los mismos que en la lista, con un «?» donde entregas algo. Señala una misión en el registro y su número se enciende. Las misiones que se hacen en el mismo sitio van juntas, con su contorno en el mapa.
+- Un botón en el minimapa con todo en un menú: ruta de misiones, compartir, puntos, guía con imágenes y opciones. Sin comandos que recordar.
+- Lo que tardarás en llegar, bajo la flecha y junto a la distancia, según a qué velocidad vayas.
+- Comparte lo que descubres. Trailwise apunta los sitios de misiones que le faltan a su mapa y te da un enlace. Ves cada sitio en un mapa y decides si lo envías: solo misiones y coordenadas, y el nombre de tu personaje si eliges salir en el ranking. Un aviso corto sale en posadas y ciudades, como mucho cada 5 días, y se puede apagar.
+- Opciones de la ruta (niveles, misiones de élite y de grupo, primero tu zona) y del color y la opacidad del camino, por separado para el mapa y el minimapa.
+
+#### Cambiado
+- El camino tiene otro aspecto: giros redondeados, trazo dorado suave y borde oscuro que se distingue en cualquier terreno. El tramo hasta la próxima parada destaca sobre los siguientes.
+- Los puntos usan la marca de mapa del propio juego, y la flecha te avisa al llegar.
+- En la lista de addons del juego, los cuatro mapas van ahora dentro de Trailwise, bajo un título que se puede plegar. Sus carpetas llevan el nombre de cada sitio (Trailwise_Map_Kalimdor) en vez de un número. Si instalaste la 0.1.0 a mano, puedes borrar las antiguas Trailwise_0, Trailwise_1, Trailwise_2991 y Trailwise_2995.
+- Icono nuevo.
+
+#### Corregido
+- En Ventormenta el camino podía ir en línea recta por debajo de las casas. Ahora sigue las calles y los puentes.
 
 #### Eliminado
 - Lo que Trailwise hacía solo con TomTom instalado (seguir a su flecha). Trailwise usa siempre sus propios puntos.
-
-## [0.2.0] - 2026-12-25
-
-### English
-
-#### Added
-- Share what you discover. While you play, Trailwise notes down the quest spots its map is missing: who gives each quest, who takes it back and where you did it. Click the new minimap button, then **Share what you found**: you get a link, paste it in your browser, see every spot on a map and decide whether to send it. Only quests and coordinates, nothing about your character or account. It can be turned off in the options.
-- A minimap button with a menu: share, remove your waypoints, the illustrated guide and the options. No commands to remember. Drag it wherever you like, or hide it in the options.
-- Help, in that menu and at the top of the options: the address of our website, with an illustrated guide.
-- A short reminder in an inn or a city, every 5 days at most and only when there is enough to share.
-- Time to get there under the arrow, next to the distance, at the speed you are going. It can be turned off in the options.
-- Choose the color and opacity of the path in the options, separately for the minimap and the world map.
-- When you reach a waypoint, the arrow says so before it fades away.
-
-#### Changed
-- New icon, a golden arrow you can tell apart at a glance.
-- The path has a new look on the world map and the minimap: rounded turns, a soft golden stroke and a dark outline that stands out on any terrain.
-- Waypoints use the game's own map marker: gold for the one you are heading to, bronze for the rest.
-- On the minimap the path stops just short of each waypoint, so you can see what is there.
-- With several stops ahead, the stretch to the next one stands out and the ones after it are thinner and dimmer.
-- The texts under the arrow have a soft dark background, so they can be read over snow or sky.
-
-### Español
-
-#### Añadido
-- Comparte lo que descubres. Mientras juegas, Trailwise apunta los sitios de misiones que le faltan a su mapa: quién da cada una, quién la recoge y dónde la hiciste. Haz clic en el botón nuevo del minimapa y elige **Compartir lo descubierto**: te da un enlace, lo pegas en tu navegador, ves cada sitio en un mapa y decides si lo envías. Solo misiones y coordenadas, nada de tu personaje ni de tu cuenta. Se puede apagar en las opciones.
-- Un botón en el minimapa con un menú: compartir, quitar tus puntos, la guía con imágenes y las opciones. Sin comandos que recordar. Arrástralo adonde quieras u ocúltalo en las opciones.
-- Ayuda, en ese menú y al principio de las opciones: la dirección de nuestra web, con una guía con imágenes.
-- Un aviso corto en una posada o ciudad, como mucho cada 5 días y solo si hay bastante que compartir.
-- Lo que tardarás en llegar, bajo la flecha y junto a la distancia, según a qué velocidad vayas. Se puede apagar en las opciones.
-- Elige el color y la opacidad del camino en las opciones, por separado para el minimapa y para el mapa del mundo.
-- Al llegar a un punto, la flecha lo dice antes de desvanecerse.
-
-#### Cambiado
-- Icono nuevo, una flecha dorada que se distingue de un vistazo.
-- El camino tiene otro aspecto en el mapa del mundo y en el minimapa: giros redondeados, trazo dorado suave y borde oscuro que se distingue en cualquier terreno.
-- Los puntos usan la marca de mapa del propio juego: dorada la del punto al que vas y de bronce las demás.
-- En el minimapa, el camino se para un poco antes de cada punto, para que se vea lo que hay en él.
-- Con varias paradas por delante, destaca el tramo hasta la próxima, y los siguientes van más finos y apagados.
-- Los textos bajo la flecha llevan un fondo oscuro suave, para leerlos sobre la nieve o el cielo.
-
-## [0.1.1] - 2026-12-25
-
-### English
-
-#### Fixed
-- In Stormwind the path could cut straight under the houses. It now follows the streets and bridges, and hidden ground with no way out is ignored everywhere.
-
-#### Changed
-- The path on the world map shows its turns in more detail, which you will notice most inside cities.
-
-### Español
-
-#### Corregido
-- En Ventormenta el camino podía ir en línea recta por debajo de las casas. Ahora sigue las calles y los puentes, y los suelos ocultos sin salida se descartan en todas partes.
-
-#### Cambiado
-- El camino en el mapa del mundo muestra los giros con más detalle; donde más se nota es en las ciudades.
 
 ## [0.1.0] - 2026-12-25
 

@@ -320,9 +320,10 @@ local function build()
         local point, _, relative, x, y = self:GetPoint()
         Route.Store().window = { point, relative, x, y }
     end)
-    if window.SetTitle then window:SetTitle(T("Ruta de misiones", "Quest route")) end
+    if window.SetTitle then window:SetTitle("Trailwise - " .. T("Ruta de misiones", "Quest route")) end
     if _G.ButtonFrameTemplate_HidePortrait then _G.ButtonFrameTemplate_HidePortrait(window) end
     if _G.ButtonFrameTemplate_HideButtonBar then _G.ButtonFrameTemplate_HideButtonBar(window) end
+    if _G.ButtonFrameTemplate_HideAttic then _G.ButtonFrameTemplate_HideAttic(window) end
     table.insert(UISpecialFrames, NAME)
 
     local inset = window.Inset or window

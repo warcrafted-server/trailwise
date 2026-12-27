@@ -106,7 +106,7 @@ end
 
 local function tooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
-    GameTooltip:SetText(T("Ruta de misiones", "Quest route"))
+    GameTooltip:SetText("Trailwise - " .. T("Ruta de misiones", "Quest route"))
     local _, plan = Route:GetCurrent()
     local previous, preview = Plan.Player(), Nav:Get("routePreview")
     for index, stop in ipairs(plan and plan.route or {}) do

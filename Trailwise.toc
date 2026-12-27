@@ -1,8 +1,10 @@
 ## Interface: 16001
 ## Title: Trailwise
-## Notes: Smart walking directions: an arrow and a path over the real terrain, using roads and bridges.
-## Notes-esES: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
-## Notes-esMX: Indicaciones a pie: una flecha y un camino por el terreno real, usando caminos y puentes.
+## Notes: Your quests in a short route, with an arrow and a path over the real terrain, using roads and bridges.
+## Notes-esES: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.
+## Notes-esMX: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.
+## Category: Trailwise
+## Group: Trailwise
 ## Author: WarCrafted
 ## Version: 0.3.0
 ## X-Curse-Project-ID: 1901995

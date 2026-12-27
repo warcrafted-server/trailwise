@@ -20,7 +20,7 @@ Illustrated guide: <https://campfire.techmarc.es/trailwise>
 
 ## Installation
 
-From the CurseForge app. By hand: unzip into `World of Warcraft/_forever_/Interface/AddOns/`. You should get five folders: `Trailwise` and its four maps (`Trailwise_0`, `Trailwise_1`, `Trailwise_2991` and `Trailwise_2995`). Each map loads only when needed.
+From the CurseForge app. By hand: unzip into `World of Warcraft/_forever_/Interface/AddOns/`. You should get five folders: `Trailwise` and its four maps (`Trailwise_Map_EasternKingdoms`, `Trailwise_Map_Kalimdor`, `Trailwise_Map_ZephrasIsle` and `Trailwise_Map_HyjalCrater`). Each map loads only when needed.
 
 ## Usage
 

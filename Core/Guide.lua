@@ -7,8 +7,9 @@ _G.Trailwise = Guide
 
 local Data, Search = NS.Data, NS.Search
 local sqrt, huge = math.sqrt, math.huge
--- Trailwise_0… o, en la versión de desarrollo, TrailwiseDev_0…, para que puedan estar instaladas las dos.
-local MAPS = ADDON .. "_"
+-- La carpeta de cada mapa: Trailwise_Map_Kalimdor o, en la versión de desarrollo, TrailwiseDev_Map_Kalimdor, para que puedan estar
+-- instaladas las dos. Llevan nombre y no número para que nadie las borre creyendo que son versiones viejas.
+local MAPS = { [0] = "EasternKingdoms", [1] = "Kalimdor", [2991] = "ZephrasIsle", [2995] = "HyjalCrater" }
 local TICK, RETRY = 0.2, 1
 -- El camino es elástico: mientras el jugador se mueve se vuelve a trazar desde donde está hasta un punto
 -- lejano (AHEAD yardas), que avanza con él. De vez en cuando se busca además si hay otro camino mejor.
@@ -55,8 +56,8 @@ end
 -- Los datos de cada continente van en un addon aparte que se carga al hacer falta.
 function Guide:Has(map)
     if Data.Has(map) then return true end
-    if missing[map] or map == nil then return false end
-    local ok, loaded = pcall(C_AddOns.LoadAddOn, MAPS .. map)
+    if map == nil or missing[map] or not MAPS[map] then return false end
+    local ok, loaded = pcall(C_AddOns.LoadAddOn, ADDON .. "_Map_" .. MAPS[map])
     if ok and loaded and Data.Has(map) then return true end
     missing[map] = true
     return false

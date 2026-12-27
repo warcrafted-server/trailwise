@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Nombre | Trailwise – Smart Pathfinding |
+| Nombre | Trailwise – Quest Route & Smart Pathfinding |
 | Juego / tipo | World of Warcraft → Addons |
 | Categorías | Map & Minimap (principal), Quests & Leveling |
 | Versión de juego | WoW Forever 1.60.1 (Interface 16001) |
@@ -18,15 +18,15 @@
 
 ## Resumen
 
-**English:** An arrow and a path that follow the real terrain: around mountains, along roads and bridges, on the map and minimap. Set waypoints with /way or Alt+click.
+**English:** Your quests in one short route, and the way to walk it: an arrow and a path over the real terrain, on the map and minimap. Drag stops to reorder them. No other addon needed.
 
-**Español:** Una flecha y un camino que siguen el terreno real: rodean montañas y usan caminos y puentes, en el mapa y el minimapa. Marca puntos con /way o Alt+clic.
+**Español:** Tus misiones en una sola ruta corta y el camino para andarla: una flecha y un trazo por el terreno real, en el mapa y el minimapa. Arrastra las paradas para cambiar el orden. No necesita otro addon.
 
 ## Descripción
 
 [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera, con el editor en modo Markdown. Inglés primero (lo exige CurseForge) y comandos en **negrita**, nunca entre acentos graves. Las láminas se generan en el repositorio de la web (`herramientas/laminas.py`) y se sirven desde `https://campfire.techmarc.es/curseforge/`: al cambiarlas allí cambian aquí sin tocar el texto.
 
-Al publicar la 0.2.0 se añade compartir sitios de misiones y el tiempo de llegada, y se rehacen las láminas con capturas del aspecto nuevo.
+Resumen, descripción e imágenes son los de la 0.3.0 (ruta de misiones): se pegan al publicarla, y a la vez se despliega la web, que sirve las láminas.
 
 ## Imágenes
 
@@ -34,9 +34,10 @@ Imágenes de 1280×720 (CurseForge las enseña en 16:9 y rellena de gris lo que 
 
 | Archivo | Título en CurseForge |
 |---|---|
-| `trailwise-1.jpg` | Around the mountain, along the road |
-| `trailwise-2.jpg` | The arrow: ahead, turn, behind you |
-| `trailwise-3.jpg` | On your minimap |
+| `trailwise-1.jpg` | Your quests in one short route |
+| `trailwise-2.jpg` | Every stop in a list you can reorder |
+| `trailwise-3.jpg` | The arrow: ahead, turn, behind you |
+| `trailwise-4.jpg` | On your minimap |
 
 ## Primera subida
 

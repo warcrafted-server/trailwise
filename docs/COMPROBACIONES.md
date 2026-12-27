@@ -41,6 +41,18 @@ Compartir (vale con Uniframe activo o sin él):
 - [ ] El aviso sale en una posada o ciudad, se cierra con un clic y no vuelve en 5 días; «No volver a avisar» se respeta.
 - [ ] Al entrar en combate, la ventana se cierra sola.
 
+## 0.3.0
+
+Copia pública, con los demás addons desactivados (tampoco Questie ni Uniframe), vista por el usuario el 2026-12-27 en Páramos de Poniente:
+
+- [x] La barra lleva la primera parada, con su distancia y los botones.
+- [x] La flecha señala con objetivo, distancia y tiempo.
+- [x] La lista enseña las paradas y lo que queda fuera, con su motivo.
+- [x] El mapa enseña los números y el camino, con el tramo siguiente destacado.
+- [ ] En la lista de addons, los cuatro mapas salen dentro de Trailwise y el título se pliega.
+- [ ] El camino sale en Kalimdor y en Reinos del Este con las carpetas de mapas nuevas.
+- [ ] La ventana, la barra y el botón del mapa dicen «Trailwise - Ruta de misiones».
+
 ## Previsto para 0.4.0 y 0.6.0
 
 Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:

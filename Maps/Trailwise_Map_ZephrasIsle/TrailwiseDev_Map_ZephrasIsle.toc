@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: Trailwise - Zephras Isle (dev)
+## Title-esES: Trailwise - Isla de Zephras
+## Title-esMX: Trailwise - Isla de Zephras
+## Notes: Part of Trailwise: the terrain of this map. Loaded only when needed.
+## Notes-esES: Parte de Trailwise: el terreno de este mapa. Se carga solo al necesitarlo.
+## Notes-esMX: Parte de Trailwise: el terreno de este mapa. Se carga solo al necesitarlo.
+## Category: Trailwise
+## Group: TrailwiseDev
+## Author: WarCrafted
+## Version: 0.3.0-dev
+## IconTexture: Interface/AddOns/TrailwiseDev/Media/Icon
+## LoadOnDemand: 1
+Data.lua

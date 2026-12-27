@@ -1,22 +1,25 @@
 ![Trailwise](https://campfire.techmarc.es/curseforge/trailwise-portada-en.jpg)
 
-**Most arrows point straight at your destination and leave the mountain to you.** Trailwise finds a path you can actually walk.
+**Log in and go.** Trailwise puts your quests in order and walks you from one to the next, around mountains, along roads and over bridges. It works on its own: no other addon needed.
+
+![Your quests, numbered on the world map](https://campfire.techmarc.es/curseforge/trailwise-mapa-en.jpg)
+
+![The list of stops](https://campfire.techmarc.es/curseforge/trailwise-lista-en.jpg)
 
 ![The arrow: green ahead, gold to turn, red behind you](https://campfire.techmarc.es/curseforge/trailwise-flecha-en.gif)
 
-- **It uses roads and bridges,** goes around cliffs and walls, and swims only where it pays off.
+- **Real paths.** It goes around cliffs and walls, and swims only where it pays off.
 - **It adapts.** Wander off and it finds a new way from where you are.
-- **It is honest.** It shows the walking distance, not the straight line.
-
-![The path on the world map](https://campfire.techmarc.es/curseforge/trailwise-mapa-en.jpg)
+- **It is honest.** You see the walking distance and the time to get there, not a straight line.
 
 ![The path on the minimap](https://campfire.techmarc.es/curseforge/trailwise-minimapa-en.jpg)
 
 ## How to use it
-1. **Alt+click** on the map, or type **/way 45.2 61.8**.
-2. Follow the arrow.
+1. Accept quests and follow the arrow. The bar tells you what comes next.
+2. Click the bar to see every stop and change the order.
+3. Going somewhere else? **Alt+click** the map.
 
-The waypoints Questie sets show up in Trailwise too. Everything else is in the minimap button: sharing, guide and options. English and Spanish.
+Everything else is in the **minimap button**: sharing, guide and options. With Questie installed, the route also knows every spot of each objective. English and Spanish.
 
 **It is young and grows often.** Is the path wrong somewhere? Tell us the zone and the coordinates.
 
@@ -26,23 +29,26 @@ The waypoints Questie sets show up in Trailwise too. Everything else is in the m
 
 ## Español
 
-**Casi todas las flechas apuntan en línea recta y la montaña es cosa tuya.** Trailwise busca un camino que se puede andar.
+**Entra y en marcha.** Trailwise ordena tus misiones y te lleva andando de una a otra, rodeando montañas y por caminos y puentes. Funciona solo: no necesita ningún otro addon.
+
+![Tus misiones, numeradas en el mapa del mundo](https://campfire.techmarc.es/curseforge/trailwise-mapa-es.jpg)
+
+![La lista de paradas](https://campfire.techmarc.es/curseforge/trailwise-lista-es.jpg)
 
 ![La flecha: verde de frente, dorada para girar, roja a tu espalda](https://campfire.techmarc.es/curseforge/trailwise-flecha-es.gif)
 
-- **Usa caminos y puentes,** rodea riscos y muros, y nada solo donde compensa.
+- **Caminos de verdad.** Rodea riscos y muros, y nada solo donde compensa.
 - **Se adapta.** Si te desvías, busca otro camino desde donde estés.
-- **Dice la verdad.** Enseña la distancia andando, no la línea recta.
-
-![El camino en el mapa del mundo](https://campfire.techmarc.es/curseforge/trailwise-mapa-es.jpg)
+- **Dice la verdad.** Ves la distancia andando y lo que tardarás, no una línea recta.
 
 ![El camino en el minimapa](https://campfire.techmarc.es/curseforge/trailwise-minimapa-es.jpg)
 
 ### Cómo se usa
-1. **Alt+clic** en el mapa, o escribe **/way 45.2 61.8**.
-2. Sigue la flecha.
+1. Acepta misiones y sigue la flecha. La barra te dice qué viene después.
+2. Haz clic en la barra para ver todas las paradas y cambiar el orden.
+3. ¿Vas a otro sitio? **Alt+clic** en el mapa.
 
-Los puntos que pone Questie salen también en Trailwise. Lo demás está en el botón del minimapa: compartir, guía y opciones. En español e inglés.
+Lo demás está en el **botón del minimapa**: compartir, guía y opciones. Con Questie instalado, la ruta conoce además todos los sitios de cada objetivo. En español e inglés.
 
 **Es joven y crece a menudo.** ¿Un sitio donde el camino está mal? Dinos la zona y las coordenadas.
 

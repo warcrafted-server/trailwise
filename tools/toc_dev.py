@@ -21,6 +21,9 @@ def generar(origen):
             linea = linea.rstrip() + " (dev)"
         elif linea.startswith("## Version:"):
             linea = linea.rstrip() + "-dev"
+        elif linea == f"## Group: {NOMBRE}":
+            # El grupo es la carpeta del addon principal: así cada copia lleva sus mapas debajo.
+            linea += "Dev"
         elif linea.startswith("## IconTexture:"):
             linea = linea.replace(f"AddOns/{NOMBRE}/", f"AddOns/{NOMBRE}Dev/")
         salida.append(linea)

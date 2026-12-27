@@ -1,10 +1,10 @@
 package-as: Trailwise
 
 move-folders:
-  Trailwise/Maps/Trailwise_0: Trailwise_0
-  Trailwise/Maps/Trailwise_1: Trailwise_1
-  Trailwise/Maps/Trailwise_2991: Trailwise_2991
-  Trailwise/Maps/Trailwise_2995: Trailwise_2995
+  Trailwise/Maps/Trailwise_Map_EasternKingdoms: Trailwise_Map_EasternKingdoms
+  Trailwise/Maps/Trailwise_Map_Kalimdor: Trailwise_Map_Kalimdor
+  Trailwise/Maps/Trailwise_Map_ZephrasIsle: Trailwise_Map_ZephrasIsle
+  Trailwise/Maps/Trailwise_Map_HyjalCrater: Trailwise_Map_HyjalCrater
 
 manual-changelog:
   filename: docs/RELEASE_NOTES.md

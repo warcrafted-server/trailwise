@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pone el addon en el juego para probarlo antes de publicar.
 
-  python tools/enlazar.py dev        AddOns/TrailwiseDev y sus mapas (TrailwiseDev_0…) -> este repo (enlaces): los cambios se ven con /reload
+  python tools/enlazar.py dev        AddOns/TrailwiseDev y sus mapas (TrailwiseDev_Map_Kalimdor…) -> este repo (enlaces): los cambios se ven con /reload
   python tools/enlazar.py publico    AddOns/Trailwise y los mapas = copia real de lo que se publica
   python tools/enlazar.py estado     qué hay ahora en AddOns
   python tools/enlazar.py quitar     quita lo que haya puesto esta herramienta

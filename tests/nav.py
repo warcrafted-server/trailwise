@@ -2,6 +2,7 @@
 """Pruebas del navegador con los datos reales. Uso: python tests/nav.py [mapa] [parte: 1 rutas y costes, 2 vuelos y trazo]"""
 import base64
 import random
+import re
 import sys
 import time
 import zlib
@@ -10,6 +11,8 @@ from pathlib import Path
 from lupa import lua51
 
 ROOT = Path(__file__).resolve().parent.parent
+# Número y nombre de cada mapa, los mismos con los que los carga el addon.
+MAPS = {int(n): name for n, name in re.findall(r'\[(\d+)\] = "(\w+)"', re.search(r"local MAPS = (.+)", (ROOT / "Core" / "Guide.lua").read_text(encoding="utf-8")).group(1))}
 PLACES = {
     0: [("Ventormenta", -8913, 554), ("Villadorada", -9462, 62), ("Bahía del Botín", -14406, 419), ("Forjaz", -4840, -1040),
         ("Menethil", -3793, -782), ("Villa del Lago", -9226, -2203), ("Luz de la Esperanza", 2280, -5275), ("Kargath", -6670, -2188)],
@@ -279,7 +282,7 @@ def main():
         if only is not None and m != only:
             continue
         lua = runtime()
-        lua.eval("function(s) return assert(loadstring(s))() end")((ROOT / "Maps" / f"Trailwise_{m}" / "Data.lua").read_text(encoding="latin-1"))
+        lua.eval("function(s) return assert(loadstring(s))() end")((ROOT / "Maps" / f"Trailwise_Map_{MAPS[m]}" / "Data.lua").read_text(encoding="latin-1"))
         run = lua.eval("""function(m,ax,ay,bx,by)
             local t,frames,worst,r,why=os.clock(),0,0
             local co=coroutine.create(function() return NS.Search.Route(m,ax,ay,bx,by) end)
