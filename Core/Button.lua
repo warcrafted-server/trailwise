@@ -50,7 +50,7 @@ function Button:Items()
     if route then
         items[#items + 1] = { T("Apagar la ruta de misiones", "Turn off the quest route"), function() Nav:Set("route", false) end }
     end
-    items[#items + 1] = { T("Guía con imágenes", "Illustrated guide"), function() NS.OpenWeb("Trailwise", "trailwise") end }
+    items[#items + 1] = { T("Guía y lo que viene", "Guide and what's coming"), function() NS.OpenWeb("Trailwise", "trailwise") end }
     items[#items + 1] = { T("Opciones", "Options"), function() NS.Panel:Open() end }
     return items
 end

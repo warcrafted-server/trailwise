@@ -113,11 +113,11 @@ suelto.execute("""
     local shown={} GameTooltip=CreateFrame() TrailwiseDB={} POS={0,0,0}
     MenuUtil={CreateContextMenu=function(_,fill) shown={} fill(nil,{CreateTitle=function() end,CreateButton=function(_,text,run) shown[#shown+1]={text,run} end}) end}
     local function menu() NS.Button:Menu() local names={} for i,one in ipairs(shown) do names[i]=one[1] end return table.concat(names,"|") end
-    NS.Button:Apply() local first=menu() assert(first=="Activar la ruta de misiones|Compartir lo descubierto|Guía con imágenes|Opciones",first)
+    NS.Button:Apply() local first=menu() assert(first=="Activar la ruta de misiones|Compartir lo descubierto|Guía y lo que viene|Opciones",first)
     TomTom:AddWaypoint(9,0.1,0.1,{title="a",crazy=true}) TomTom:AddWaypoint(9,0.2,0.2,{title="b",crazy=true})
-    local some=menu() assert(some=="Activar la ruta de misiones|Compartir lo descubierto|Quitar el punto al que voy|Quitar todos los puntos|Guía con imágenes|Opciones",some)
+    local some=menu() assert(some=="Activar la ruta de misiones|Compartir lo descubierto|Quitar el punto al que voy|Quitar todos los puntos|Guía y lo que viene|Opciones",some)
     shown[4][2]() assert(#NS.Points:List()==0 and menu()==first)
-    TrailwiseDB.share=false assert(menu()=="Activar la ruta de misiones|Guía con imágenes|Opciones")
+    TrailwiseDB.share=false assert(menu()=="Activar la ruta de misiones|Guía y lo que viene|Opciones")
 """.encode("utf-8").decode("latin-1"))
 print("ok  botón del minimapa")
 

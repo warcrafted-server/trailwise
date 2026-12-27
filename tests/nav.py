@@ -212,7 +212,7 @@ def stages():
             RegisterAddOnSetting=function(_,id,key) rows[key]=id return {SetValueChangedCallback=function() end} end,CreateDropdown=function() end,CreateSlider=function() end,CreateCheckbox=function() end,
             CreateSliderOptions=function() return {SetLabelFormatter=function() end} end,RegisterAddOnCategory=function() end,OpenToCategory=function(id) OPENED=id end}
         NS.Panel:Build() assert(rows.arrow and rows.map and rows.route and rows.routeStops and not rows.routeAbroad and not rows.flights and not rows.roads and not rows.camps)
-        assert(rows.share and rows.shareNotice and BUTTONS[1]:find("gu") and BUTTONS[2]:find("^Compartir") and #heads==6 and heads[1]=="Ayuda" and heads[2]=="Ruta de misiones",#heads..heads[1])
+        assert(rows.share and rows.shareNotice and BUTTONS[1]=="Lo que viene" and BUTTONS[2]:find("^Compartir") and #heads==5 and heads[1]=="Ruta de misiones",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
         local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") assert(NS.OpenWeb("Trailwise","trailwise").link=="https://campfire.techmarc.es/trailwise")""")
     lua = runtime(ready=False, folder="TrailwiseDev")

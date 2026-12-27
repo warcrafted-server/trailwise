@@ -8,6 +8,11 @@ local Nav = _G.Trailwise
 local T = NS.T
 local category
 
+NS.Coming = {
+    es = { "Vuelos, barcos y tranvía", "Guía hasta tu cuerpo", "Evitar zonas peligrosas", "Más idiomas" },
+    en = { "Flights, boats and tram", "Path to your corpse", "Avoiding dangerous zones", "More languages" },
+}
+
 local function help() NS.OpenWeb("Trailwise", "trailwise") end
 
 local BLUE = T("Los tramos volando van siempre en azul.", "Flights are always blue.")
@@ -16,9 +21,8 @@ local COLORS = { { "gold", T("Dorado", "Gold") }, { "white", T("Blanco", "White"
     { "red", T("Rojo", "Red") }, { "pink", T("Rosa", "Pink") }, { "purple", T("Morado", "Purple") } }
 
 local ROWS = {
-    { T("Ayuda", "Help") },
-    { "help", T("Guía con imágenes y más addons", "Illustrated guide and more addons"), T("Te da la dirección de nuestra web para abrirla en tu navegador.", "Gives you the address of our website to open in your browser."),
-        button = T("Ver la guía…", "See the guide…"), click = help },
+    { "help", T("Acerca de Trailwise", "About Trailwise"), T("La versión que tienes, la guía con imágenes y lo que estamos preparando.", "The version you have, the illustrated guide and what we are working on."),
+        button = T("Lo que viene", "What's coming"), click = help },
     { "button", T("Botón en el minimapa", "Minimap button"), T("Abre un menú para compartir, ver la guía y cambiar las opciones.", "Opens a menu to share, see the guide and change the options.") },
     { T("Ruta de misiones", "Quest route") },
     { "route", T("Activar la ruta de misiones", "Turn on the quest route"), T("Ordena tus misiones en un recorrido corto y te lleva de una a otra. Con Questie conoce todos los sitios de cada objetivo; sin él, el que señala el juego.",
