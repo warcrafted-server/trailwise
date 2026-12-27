@@ -112,8 +112,8 @@ local function pin(index)
     frame.glow:Hide()
     frame:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        for index, one in ipairs(self.stop.here or { self.stop }) do
-            if index == 1 then
+        for order, one in ipairs(self.stop.here or { self.stop }) do
+            if order == 1 then
                 GameTooltip:SetText(self.index .. ". " .. Route.Name(one))
             else
                 GameTooltip:AddLine(Route.Name(one))
@@ -434,8 +434,8 @@ function RouteMap:Button(worldMap)
     button:SetScript("OnClick", function(_, mouse)
         if mouse == "RightButton" then NS.RouteList:Toggle() else toggle() end
     end)
-    button:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    button:SetScript("OnEnter", function(owner)
+        GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
         GameTooltip:SetText("Trailwise - " .. T("Ruta de misiones", "Quest route"))
         GameTooltip:AddLine(T("Clic: mostrar u ocultar la ruta en el mapa", "Click: show or hide the route on the map"), 0.6, 0.6, 0.6)
         GameTooltip:AddLine(T("Clic derecho: lista de paradas", "Right-click: list of stops"), 0.6, 0.6, 0.6)

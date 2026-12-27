@@ -499,7 +499,8 @@ function Route:AddPoint(map, x, y, name, from)
             again = saved
         end
     end
-    local now, rank = GetTime(), nil
+    local now = GetTime()
+    local rank
     local first = points[1]
     for _, saved in ipairs(points) do
         if saved.rank < first.rank then first = saved end
