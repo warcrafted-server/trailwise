@@ -2,7 +2,6 @@
 
 ## Pendiente
 
-- [ ] Capturas nuevas para la ficha y la web: la lista con el título nuevo y el minimapa con el camino.
 - [ ] Probar compartir en el juego, del aviso al envío en campfire.techmarc.es (0.3.0).
 - [ ] Estrenar lo que ya está hecho, por versiones (`docs/PUBLICACIONES.md`).
 - [ ] El resto de los idiomas del cliente.

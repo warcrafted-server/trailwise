@@ -49,9 +49,10 @@ Copia pública, con los demás addons desactivados (tampoco Questie ni Uniframe)
 - [x] La flecha señala con objetivo, distancia y tiempo.
 - [x] La lista enseña las paradas y lo que queda fuera, con su motivo.
 - [x] El mapa enseña los números y el camino, con el tramo siguiente destacado.
-- [ ] En la lista de addons, los cuatro mapas salen dentro de Trailwise y el título se pliega.
-- [ ] El camino sale en Kalimdor y en Reinos del Este con las carpetas de mapas nuevas.
-- [ ] La ventana, la barra y el botón del mapa dicen «Trailwise - Ruta de misiones».
+- [x] En la lista de addons, los cuatro mapas salen dentro de Trailwise y el título se pliega.
+- [x] El camino sale en Reinos del Este con las carpetas de mapas nuevas.
+- [ ] Lo mismo en Kalimdor.
+- [x] La ventana, la barra y el botón del mapa dicen «Trailwise - Ruta de misiones».
 
 ## Previsto para 0.4.0 y 0.6.0
 
