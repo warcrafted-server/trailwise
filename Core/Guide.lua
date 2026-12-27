@@ -1,4 +1,4 @@
-local _, NS = ...
+local ADDON, NS = ...
 
 -- Seguimiento de un destino: calcula el camino en segundo plano, avanza por él y lo rehace al desviarse.
 -- Coordenadas del mundo como las de UnitPosition: x al norte, y al oeste, en yardas.
@@ -7,7 +7,8 @@ _G.Trailwise = Guide
 
 local Data, Search = NS.Data, NS.Search
 local sqrt, huge = math.sqrt, math.huge
-local MAPS = "Trailwise_"
+-- Trailwise_0… o, en la versión de desarrollo, TrailwiseDev_0…, para que puedan estar instaladas las dos.
+local MAPS = ADDON .. "_"
 local TICK, RETRY = 0.2, 1
 -- El camino es elástico: mientras el jugador se mueve se vuelve a trazar desde donde está hasta un punto
 -- lejano (AHEAD yardas), que avanza con él. De vez en cuando se busca además si hay otro camino mejor.
