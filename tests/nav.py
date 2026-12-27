@@ -214,7 +214,7 @@ def stages():
         NS.Panel:Build() assert(rows.arrow and rows.map and rows.route and rows.routeStops and not rows.routeAbroad and not rows.flights and not rows.roads and not rows.camps)
         assert(rows.share and rows.shareNotice and BUTTONS[1]=="Lo que viene" and BUTTONS[2]:find("^Compartir") and #heads==5 and heads[1]=="Ruta de misiones",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
-        local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") assert(NS.OpenWeb("Trailwise","trailwise").link=="https://campfire.techmarc.es/trailwise")""")
+        local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") local web=NS.OpenWeb("Trailwise","trailwise") assert(web.link=="https://campfire.techmarc.es/trailwise" and web.ideas.link=="https://campfire.techmarc.es/ideas/trailwise")""")
     lua = runtime(ready=False, folder="TrailwiseDev")
     lua.execute("""local N=Trailwise assert(N:Offered("camps") and N:Get("flights")==true and N:Get("roads")=="danger")
         TrailwiseDB={flights=false} assert(N:Get("flights")==false)""")
