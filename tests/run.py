@@ -70,7 +70,7 @@ for numero, lugar in cargados:
 for mapa in sorted((root / "Maps").iterdir()):
     cabecera = (mapa / f"{mapa.name}.toc").read_text(encoding="utf-8")
     assert f"## Version: {version}\n" in cabecera, mapa.name
-    assert f"## Category: {nombre}\n## Group: {nombre}\n" in cabecera, f"{mapa.name}: fuera del grupo en la lista de addons"
+    assert f"## Category: Campfire Addons\n## Group: {nombre}\n" in cabecera, f"{mapa.name}: fuera del grupo en la lista de addons"
     assert f"move-folders" in (root / ".pkgmeta").read_text(encoding="utf-8") and f"/{mapa.name}: {mapa.name}" in (root / ".pkgmeta").read_text(encoding="utf-8"), mapa.name
 
 # El navegador con los datos reales: dos partes a la vez como mucho, que cada una carga un continente entero

@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: Trailwise (dev)
-## Notes: Your quests in a short route, with an arrow and a path over the real terrain, using roads and bridges.
-## Notes-esES: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.
-## Notes-esMX: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.
-## Category: Trailwise
+## Notes: Your quests in a short route, with an arrow and a path over the real terrain, using roads and bridges.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Tus misiones en una ruta corta, con una flecha y un camino por el terreno real, usando caminos y puentes.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Category: Campfire Addons
 ## Group: TrailwiseDev
 ## Author: WarCrafted
 ## Version: 0.3.0-dev

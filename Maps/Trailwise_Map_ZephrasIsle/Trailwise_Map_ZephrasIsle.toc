@@ -5,7 +5,7 @@
 ## Notes: Part of Trailwise: the terrain of this map. Loaded only when needed.
 ## Notes-esES: Parte de Trailwise: el terreno de este mapa. Se carga solo al necesitarlo.
 ## Notes-esMX: Parte de Trailwise: el terreno de este mapa. Se carga solo al necesitarlo.
-## Category: Trailwise
+## Category: Campfire Addons
 ## Group: Trailwise
 ## Author: WarCrafted
 ## Version: 0.3.0
