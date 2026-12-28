@@ -58,7 +58,7 @@ def runtime(ready=True, before="", folder="Trailwise"):
         UIParent=CreateFrame() Minimap=CreateFrame() WorldMapFrame=CreateFrame()""")
     lua.execute(before)
     g.FOLDER = folder
-    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "../Route/Plan", "../Route/Route", "../Route/Bar", "../Route/List", "../Route/Map", "Button", "Panel"):
+    for f in ("Locale", "Data", "Heap", "Search", "Camps", "Snags", "Polish", "Risk", "Guide", "Options", "Survey", "Line", "Arrow", "Minimap", "Points", "../Data/Taxi", "../Data/Links", "Links", "Taxi", "Map", "Corpse", "../Data/World", "Learn", "Share", "Web", "Updates", "../Route/Plan", "../Route/Route", "../Route/Bar", "../Route/List", "../Route/Map", "Button", "Panel"):
         src = (ROOT / "Core" / f"{f}.lua").read_text(encoding="utf-8")
         lua.eval("function(s,n) return assert(loadstring(s,n))(FOLDER,NS) end")(src.encode("utf-8").decode("latin-1"), "@" + f)
     if ready:
@@ -218,9 +218,10 @@ def stages():
         BUTTONS={} CreateSettingsButtonInitializer=function(_,text,click) assert(type(click)=="function") BUTTONS[#BUTTONS+1]=text end
         C_AddOns.GetAddOnMetadata=function() return "Trailwise" end
         Settings={RegisterVerticalLayoutCategory=function(t) assert(t=="Trailwise") return {GetID=function() return 7 end},{AddInitializer=function(_,t) heads[#heads+1]=t end} end,
+            RegisterProxySetting=function(_,id,kind,label,default,get,set) assert(kind=="boolean" and default==true and get()==true and set and label=="Avisar de versiones nuevas") rows.updates=id return {} end,
             RegisterAddOnSetting=function(_,id,key) rows[key]=id return {SetValueChangedCallback=function() end} end,CreateDropdown=function() end,CreateSlider=function() end,CreateCheckbox=function() end,
             CreateSliderOptions=function() return {SetLabelFormatter=function() end} end,RegisterAddOnCategory=function() end,OpenToCategory=function(id) OPENED=id end}
-        NS.Panel:Build() assert(rows.arrow and rows.map and rows.route and rows.routeStops and not rows.routeAbroad and not rows.flights and not rows.roads and not rows.camps)
+        NS.Panel:Build() assert(rows.updates and rows.arrow and rows.map and rows.route and rows.routeStops and not rows.routeAbroad and not rows.flights and not rows.roads and not rows.camps)
         assert(rows.share and rows.shareNotice and BUTTONS[1]=="Lo que viene" and BUTTONS[2]:find("^Compartir") and #heads==5 and heads[1]=="Ruta de misiones",#heads..heads[1])
         SlashCmdList.TRAILWISEOPTIONS() assert(OPENED==7)
         local plain=CreateFrame CreateFrame=function(...) local f=plain(...) f.Inset=plain() return f end SlashCmdList.TRAILWISEOPTIONS("ayuda") local web=NS.OpenWeb("Trailwise","trailwise") assert(web.link=="https://campfire.techmarc.es/trailwise" and web.ideas.link=="https://campfire.techmarc.es/ideas/trailwise")""")

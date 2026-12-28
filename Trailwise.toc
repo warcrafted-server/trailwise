@@ -39,6 +39,7 @@ Data/World.lua
 Core/Learn.lua
 Core/Share.lua
 Core/Web.lua
+Core/Updates.lua
 Route/Plan.lua
 Route/Route.lua
 Route/Bar.lua

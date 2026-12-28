@@ -81,7 +81,16 @@ local ROWS = {
         button = T("Compartir…", "Share…"), click = function() NS.Share:Link() end },
 }
 
+if NS.Updates then
+    local label, tip = NS.Updates.Option()
+    table.insert(ROWS, 3, { "updates", label, tip, get = NS.Updates.IsEnabled, set = NS.Updates.SetEnabled })
+end
+
 function Panel:Option(key, label, tip, row)
+    if row.get then
+        Settings.CreateCheckbox(category, Settings.RegisterProxySetting(category, "Trailwise_" .. key, "boolean", label, true, row.get, row.set), tip)
+        return
+    end
     local default = Nav:Default(key)
     local setting = Settings.RegisterAddOnSetting(category, "Trailwise_" .. key, key, NS.DB(), type(default), label, default)
     setting:SetValueChangedCallback(function() Nav:Changed(key) end)
