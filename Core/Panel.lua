@@ -73,15 +73,14 @@ local ROWS = {
     { "mapColor", T("Color del camino", "Path color"), BLUE, choices = COLORS },
     { "mapAlpha", T("Opacidad del camino (%)", "Path opacity (%)"), FAINT, min = 20, max = 100, step = 10 },
     { "points", T("Marcar puntos con Alt+clic", "Set waypoints with Alt+click"), T("En el mapa del mundo.", "On the world map.") },
-    { T("Diario del explorador", "Explorer's Diary") },
-    { "diary", T("Tus medallas y lo que has descubierto", "Your medals and what you have discovered"), T("Compártelo desde ahí y sella tus medallas en la web.", "Share it from there and seal your medals on the website."),
-        button = T("Abrir el diario", "Open the diary"), click = function() NS.CampfireDo.Open(1) end },
 }
 
+local diary = NS.Campfire.Texts()
+ROWS[#ROWS + 1] = { diary.title }
+ROWS[#ROWS + 1] = { "diary", diary.openRow, diary.openTip, button = diary.openButton, click = function() NS.CampfireDo.Open(1) end }
 for _, option in ipairs(NS.Campfire.Options()) do
     ROWS[#ROWS + 1] = { option[1], option[2], option[3], get = option[4], set = option[5] }
 end
-
 if NS.Updates then
     local label, tip = NS.Updates.Option()
     table.insert(ROWS, 3, { "updates", label, tip, get = NS.Updates.IsEnabled, set = NS.Updates.SetEnabled })

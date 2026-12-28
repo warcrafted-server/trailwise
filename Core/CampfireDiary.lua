@@ -1,5 +1,5 @@
 local _, NS = ...
--- luacheck: read globals C_Map C_Texture C_Timer C_ChatInfo BreakUpLargeNumbers IsControlKeyDown IsMetaKeyDown PlaySound SOUNDKIT Ambiguate
+-- luacheck: read globals SettingsPanel C_Map C_Texture C_Timer C_ChatInfo BreakUpLargeNumbers IsControlKeyDown IsMetaKeyDown PlaySound SOUNDKIT Ambiguate
 -- luacheck: read globals StaticPopup_Show StaticPopup_Hide UnitIsPlayer UnitIsUnit GetUnitName UnitGUID TooltipDataProcessor Enum GameTooltip
 -- luacheck: read globals CreateFrame UIParent ScrollUtil GetLocale GetTime InCombatLockdown IsInInstance IsInGroup IsInRaid IsInGuild GetNumGroupMembers
 -- luacheck: globals StaticPopupDialogs UISpecialFrames, ignore 432/self
@@ -42,6 +42,7 @@ local TEXTS = {
         ask = "Jugando has descubierto |cffffd100%d|r cosas de Azeroth que nos ayudan a mejorar los addons.\n\n%s", askMedals = "Compártelas y sella tus %d medallas nuevas.",
         askPlain = "¿Las compartes? Se tarda un momento.", later = "Ahora no",
         foundBy = "Descubierto por %s", option = "Apuntar lo que descubro", optionTip = "Hierbas, minerales, cofres, misiones, vendedores, instructores y botín. Se queda en tu ordenador hasta que tú lo compartas. Vale para todos los addons de Campfire. Al desactivarlo se borra lo que no hayas compartido; las medallas se quedan.",
+        openRow = "Medallas y descubrimientos", openButton = "Abrir el diario", openTip = "Compártelos desde ahí y sella tus medallas en la web.",
         notices = "Avisos del diario", noticesTip = "Medallas nuevas, zonas de la semana y, de vez en cuando, un recordatorio para compartir. Vale para todos los addons de Campfire.",
     },
     en = {
@@ -70,6 +71,7 @@ local TEXTS = {
         ask = "While playing you discovered |cffffd100%d|r things about Azeroth that help us improve the addons.\n\n%s", askMedals = "Share them and seal your %d new medals.",
         askPlain = "Will you share them? It only takes a moment.", later = "Not now",
         foundBy = "Discovered by %s", option = "Note down what I discover", optionTip = "Herbs, ores, chests, quests, vendors, trainers and loot. It stays on your computer until you share it. Applies to every Campfire addon. Turning it off deletes what you have not shared; medals stay.",
+        openRow = "Medals and discoveries", openButton = "Open the diary", openTip = "Share them from there and seal your medals on the website.",
         notices = "Diary notices", noticesTip = "New medals, zones of the week and, now and then, a reminder to share. Applies to every Campfire addon.",
     },
 }
@@ -79,6 +81,7 @@ local function texts()
     local locale = type(NS.locale) == "string" and NS.locale or GetLocale and GetLocale() or "enUS"
     return TEXTS[locale:sub(1, 2)] or TEXTS.en
 end
+Campfire.Texts = texts           -- título del diario y su fila en las opciones: openRow, openButton, openTip
 
 local function blocked() return InCombatLockdown() or IsInInstance() end
 local function number(value) return (BreakUpLargeNumbers and BreakUpLargeNumbers(value) or tostring(value)) end
@@ -162,7 +165,7 @@ local function bar(parent)
     return one
 end
 
-local function explain(name, tip, count, steps, tier, sealed)
+local function explain(name, tip, steps, tier, sealed)
     local L = texts()
     GameTooltip:SetText(name, 1, 1, 1)
     GameTooltip:AddLine(tip, 1, 0.82, 0, true)
@@ -205,8 +208,8 @@ function diary:Build(page)
         row.bar:SetPoint("BOTTOMLEFT", 56, 7)
         row.bar:SetPoint("BOTTOMRIGHT", -8, 7)
         tooltip(row, function()
-            local L, state = texts(), Campfire.state
-            explain(L[craft.key], L[craft.key .. "Tip"], state.count[craft.key] or 0, craft, Campfire.CraftTier(craft), Campfire.CraftTier(craft, true))
+            local L = texts()
+            explain(L[craft.key], L[craft.key .. "Tip"], craft, Campfire.CraftTier(craft), Campfire.CraftTier(craft, true))
         end)
         self.rows[i] = row
     end
@@ -313,7 +316,7 @@ function zones:Row(i)
     row.bar:SetPoint("RIGHT", -8, 0)
     tooltip(row, function(self)
         local L, one = texts(), self.data
-        explain(one.name, L.zoneTip, one.count, Campfire.ZONE, Campfire.ZoneTier(one.zone), Campfire.ZoneTier(one.zone, true))
+        explain(one.name, L.zoneTip, Campfire.ZONE, Campfire.ZoneTier(one.zone), Campfire.ZoneTier(one.zone, true))
         if one.week then GameTooltip:AddLine(L.weekHere, 0.25, 1, 0.25, true) end
     end)
     return row
@@ -493,6 +496,8 @@ end
 
 -- 1: el diario; 2: las zonas; 3: compartir.
 function Campfire.Open(index)
+    -- Con las opciones del juego abiertas, quedaría detrás de ellas.
+    if SettingsPanel and SettingsPanel:IsShown() then SettingsPanel:Close(true) end
     if not frame then build() end
     current = index or 1
     local page = pages[current]
