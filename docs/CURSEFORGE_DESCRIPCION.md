@@ -11,6 +11,7 @@
 - **Real paths.** It goes around cliffs and walls, and swims only where it pays off.
 - **It adapts.** Wander off and it finds a new way from where you are.
 - **It is honest.** You see the walking distance and the time to get there, not a straight line.
+- **It rewards exploring.** What you discover earns medals and a rank in your Explorer's Diary. Share it if you like, and every player gets a better map.
 
 ![The path on the minimap](https://campfire.techmarc.es/curseforge/trailwise-minimapa-en.jpg)
 
@@ -19,7 +20,9 @@
 2. Click the bar to see every stop and change the order.
 3. Going somewhere else? **Alt+click** the map.
 
-Everything else is in the **minimap button**: sharing, guide and options. With Questie installed, the route also knows every spot of each objective. English and Spanish.
+Everything else is in the **minimap button**: diary, guide and options. With Questie installed, the route also knows every spot of each objective. English and Spanish.
+
+**Your data is yours.** Nothing leaves your computer until you send it: places, quests, prices and loot, never your account, guild or chat. You can turn it off in the options.
 
 **It is young and grows often.** Is the path wrong somewhere? Tell us the zone and the coordinates.
 
@@ -40,6 +43,7 @@ Everything else is in the **minimap button**: sharing, guide and options. With Q
 - **Caminos de verdad.** Rodea riscos y muros, y nada solo donde compensa.
 - **Se adapta.** Si te desvías, busca otro camino desde donde estés.
 - **Dice la verdad.** Ves la distancia andando y lo que tardarás, no una línea recta.
+- **Premia explorar.** Lo que descubres te da medallas y un rango en tu diario del explorador. Si quieres, lo compartes, y el mapa mejora para todos.
 
 ![El camino en el minimapa](https://campfire.techmarc.es/curseforge/trailwise-minimapa-es.jpg)
 
@@ -48,7 +52,9 @@ Everything else is in the **minimap button**: sharing, guide and options. With Q
 2. Haz clic en la barra para ver todas las paradas y cambiar el orden.
 3. ¿Vas a otro sitio? **Alt+clic** en el mapa.
 
-Lo demás está en el **botón del minimapa**: compartir, guía y opciones. Con Questie instalado, la ruta conoce además todos los sitios de cada objetivo. En español e inglés.
+Lo demás está en el **botón del minimapa**: diario, guía y opciones. Con Questie instalado, la ruta conoce además todos los sitios de cada objetivo. En español e inglés.
+
+**Tus datos son tuyos.** Nada sale de tu ordenador hasta que tú lo envías: sitios, misiones, precios y botín, nunca tu cuenta, tu hermandad ni el chat. Se apaga en las opciones.
 
 **Es joven y crece a menudo.** ¿Un sitio donde el camino está mal? Dinos la zona y las coordenadas.
 

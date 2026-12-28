@@ -5,7 +5,7 @@ local defaults = {
     arrow = true, arrowSize = 100, arrowAlpha = 100, arrowText = true, arrowGoal = true, arrowDistance = true, arrowTime = true, arrowMetric = true,
     minimap = true, minimapWidth = 3, points = true, flights = true, roads = "danger", roadsMargin = 0, camps = true, falls = true, links = true, snags = true,
     spells = true, deadly = true, places = true,
-    corpse = true, map = true, mapSize = 100, mapColor = "gold", mapAlpha = 100, minimapColor = "gold", minimapAlpha = 100, share = true, shareNotice = true, button = true,
+    corpse = true, map = true, mapSize = 100, mapColor = "gold", mapAlpha = 100, minimapColor = "gold", minimapAlpha = 100, button = true,
     route = true, routeArea = "zone", routeSource = "auto", routeMargin = 3, routeElite = true, routeEliteMargin = 2, routeAbroad = true, routeArrival = 15,
     routeBar = true, routeScale = 100, routePreview = 6, routeNumbers = true, routeStops = 20, routeMapButton = true,
 }
@@ -14,12 +14,12 @@ local defaults = {
 -- «Trailwise») no lo enseña; la de desarrollo sí. No depende de qué otros addons haya.
 local PUBLISHED = ADDON == "Trailwise"
 local LATER = {
-    flights = false, links = false, routeAbroad = false, spells = false,        -- 0.4.0
-    places = false,                                             -- 0.5.0: ignorar un sitio
-    corpse = false,                                             -- 0.6.0
-    roads = "always", roadsMargin = 0, deadly = false,          -- 0.7.0
-    camps = false,                                              -- 0.8.0
-    falls = false, snags = false,                               -- 0.9.0
+    flights = false, links = false, routeAbroad = false, spells = false,        -- 0.5.0
+    places = false,                                             -- 0.6.0: ignorar un sitio
+    corpse = false,                                             -- 0.7.0
+    roads = "always", roadsMargin = 0, deadly = false,          -- 0.8.0
+    camps = false,                                              -- 0.9.0
+    falls = false, snags = false,                               -- 0.10.0
 }
 NS.LATER, Nav.LATER = LATER, LATER
 
@@ -55,7 +55,6 @@ function Nav:Changed(key)
     if NS.Arrow then NS.Arrow:Apply() end
     if NS.Corpse then NS.Corpse:Check() end
     if key == "button" and NS.Button then NS.Button:Apply() end
-    if key == "share" and not self:Get(key) then NS.Learn:Wipe() end
     if NS.Route and (key == "map" or key == "arrowMetric" or key:find("^route") or TRACED[key]) then NS.Route:Apply() end
 end
 

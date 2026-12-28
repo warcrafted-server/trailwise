@@ -2,7 +2,8 @@
 
 ## Pendiente
 
-- [ ] Probar compartir en el juego, del aviso al envío en campfire.techmarc.es (0.3.0).
+- [ ] Probar el diario del explorador en el juego, hasta sellar una medalla (0.4.0, `docs/COMPROBACIONES.md`).
+- [ ] El diario, en los demás idiomas (ahora español e inglés; en `addon-kit`).
 - [ ] Estrenar lo que ya está hecho, por versiones (`docs/PUBLICACIONES.md`).
 - [ ] El resto de los idiomas del cliente.
 - [ ] Coste en tiempo y no en yardas, para comparar mejor con los vuelos.

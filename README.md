@@ -9,7 +9,7 @@ Addon exclusivo para **WoW Forever** que te lleva a pie de un sitio a otro por e
 - **Se rehace solo** cuando te desvías: nunca te manda volver atrás para retomar la línea.
 - **Ruta de misiones:** ordena tus misiones en un recorrido corto y te lleva de una a otra, con una barra, una lista que puedes reordenar y los mismos números en el mapa. Le basta el registro del juego; con Questie conoce todos los sitios.
 - **Puntos** con Alt+clic en el mapa. Se conservan al salir del juego.
-- **Comparte lo que descubres:** apunta los sitios de misiones que aún faltan en su mapa y, si quieres, los envías desde el navegador. Solo misiones y coordenadas, y el nombre de tu personaje si quieres salir en el ranking de la web.
+- **Diario del explorador:** hierbas, vetas, cofres, misiones, vendedores, instructores y botín se apuntan solos y te dan medallas y un rango. Si quieres, lo compartes desde el navegador y sellas tus medallas en la [web](https://campfire.techmarc.es/es/ranking). Ver «Qué se apunta».
 - **Compatible con otros addons:** los puntos que pone Questie salen en Trailwise.
 
 Guía con imágenes: <https://campfire.techmarc.es/trailwise>
@@ -26,7 +26,7 @@ Desde la aplicación de CurseForge. A mano: descomprime el ZIP en `World of Warc
 
 | Dónde | Qué hace |
 |---|---|
-| Clic en el botón del minimapa | Menú: ruta de misiones, compartir, quitar puntos, guía y opciones |
+| Clic en el botón del minimapa | Menú: ruta de misiones, diario del explorador, compartir, quitar puntos, guía y opciones |
 | Ratón sobre la barra de la ruta | Las próximas paradas |
 | Clic en la barra | La lista entera: arrastra para reordenar, clic derecho para ir allí primero |
 | Alt+clic en el mapa | Marca un punto |
@@ -41,7 +41,18 @@ Los comandos son solo un atajo:
 | `/way clear` | Quita todos los puntos |
 | `/trailwise` | Abre las opciones |
 | `/trailwise ayuda` | Dirección de la guía con imágenes |
-| `/trailwise compartir` | Enlace con los sitios de misiones que has descubierto |
+| `/trailwise compartir` | Enlace con lo que has descubierto |
+
+## Qué se apunta
+
+El diario del explorador guarda en tu ordenador, en los ajustes del addon:
+
+- Dónde están las hierbas, las vetas, los cofres y los objetos que abres; quién da y recoge cada misión y dónde se hace; los vendedores y los instructores, con lo que venden o enseñan y su precio; y qué botín lleva cada enemigo.
+- Un número al azar para no contar dos veces lo tuyo.
+
+Nunca se apunta tu cuenta, el reino, la hermandad, el chat ni nada de otros jugadores. Nada sale del ordenador hasta que copias el enlace y pulsas «Enviar» en la web, donde antes ves los datos y eliges si aparece el nombre de tu personaje. A los de tu hermandad y tu grupo que lleven el diario les llegan tu rango y el último resumen de la web, con los mensajes ocultos del juego.
+
+Se apaga en Opciones > AddOns > Trailwise, «Apuntar lo que descubro». Vale para todos los addons de Campfire que tengan el diario: comparten lo apuntado y solo trabaja uno.
 
 ## Idiomas
 

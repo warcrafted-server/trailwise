@@ -54,14 +54,21 @@ Copia pública, con los demás addons desactivados (tampoco Questie ni Uniframe)
 - [ ] Lo mismo en Kalimdor.
 - [x] La ventana, la barra y el botón del mapa dicen «Trailwise - Ruta de misiones».
 
-## Previsto para 0.4.0 y 0.7.0
+## 0.4.0
 
-- [ ] Minimapa: un solo camino hasta la parada; al llegar a ella, el camino a la siguiente (0.4.0).
+- [ ] Botón del minimapa → «Diario del explorador»: medallas, insignia y pestañas Zonas y Compartir, sin huecos ni textos cortados.
+- [ ] Al coger una hierba o una veta, abrir un cofre, hablar con un vendedor o un instructor y aceptar una misión, sube la cuenta del diario.
+- [ ] «Compartir lo descubierto»: Ctrl+C, pegar en el navegador, Enviar, y el código que da la web sella las medallas.
+- [ ] Lo que Trailwise ya tenía apuntado sigue ahí.
+- [ ] Opciones: las dos casillas del diario y el botón «Abrir el diario».
+- [ ] Minimapa: un solo camino hasta la parada; al llegar a ella, el camino a la siguiente.
+
+## Previsto para 0.5.0 y 0.8.0
 
 Visto por el usuario desde Uniframe el 2026-12-25, con un druida de nivel 15:
 
-- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.4.0).
-- [x] Para volver propone el vuelo (0.4.0).
-- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.4.0).
-- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.4.0). Sin ver con la Horda, a Cima del Trueno.
-- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.7.0).
+- [x] La ruta a Claro de la Luna propone el hechizo de teletransporte en vez de ir a pie por Frondavil (0.5.0).
+- [x] Para volver propone el vuelo (0.5.0).
+- [x] Desde donde deja el hechizo, la flecha lleva a la misión; se queda a unos 10-15 m porque el personaje está en la planta de arriba de un edificio (0.5.0).
+- [x] Tras entregar, la flecha lleva al maestro de vuelo y este ofrece el vuelo a Aldea Rut'theran (0.5.0). Sin ver con la Horda, a Cima del Trueno.
+- [ ] Aviso de peligro cuando no hay otro paso que una zona mortal (0.8.0).

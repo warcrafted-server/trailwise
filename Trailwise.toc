@@ -6,7 +6,7 @@
 ## Category: Campfire Addons
 ## Group: Trailwise
 ## Author: WarCrafted
-## Version: 0.3.0
+## Version: 0.4.0
 ## X-Curse-Project-ID: 1901995
 ## X-Website: https://github.com/warcrafted-server/trailwise
 ## OptionalDeps: OpenMap, Questie
@@ -35,9 +35,9 @@ Core/Links.lua
 Core/Taxi.lua
 Core/Map.lua
 Core/Corpse.lua
-Data/World.lua
-Core/Learn.lua
-Core/Share.lua
+Core/Campfire.lua
+Core/CampfireDiary.lua
+Core/CampfireNews.lua
 Core/Web.lua
 Core/Updates.lua
 Route/Plan.lua

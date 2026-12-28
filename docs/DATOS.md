@@ -6,12 +6,12 @@
 - **Seguimiento** (`Core/Guide.lua`): mientras andas se vuelve a trazar desde donde estés hasta un punto lejano; cada 15 s se mira si hay un camino mejor.
 - El juego no da la altura del personaje: con varios pisos se sigue el del último trazado.
 
-## Sitios de misiones y cómo se comparten
+## Ruta de misiones y diario del explorador
 
 - **Ruta de misiones** (`Route/`): `Plan.lua` calcula (qué misiones entran, zonas y orden), `Route.lua` lleva la parada actual, los puntos y la guía, y `Bar.lua`, `List.lua` y `Map.lua` son lo que se ve.
-- **Lo que ya tenemos** (`Data/World.lua`): sitios de cada misión, sacados solo de lo observado jugando. Lo genera `python tools/mundo.py <wowdata/datos/obs.sqlite>`. Cada dato (quién la da, quién la recoge, cada objetivo) lleva la marca de completo o de que aún faltan sitios. Un objetivo está completo con tres sitios distintos.
-- **Lo que falta** (`Core/Learn.lua`): al jugar se compara cada sitio con esa lista. Si está completo no se apunta; si falta, se guarda en `TrailwiseDB.world.found`. Lo ya compartido pasa a `sent` y no se vuelve a pedir. Al actualizar, lo que ya viene completo se olvida.
-- **El enlace** (`Core/Share.lua`): `<web>#trailwise.1.versión~compilación~instalación~misión.clase.mapa.x.y.quién~…`, o `trailwise.1z.` y lo mismo comprimido (deflate sin cabecera, base64 para direcciones), que es lo normal. Hasta 1.000 sitios por enlace (unos 16.000 caracteres); si hay más, la ventana ofrece el siguiente. `clase`: `a` la da, `t` la recoge, `1`, `2`… objetivo. `x`, `y`: milésimas de mapa. `quién`: `n` PNJ u `o` objeto con su número, o vacío. `instalación`: ocho cifras al azar para no contar dos veces al mismo; no salen del personaje ni de la cuenta. Detrás va `!` y el nombre del personaje (UTF-8 en hexadecimal): la web pregunta si se quiere salir en el ranking y, si no, lo quita antes de enviar. Lo que va tras `#` no llega al servidor hasta pulsar «Enviar».
+- **Diario del explorador** (`Core/Campfire.lua`, `Core/CampfireDiary.lua`, `Media/CampfireMedals.blp`): el mismo módulo en todos los addons que lo llevan; el original y sus pruebas están en `addon-kit/Campfire`, y aquí no se edita. Si hay varios addons con él, trabaja la copia más nueva y todos guardan lo mismo en `<Addon>DB.campfire`. La cabecera de cada archivo explica qué apunta y el formato del enlace.
+- **`Core/CampfireNews.lua`**: el último resumen de la web y quién descubrió cada cosa. Lo genera `tools/diario.py` de Uniframe al preparar cada versión.
+- Lo que apuntaban las versiones 0.3.0 y anteriores (`TrailwiseDB.world`) pasa al diario al entrar.
 
 ## Lo que se estrena más adelante
 

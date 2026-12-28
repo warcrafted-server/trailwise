@@ -39,10 +39,7 @@ function Button:Items()
     else
         items[1] = { T("Activar la ruta de misiones", "Turn on the quest route"), function() Nav:Set("route", true) end }
     end
-    if Nav:Get("share") then
-        local count = NS.Learn:Count()
-        items[#items + 1] = { T("Compartir lo descubierto", "Share what you found") .. (count > 0 and " (" .. count .. ")" or ""), function() NS.Share:Link() end }
-    end
+    for _, item in ipairs(NS.CampfireDo.Menu() or {}) do items[#items + 1] = item end
     if NS.Points:Leading() and Nav.owner ~= "route" then
         items[#items + 1] = { T("Quitar el punto al que voy", "Remove the waypoint I am heading to"), function() NS.Points:Skip() end }
     end
@@ -115,7 +112,7 @@ end
 local function tooltip(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:SetText("Trailwise")
-    GameTooltip:AddLine(T("Clic: ruta de misiones, compartir, guía y opciones.", "Click: quest route, sharing, guide and options."), 1, 1, 1, true)
+    GameTooltip:AddLine(T("Clic: ruta de misiones, diario del explorador, guía y opciones.", "Click: quest route, explorer's diary, guide and options."), 1, 1, 1, true)
     GameTooltip:AddLine(T("Alt+clic en el mapa del mundo: marcar adónde vas.", "Alt+click on the world map: set where you are going."), 1, 1, 1, true)
     GameTooltip:AddLine(T("Arrastrar: moverlo alrededor del minimapa.", "Drag: move it around the minimap."), 0.6, 0.6, 0.6, true)
     GameTooltip:Show()

@@ -55,7 +55,7 @@ for path in list(root.rglob("*.lua")) + list(root.rglob("*.md")):
     assert "Ã" not in texto and "�" not in texto, f"Acentos mal codificados en {path.relative_to(root).as_posix()}"
 
 # Globales: solo las del addon
-permitidas = {nombre, f"{nombre}DB", f"{nombre}CharDB", f"{nombre}_OnCompartmentClick", "SLASH_TRAILWISE1", "SLASH_TRAILWISEOPTIONS1", "TomTom", "CampfireAsked"}
+permitidas = {nombre, f"{nombre}DB", f"{nombre}CharDB", f"{nombre}_OnCompartmentClick", "SLASH_TRAILWISE1", "SLASH_TRAILWISEOPTIONS1", "TomTom", "CampfireAsked", "CampfireData", "TrailwiseDB"}
 for source in sources:
     code = (root / source).read_text(encoding="utf-8")
     creadas = set(re.findall(r"^\s*(?:function )?_G\.(\w+)\s*(?:=[^=]|\()", code, re.M))

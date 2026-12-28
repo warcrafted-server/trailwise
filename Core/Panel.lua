@@ -23,7 +23,7 @@ local COLORS = { { "gold", T("Dorado", "Gold") }, { "white", T("Blanco", "White"
 local ROWS = {
     { "help", T("Acerca de Trailwise", "About Trailwise"), T("La versión que tienes, la guía con imágenes y lo que estamos preparando.", "The version you have, the illustrated guide and what we are working on."),
         button = T("Lo que viene", "What's coming"), click = help },
-    { "button", T("Botón en el minimapa", "Minimap button"), T("Abre un menú para compartir, ver la guía y cambiar las opciones.", "Opens a menu to share, see the guide and change the options.") },
+    { "button", T("Botón en el minimapa", "Minimap button"), T("Abre un menú con la ruta, el diario del explorador, la guía y las opciones.", "Opens a menu with the route, the explorer's diary, the guide and the options.") },
     { T("Ruta de misiones", "Quest route") },
     { "route", T("Activar la ruta de misiones", "Turn on the quest route"), T("Ordena tus misiones en un recorrido corto y te lleva de una a otra. Con Questie conoce todos los sitios de cada objetivo; sin él, el que señala el juego.",
         "Sorts your quests into a short round and takes you from one to the next. With Questie it knows every spot of each objective; without it, the one the game points to.") },
@@ -73,13 +73,14 @@ local ROWS = {
     { "mapColor", T("Color del camino", "Path color"), BLUE, choices = COLORS },
     { "mapAlpha", T("Opacidad del camino (%)", "Path opacity (%)"), FAINT, min = 20, max = 100, step = 10 },
     { "points", T("Marcar puntos con Alt+clic", "Set waypoints with Alt+click"), T("En el mapa del mundo.", "On the world map.") },
-    { T("Ayudar a completar el mapa", "Help complete the map") },
-    { "share", T("Apuntar los sitios que falten", "Note down missing spots"), T("Solo misiones y coordenadas, y se queda en tu ordenador hasta que tú lo compartas. Al desactivarlo se borra lo apuntado.",
-        "Only quests and coordinates, and it stays on your computer until you share it. Turning it off deletes what was noted.") },
-    { "shareNotice", T("Avisarme de vez en cuando", "Remind me now and then"), T("Cuando haya bastante que compartir, y como mucho cada 5 días.", "When there is enough to share, and every 5 days at most.") },
-    { "share", T("Compartir lo apuntado", "Share what was noted"), T("Abre un enlace para copiar. Verás los datos antes de enviarlos.", "Opens a link to copy. You will see the data before sending it."),
-        button = T("Compartir…", "Share…"), click = function() NS.Share:Link() end },
+    { T("Diario del explorador", "Explorer's Diary") },
+    { "diary", T("Tus medallas y lo que has descubierto", "Your medals and what you have discovered"), T("Compártelo desde ahí y sella tus medallas en la web.", "Share it from there and seal your medals on the website."),
+        button = T("Abrir el diario", "Open the diary"), click = function() NS.CampfireDo.Open(1) end },
 }
+
+for _, option in ipairs(NS.Campfire.Options()) do
+    ROWS[#ROWS + 1] = { option[1], option[2], option[3], get = option[4], set = option[5] }
+end
 
 if NS.Updates then
     local label, tip = NS.Updates.Option()
@@ -133,7 +134,7 @@ function Panel:Build()
     _G.SLASH_TRAILWISEOPTIONS1 = "/trailwise"
     SlashCmdList.TRAILWISEOPTIONS = function(text)
         text = text or ""
-        if (text:match("^%s*comp") or text:match("^%s*share")) and Nav:Get("share") then return NS.Share:Link() end
+        if text:match("^%s*comp") or text:match("^%s*share") then return NS.CampfireDo.Open(3) end
         if text:match("^%s*ayuda") or text:match("^%s*help") or text:match("^%s*web") then return help() end
         Panel:Open()
     end

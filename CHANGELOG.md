@@ -4,6 +4,42 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-28
+
+### English
+
+#### Added
+- **Explorer's Diary.** Herbs, ore veins, chests, quests, vendors, trainers and loot are noted down as you play, and they earn you bronze, silver and gold medals: one for each trade and one for each zone. Open it from the minimap button.
+- **Ranks,** from Explorer to Legend of Azeroth. Others in your guild and group who have the diary see yours when they point at you.
+- **Zones of the week.** Every Wednesday, two zones we know little about are worth double.
+- **Share it and seal your medals.** Copy the link, look at the data in your browser, press Send, and paste the code you get back into the diary. On the website you will find your ranking, and which places you were the first to find.
+- A dot on the minimap button when there is a newer version of Trailwise.
+- "What's coming," with the guide and a place for your suggestions, in the minimap menu and at the top of the options.
+
+#### Changed
+- **A clearer minimap:** only the path to your current stop. The next one shows up when you are about to arrive.
+- The diary replaces "Share what you found". What you had noted down comes with it, and if you had turned it off, it stays off.
+- You will be reminded to share when there is something worth it, and if you say "Not now", not again for a month.
+
+Nothing leaves your computer until you send it. Only places, quests, prices and loot are noted, never your account, realm, guild, chat or other players. Turn it off in Options > AddOns > Trailwise.
+
+### Español
+
+#### Añadido
+- **Diario del explorador.** Hierbas, vetas, cofres, misiones, vendedores, instructores y botín se apuntan solos mientras juegas y te dan medallas de bronce, plata y oro: una por cada oficio y otra por cada zona. Se abre desde el botón del minimapa.
+- **Rangos,** de Explorador a Leyenda de Azeroth. Los de tu hermandad y tu grupo que tengan el diario ven el tuyo al señalarte.
+- **Zonas de la semana.** Cada miércoles, dos zonas de las que sabemos poco valen el doble.
+- **Compártelo y sella tus medallas.** Copia el enlace, mira los datos en tu navegador, pulsa Enviar y pega en el diario el código que te da. En la web tienes tu puesto en el ranking y los sitios que encontraste antes que nadie.
+- Un punto en el botón del minimapa cuando hay una versión más nueva de Trailwise.
+- «Lo que viene», con la guía y un sitio para tus sugerencias, en el menú del minimapa y lo primero de las opciones.
+
+#### Cambiado
+- **Un minimapa más claro:** solo el camino hasta la parada a la que vas. El siguiente sale cuando estás a punto de llegar.
+- El diario sustituye a «Compartir lo descubierto». Lo que tenías apuntado pasa a él y, si lo habías apagado, sigue apagado.
+- El recordatorio para compartir sale cuando merece la pena, y si dices «Ahora no», no vuelve hasta dentro de un mes.
+
+Nada sale de tu ordenador hasta que tú lo envías. Solo se apuntan sitios, misiones, precios y botín, nunca tu cuenta, reino, hermandad, chat ni otros jugadores. Se apaga en Opciones > AddOns > Trailwise.
+
 ## [0.3.0] - 2026-12-27
 
 ### English

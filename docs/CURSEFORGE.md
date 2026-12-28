@@ -26,7 +26,7 @@
 
 [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera, con el editor en modo Markdown. Inglés primero (lo exige CurseForge) y comandos en **negrita**, nunca entre acentos graves. Las láminas se generan en el repositorio de la web (`herramientas/laminas.py`) y se sirven desde `https://campfire.techmarc.es/curseforge/`: al cambiarlas allí cambian aquí sin tocar el texto.
 
-Resumen, descripción e imágenes son los de la 0.3.0 (ruta de misiones): se pegan al publicarla, y a la vez se despliega la web, que sirve las láminas.
+Resumen e imágenes, los de la 0.3.0 (ruta de misiones). La descripción cambia con la 0.4.0 (diario del explorador): se vuelve a pegar al publicarla.
 
 ## Imágenes
 

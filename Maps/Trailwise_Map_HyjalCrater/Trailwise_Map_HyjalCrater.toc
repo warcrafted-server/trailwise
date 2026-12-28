@@ -8,7 +8,7 @@
 ## Category: Campfire Addons
 ## Group: Trailwise
 ## Author: WarCrafted
-## Version: 0.3.0
+## Version: 0.4.0
 ## IconTexture: Interface/AddOns/Trailwise/Media/Icon
 ## LoadOnDemand: 1
 Data.lua
