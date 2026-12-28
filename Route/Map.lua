@@ -92,7 +92,7 @@ local function pin(index)
     frame:SetFrameLevel(top + 60 - index)
     frame:EnableMouse(true)
     -- El clic normal es para el icono de misión del juego que pueda haber debajo; en combate no se puede repartir.
-    if frame.SetPassThroughButtons and not InCombatLockdown() then
+    if frame.SetPassThroughButtons and Nav:Get("places") and not InCombatLockdown() then
         frame:SetPassThroughButtons("LeftButton", "MiddleButton", "Button4", "Button5")
         frame:SetScript("OnMouseUp", function(self, mouse)
             if mouse == "RightButton" then NS.Button:StopMenu(self, self.stop.here or { self.stop }) end

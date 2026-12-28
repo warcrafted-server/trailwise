@@ -33,7 +33,7 @@ function Button:Items()
         local stop = NS.Route:GetCurrent()
         if stop and stop.kind == "point" then
             items[2] = { T("Quitar el punto al que voy", "Remove the waypoint I am heading to"), function() NS.Route:Drop() end }
-        elseif stop and stop.kind == "objective" then
+        elseif stop and stop.kind == "objective" and Nav:Get("places") then
             items[2] = { T("Aquí no está: ignorar este sitio", "It is not here: ignore this place"), function() NS.Route:IgnorePlace() end }
         end
     else
@@ -103,7 +103,7 @@ end
 
 function Button:StopMenu(owner, spots)
     local menu = _G.MenuUtil
-    if not spots[1] or type(menu) ~= "table" or not menu.CreateContextMenu then return end
+    if not spots[1] or not Nav:Get("places") or type(menu) ~= "table" or not menu.CreateContextMenu then return end
     GameTooltip:Hide()
     menu.CreateContextMenu(owner, function(_, root)
         local items, stop = self:StopItems(spots)

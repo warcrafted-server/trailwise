@@ -183,6 +183,15 @@ def interface():
             local later={} NS.Line.Draw=function(...) later[#later+1]=select(12,...) or false end
             local between=G.Between G.Between=function() return {points={{0,-60},{0,-20}}} end G:SetTail({{0,-20}}) NS.Mini:Update(1) G.Between=between
             assert(#later>1 and later[1]==false and later[#later]==true,"tramos de después")
+            -- Solo se enseña el siguiente, y si ya se está en la parada es él el que destaca.
+            local asked={} G.Between=function(_,_,x,y,z,w) asked[#asked+1]=w return {points={{x,y},{z,w}}} end
+            G:SetTail({{0,-20},{0,60},{0,-90}}) for k in pairs(later) do later[k]=nil end NS.Mini:Update(1) assert(#asked==1 and asked[1]==-20,"solo el siguiente")
+            G:Follow(7,0,-4,{owner="route",title="z",known=true}) driver.f(driver,0.3) G:SetTail({{0,-6},{0,60}})
+            for k in pairs(later) do later[k]=nil end for k in pairs(asked) do asked[k]=nil end NS.Mini:Update(1) G.Between=between
+            assert(#asked==1 and asked[1]==60 and #later>0 and later[1]==false,"en la parada, destaca el que sale de ella")
+            -- El contorno de la zona va a trazos.
+            local dashes={} NS.Line.Draw=function(_,_,_,x1,y1,x2,y2,wide) if wide==1.5 then dashes[#dashes+1]=math.abs(x2-x1)+math.abs(y2-y1) end end
+            G:SetZone({{20,20},{20,-20},{-20,-20},{-20,20}}) NS.Mini:Update(1) assert(#dashes>=8) for _,d in ipairs(dashes) do assert(d<=5.001,d) end
             NS.Line.Pin,NS.Line.Draw=pin,draw G:Stop()
         end""")
     print("ok  puntos, flecha y minimapa")

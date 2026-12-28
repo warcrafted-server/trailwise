@@ -6,10 +6,12 @@ NS.Mini = Mini
 
 local Nav = _G.Trailwise
 local Line = NS.Line
-local sqrt, abs, max, min, sin, cos = math.sqrt, math.abs, math.max, math.min, math.sin, math.cos
+local sqrt, abs, max, min, sin, cos, floor = math.sqrt, math.abs, math.max, math.min, math.sin, math.cos, math.floor
 local EDGE = 3
 local RADIUS = 7        -- de las curvas
 local GAP = 9           -- el camino se queda a esta distancia de una parada, para que se vea lo que hay en ella
+local DASH = 5          -- el contorno de una zona va a trazos, para que no parezca otro camino
+local SAME = 8          -- yardas: dos paradas más juntas son el mismo sitio
 
 local layer
 local lines, used, wait = {}, 0, 0
@@ -95,7 +97,7 @@ end
 local clicks = CreateFrame("Frame")
 pcall(clicks.RegisterEvent, clicks, "GLOBAL_MOUSE_UP")
 clicks:SetScript("OnEvent", function(_, _, mouse)
-    if mouse ~= "RightButton" or not Nav:Get("minimap") or not NS.Route:Active() or not Minimap:IsVisible() or not Minimap:IsMouseOver() then return end
+    if mouse ~= "RightButton" or not Nav:Get("places") or not Nav:Get("minimap") or not NS.Route:Active() or not Minimap:IsVisible() or not Minimap:IsMouseOver() then return end
     local scale = Minimap:GetEffectiveScale()
     local x, y = GetCursorPosition()
     local centerX, centerY = Minimap:GetCenter()
@@ -144,17 +146,26 @@ function Mini:Update(elapsed)
         return east * c + north * s, north * c - east * s
     end
     -- Dónde se trabaja: el contorno, en vez de un camino hasta un punto cualquiera de dentro.
-    local function outline(poly, later)
+    local function outline(poly)
         local ax, ay = spot(poly[#poly])
         for _, p in ipairs(poly) do
             local bx, by = spot(p)
             local x1, y1, x2, y2 = Mini.Clip(ax, ay, bx, by, r, square)
-            if x1 then line(x1, y1, x2, y2, 1.5, 0.6, later) end
+            if x1 then
+                -- Los trazos se cuentan desde la esquina, para que no bailen al andar.
+                local long = sqrt((bx - ax) ^ 2 + (by - ay) ^ 2)
+                local ux, uy = (bx - ax) / long, (by - ay) / long
+                local from, to = sqrt((x1 - ax) ^ 2 + (y1 - ay) ^ 2), sqrt((x2 - ax) ^ 2 + (y2 - ay) ^ 2)
+                for at0 = floor(from / DASH / 2) * DASH * 2, to, DASH * 2 do
+                    local a, b = max(from, at0), min(to, at0 + DASH)
+                    if a < b then line(ax + ux * a, ay + uy * a, ax + ux * b, ay + uy * b, 1.5, 0.6) end
+                end
+            end
             ax, ay = bx, by
         end
     end
     -- Dibuja un tramo a continuación del anterior. «gap»: lo que se separa del principio; «known»: el juego ya marca esa parada;
-    -- «later»: no es el que toca seguir.
+    -- «later»: no es el que toca seguir. Devuelve si se ha llegado a dibujar algo.
     local function follow(list, from, zoned, gap, known, later)
         local count = 1
         X[1], Y[1] = px, py
@@ -166,30 +177,35 @@ function Mini:Update(elapsed)
             if X[count] * X[count] + Y[count] * Y[count] > r * r * 9 then left = true break end
         end
         px, py = X[count], Y[count]
+        local before = used
         local first, last = Line.Trim(CX, CY, Line.Curve(X, Y, count, RADIUS, CX, CY), gap, (left or zoned) and 0 or GAP)
         for i = first + 1, last do
             local x1, y1, x2, y2 = Mini.Clip(CX[i - 1], CY[i - 1], CX[i], CY[i], r, square)
             if x1 then line(x1, y1, x2, y2, Nav:Get("minimapWidth"), nil, later) end
         end
-        if left or zoned or known then return end
+        if left or zoned or known then return used > before end
         if square and max(abs(px), abs(py)) < r or not square and px * px + py * py < r * r then
             shownDots = shownDots + 1
             mark(shownDots, px, py)
         end
+        return used > before
     end
     if zone then outline(zone) end
-    if points then follow(points, at, zone, 0, Nav:Known()) end
-    local tail, goal = Nav:Tail()
-    local from = goal
-    for _, stop in ipairs(tail) do
-        if left then break end
-        local leg = Nav:Between(from.map or me.map, from.x or from[1], from.y or from[2], stop[1], stop[2], true)
-        if not leg then break end
-        local list = Nav:Cut(leg.points, from == goal and zone or from.zone, stop.zone)
-        if stop.zone then outline(stop.zone, true) end
-        if list[1] then
-            px, py = spot(list[1])
-            follow(list, 2, stop.zone, (from == goal and zone or from.zone) and 0 or GAP, stop.known, true)
+    local active = points and follow(points, at, zone, 0, Nav:Known())
+    -- Con la parada a la vista se enseña cómo se sale de ella hacia la siguiente, y nada más: los tramos de después se cruzan
+    -- unos con otros y no se sabe cuál seguir. Si ya se está en la parada, ese tramo es el que toca.
+    local tail, from = Nav:Tail()
+    for _, stop in ipairs(left and {} or tail) do
+        local x, y = from.x or from[1], from.y or from[2]
+        if (stop[1] - x) ^ 2 + (stop[2] - y) ^ 2 > SAME * SAME then
+            local leg = Nav:Between(from.map or me.map, x, y, stop[1], stop[2], true)
+            local leaving = from.map and zone or from.zone
+            local list = leg and Nav:Cut(leg.points, leaving, stop.zone) or {}
+            if list[1] then
+                px, py = spot(list[1])
+                follow(list, 2, stop.zone, leaving and 0 or GAP, stop.known, active)
+            end
+            break
         end
         from = stop
     end
