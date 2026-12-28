@@ -91,8 +91,15 @@ local function pin(index)
     frame = CreateFrame("Frame", nil, layer)
     frame:SetFrameLevel(top + 60 - index)
     frame:EnableMouse(true)
-    -- El clic es para el icono de misión del juego que pueda haber debajo.
-    if frame.SetMouseClickEnabled then frame:SetMouseClickEnabled(false) end
+    -- El clic normal es para el icono de misión del juego que pueda haber debajo; en combate no se puede repartir.
+    if frame.SetPassThroughButtons and not InCombatLockdown() then
+        frame:SetPassThroughButtons("LeftButton", "MiddleButton", "Button4", "Button5")
+        frame:SetScript("OnMouseUp", function(self, mouse)
+            if mouse == "RightButton" then NS.Button:StopMenu(self, self.stop.here or { self.stop }) end
+        end)
+    elseif frame.SetMouseClickEnabled then
+        frame:SetMouseClickEnabled(false)
+    end
     frame:SetSize(PIN, PIN)
     frame.disc = frame:CreateTexture(nil, "ARTWORK")
     frame.disc:SetPoint("CENTER")
@@ -119,6 +126,9 @@ local function pin(index)
                 GameTooltip:AddLine(Route.Name(one))
             end
             GameTooltip:AddLine(Route.Describe(one), 1, 1, 1)
+        end
+        if self:GetScript("OnMouseUp") then
+            GameTooltip:AddLine(T("Clic derecho: ignorar este sitio", "Right-click: ignore this place"), 0.6, 0.6, 0.6)
         end
         GameTooltip:Show()
     end)

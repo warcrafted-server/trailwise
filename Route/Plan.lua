@@ -397,6 +397,32 @@ local function cluster(from, stops)
     return found
 end
 
+-- El sitio de una parada alrededor de un punto, para poder ignorarlo: todos los suyos que van seguidos o, con el punto único
+-- que da el juego, sus alrededores.
+local PLACE_SPAWN, PLACE_GAME = 30, 100
+function Plan.Place(stop, at)
+    local place = { instance = at.instance, r = stop.spawns and PLACE_SPAWN or PLACE_GAME }
+    for index, point in ipairs(cluster(at, { stop })) do place[index] = { math.floor(point.wx + 0.5), math.floor(point.wy + 0.5) } end
+    return place
+end
+
+-- Los puntos que no están en un sitio ignorado.
+function Plan.Without(points, places)
+    if not places then return points end
+    local kept = { inside = points.inside }
+    for _, point in ipairs(points) do
+        local ignored = false
+        for _, place in ipairs(places) do
+            for _, p in ipairs(place) do
+                if place.instance == point.instance and (p[1] - point.wx) ^ 2 + (p[2] - point.wy) ^ 2 <= place.r ^ 2 then ignored = true break end
+            end
+            if ignored then break end
+        end
+        if not ignored then kept[#kept + 1] = point end
+    end
+    return kept
+end
+
 -- Contorno convexo con margen, como lista { norte, oeste } en sentido antihorario.
 function Plan.Outline(points)
     local cloud = {}
@@ -565,9 +591,9 @@ local function gathered(got, questId, item)
     return got[key]
 end
 
--- Olvida lo conseguido para misiones que ya no están en el registro. Al entrar, el registro puede venir vacío.
+-- Olvida lo guardado (objetos conseguidos y sitios ignorados) para misiones que ya no están en el registro. Al entrar, el registro puede venir vacío.
 local function forget(got, log)
-    if #log == 0 then return end
+    if not got or #log == 0 then return end
     local present = {}
     for _, info in ipairs(log) do present[info.questID] = true end
     for key in pairs(got) do
@@ -612,6 +638,11 @@ function Plan.Collect(opts)
             inside = inside or points.inside
             if #points == 0 then return end
             found = true
+            points = Plan.Without(points, opts and opts.places and opts.places[info.questID .. ":" .. id])
+            if #points == 0 then
+                out[#out + 1] = { id = info.questID .. ":" .. id, questId = info.questID, kind = kind, title = info.title, name = name, level = info.level, reason = "place" }
+                return
+            end
             stops[#stops + 1] = { id = info.questID .. ":" .. id, questId = info.questID, kind = kind,
                 title = info.title, name = name or info.title, level = info.level, points = Plan.Reduce(points),
                 spawns = kind == "objective" and points or nil, have = have, need = need }
@@ -619,6 +650,7 @@ function Plan.Collect(opts)
         local log, got = Plan.Log(), opts and opts.got or {}
         Plan.needs = {}
         forget(got, log)
+        forget(opts and opts.places, log)
         for _, info in ipairs(log) do
             found, inside = false, false
             local quest, cap = capabilities(eligibility, info.questID)
@@ -715,7 +747,9 @@ function Plan.CollectGame(opts)
         local stops, out, level = { game = true }, {}, UnitLevel("player")
         local places = Plan.Blizzard()
         Plan.needs = {}
-        for _, info in ipairs(Plan.Log()) do
+        local log = Plan.Log()
+        forget(opts and opts.places, log)
+        for _, info in ipairs(log) do
             local id = info.questID
             local objectives, tag = ask("GetQuestObjectives", id) or {}, ask("GetQuestTagInfo", id)
             tag = type(tag) == "table" and tag.tagID or tag
@@ -732,13 +766,16 @@ function Plan.CollectGame(opts)
                 point = map and x and y and Plan.World(map, x, y)
                 reason = not point and "nowhere" or nil
             end
-            if reason then
+            local key = id .. (complete and ":fin" or ":juego")
+            if not reason and #Plan.Without({ point }, opts and opts.places and opts.places[key]) == 0 then
+                out[#out + 1] = { id = key, questId = id, kind = "objective", title = info.title, name = pendingText(objectives), level = info.level, reason = "place" }
+            elseif reason then
                 out[#out + 1] = { id = "fuera:" .. id, questId = id, title = info.title, level = info.level, reason = reason }
             else
                 local name, have, need = pendingText(objectives)
                 if complete then name, have, need = logText(id, ready), nil, nil end
                 -- said: el texto ya dice qué hacer, sin «Entregar:» delante.
-                stops[#stops + 1] = { id = id .. (complete and ":fin" or ":juego"), questId = id,
+                stops[#stops + 1] = { id = key, questId = id,
                     kind = complete and "turnin" or "objective", title = info.title, name = name or info.title,
                     level = info.level, points = { point }, have = have, need = need, said = complete and name ~= nil or nil }
             end

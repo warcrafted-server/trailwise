@@ -27,6 +27,7 @@ local MESSAGES = {
 }
 local REASONS = {
     ignored = T("La ignoraste", "You ignored it"),
+    place = T("Ignoraste el sitio donde se hace", "You ignored the place where it is done"),
     skipped = T("La saltaste", "You skipped it"),
     level = T("Nivel demasiado alto para tus opciones", "Level too high for your options"),
     elite = T("De élite: apagadas en tus opciones", "Elite: turned off in your options"),
@@ -42,13 +43,14 @@ local function store()
     db.route = db.route or {}
     local route = db.route
     route.ignored, route.points, route.got = route.ignored or {}, route.points or {}, route.got or {}
+    route.places = route.places or {}       -- [parada] = sitios ignorados, hasta volver a conectarse
     return route
 end
 Route.Store = store
 
 local function options()
     return { levelMargin = Nav:Get("routeMargin"), eliteMargin = Nav:Get("routeEliteMargin"), allowElite = Nav:Get("routeElite"),
-        source = Nav:Get("routeSource"), ignored = store().ignored, got = store().got, skipped = skipped }
+        source = Nav:Get("routeSource"), ignored = store().ignored, got = store().got, places = store().places, skipped = skipped }
 end
 
 function Route.Describe(stop)
@@ -404,6 +406,26 @@ function Route:Drop(stop)
     self:Refresh(true)
 end
 
+-- Ahí no está: quita ese sitio de la parada y se va a otro de los suyos; si no le queda ninguno, sale de la ruta.
+function Route:IgnorePlace(stop, at)
+    stop = stop or current
+    if not stop or stop.kind ~= "objective" then return end
+    local places = store().places
+    local place = Plan.Place(stop, at or stop.point)
+    places[stop.id] = places[stop.id] or {}
+    table.insert(places[stop.id], place)
+    history[#history + 1] = { kind = "place", stop = stop, place = place }
+    self:Refresh(true)
+end
+
+-- Vuelve a contar con todos los sitios de una parada.
+function Route:RestorePlaces(id)
+    store().places[id] = nil
+    self:Refresh(true)
+end
+
+function Route:IgnoredPlaces(id) return #(store().places[id] or {}) end
+
 function Route:CanGoBack() return #history > 0 end
 
 function Route:Back()
@@ -413,6 +435,10 @@ function Route:Back()
         skipped[last.stop.id] = nil
     elseif last.kind == "point" then
         if last.saved then table.insert(store().points, 1, last.saved) end
+    elseif last.kind == "place" then
+        local places = store().places[last.stop.id] or {}
+        for index = #places, 1, -1 do if places[index] == last.place then table.remove(places, index) end end
+        if #places == 0 then store().places[last.stop.id] = nil end
     else
         store().ignored[last.stop.questId] = nil
     end
@@ -449,7 +475,7 @@ end
 
 -- Vuelve a meter en la ruta una parada saltada o una misión ignorada.
 function Route:Bring(stop)
-    if stop.reason == "skipped" then skipped[stop.id] = nil elseif stop.reason == "ignored" then store().ignored[stop.questId] = nil end
+    if stop.reason == "skipped" then skipped[stop.id] = nil elseif stop.reason == "place" then store().places[stop.id] = nil elseif stop.reason == "ignored" then store().ignored[stop.questId] = nil end
     self:Refresh(true)
 end
 
@@ -457,7 +483,7 @@ end
 function Route:Restore()
     for id in pairs(skipped) do skipped[id] = nil end
     history, pinned = {}, nil
-    store().ignored = {}
+    store().ignored, store().places = {}, {}
     self:Refresh(true)
 end
 
@@ -470,7 +496,7 @@ function Route:Reset()
         pcall(function() C_Map.ClearUserWaypoint() end)
     end
     for id in pairs(skipped) do skipped[id] = nil end
-    db.ignored, db.got, db.order, pinned, history = {}, {}, nil, nil, {}
+    db.ignored, db.places, db.got, db.order, pinned, history = {}, {}, {}, nil, nil, {}
     zone, crossing, replan = nil, nil, true
     self:Refresh(true)
 end
@@ -479,6 +505,7 @@ function Route:HiddenCount()
     local count = 0
     for _ in pairs(skipped) do count = count + 1 end
     for _ in pairs(store().ignored) do count = count + 1 end
+    for _, places in pairs(store().places) do count = count + #places end
     return count
 end
 
@@ -695,6 +722,16 @@ local HANDLERS = {
     USER_WAYPOINT_UPDATED = function() Route:OnGamePin() end,
     PLAYER_REGEN_ENABLED = function() if pendingCombat then Route:Refresh() end end,
 }
+
+-- Los sitios ignorados aguantan recargar la interfaz, pero al volver a conectarse se cuenta otra vez con todos.
+local login = CreateFrame("Frame")
+login:RegisterEvent("PLAYER_ENTERING_WORLD")
+login:SetScript("OnEvent", function(_, _, initial)
+    if not initial then return end
+    store().places = {}
+    Route:Schedule()
+end)
+Route.login = login
 
 local textElapsed, routeElapsed, moved, lastPlace = 0, 0, false, nil
 local function tick(_, elapsed)

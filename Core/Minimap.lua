@@ -63,6 +63,47 @@ local function mark(index, x, y)
     dot:Show()
 end
 
+-- Lo que marca la ruta bajo el cursor: { stop, at }, con el punto de la parada al que se señala.
+local REACH = 14        -- píxeles
+function Mini:Under(x, y)
+    local me = Nav:Here()
+    local _, plan = NS.Route:GetCurrent()
+    local half = Minimap:GetWidth() / 2
+    if not me or not plan or x * x + y * y > half * half * 2 then return {} end
+    local scale = half / C_Minimap.GetViewRadius()
+    local turn = GetCVar("rotateMinimap") == "1" and GetPlayerFacing() or 0
+    if NS.Secret(turn) then return {} end
+    local c, s = cos(turn), sin(turn)
+    local north, west = me.x + (x * s + y * c) / scale, me.y - (x * c - y * s) / scale
+    local found = {}
+    for _, stop in ipairs(plan.route) do
+        local best, near
+        for _, points in ipairs({ { stop.point }, stop.spawns or {} }) do
+            for _, point in ipairs(points) do
+                local far = point.instance == me.map and sqrt((point.wy - north) ^ 2 + (point.wx - west) ^ 2)
+                if far and (not near or far < near) then best, near = point, far end
+            end
+        end
+        if best and (near <= REACH / scale or stop.zone and stop.point.instance == me.map and NS.Plan.Depth(stop.zone, north, west) >= 0) then
+            found[#found + 1] = { stop = stop, at = best }
+        end
+    end
+    return found
+end
+
+-- Con el evento general del ratón vale también si el icono de otro addon está encima.
+local clicks = CreateFrame("Frame")
+pcall(clicks.RegisterEvent, clicks, "GLOBAL_MOUSE_UP")
+clicks:SetScript("OnEvent", function(_, _, mouse)
+    if mouse ~= "RightButton" or not Nav:Get("minimap") or not NS.Route:Active() or not Minimap:IsVisible() or not Minimap:IsMouseOver() then return end
+    local scale = Minimap:GetEffectiveScale()
+    local x, y = GetCursorPosition()
+    local centerX, centerY = Minimap:GetCenter()
+    local spots = Mini:Under(x / scale - centerX, y / scale - centerY)
+    -- Un momento después, para quedar por encima del menú que abra el propio minimapa.
+    if spots[1] then C_Timer.After(0, function() NS.Button:StopMenu(Minimap, spots) end) end
+end)
+
 local function finish(from)
     for index = from + 1, #lines do
         Line.Hide(lines[index])

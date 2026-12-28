@@ -565,6 +565,74 @@ test("Saltar, ignorar y volver atrás", function()
     assertEqual(route:GetCurrent().id, "b", "los botones responden también en combate")
 end)
 
+test("Ignorar un sitio donde no está lo que se busca", function()
+    local env, ns = boot()
+    local plan = ns.Plan
+    local bears = pirates({ { 26.53, 83.51 }, { 26.67, 82.84 }, { 26.86, 83.85 }, { 24.08, 55.96 } })
+    local stop = { id = "52:2", kind = "objective", points = bears, spawns = bears, point = bears[1] }
+    local kept = plan.Without(bears, { plan.Place(stop, bears[2]) })
+    assertEqual(#kept, 1, "se va el sitio entero, no un punto")
+    assertEqual(kept[1], bears[4], "y queda el otro")
+    assertEqual(plan.Without(bears, nil), bears)
+
+    local quests = {
+        { questID = 1, title = "Osos", level = 20, x = 0.1, y = 0.2, steps = { { text = "Oso: 1/5", numFulfilled = 1, numRequired = 5 } } },
+        { questID = 2, title = "Carta", level = 20, x = 0.3, y = 0.3, steps = {} },
+    }
+    gameLog(env, quests)
+    local route = ns.Route
+    route:Apply()
+    route:Refresh()
+    local function current() local now = route:GetCurrent() return now and now.id end
+    assertEqual(current(), "1:juego")
+
+    -- El norte arriba: la parada queda 100 yardas al sur del jugador, justo en el borde del minimapa.
+    ns.Mini:Update(1)
+    env.C_Minimap.GetViewRadius = function() return 200 end
+    env.Trailwise.Here = function() return { x = 900, y = 400, map = 1 } end
+    local spots = ns.Mini:Under(0, -35)
+    assertEqual(#spots, 1, "la parada bajo el cursor")
+    assertEqual(spots[1].stop.id, "1:juego")
+    assertEqual(#ns.Mini:Under(40, 0), 0, "donde no hay nada, nada")
+    env.GetCVar = function() return "1" end
+    env.GetPlayerFacing = function() return math.pi / 2 end
+    assertEqual(#ns.Mini:Under(-35, 0), 1, "girando con el jugador, mirando al oeste el sur queda a la izquierda")
+
+    local items = ns.Button:StopItems(spots)
+    assertEqual(items[1][1], "Ignorar este sitio")
+    assertEqual(items[2][1], "Ignorar la misión")
+    items[1][2]()
+    assertEqual(current(), "2:fin", "sin más sitios, sale de la ruta")
+    local _, now = route:GetCurrent()
+    assertEqual(now.out[1].id .. " " .. now.out[1].reason, "1:juego place", "y la lista dice por qué")
+    assertEqual(route:HiddenCount(), 1)
+    quests[1].x = 0.4
+    env.Trailwise:Set("routeSource", "game")
+    route:Refresh(true)
+    _, now = route:GetCurrent()
+    assertEqual(#now.route, 2, "si el juego la pone en otra parte, vuelve")
+    quests[1].x = 0.1
+    route:Refresh(true)
+    route:Back()
+    assertEqual(current(), "1:juego", "atrás la recupera")
+    route:IgnorePlace()
+    route:Bring({ id = "1:juego", questId = 1, reason = "place" })
+    _, now = route:GetCurrent()
+    assertEqual(#now.route, 2, "y la lista también")
+    route:IgnorePlace()
+    local onEvent = route.login.scripts.OnEvent
+    onEvent(route.login, "PLAYER_ENTERING_WORLD", false, true)
+    assertEqual(route:HiddenCount(), 1, "recargar la interfaz no lo olvida")
+    onEvent(route.login, "PLAYER_ENTERING_WORLD", true, false)
+    assertEqual(route:HiddenCount(), 0, "volver a conectarse, sí")
+    route:Refresh(true)
+    _, now = route:GetCurrent()
+    route:IgnorePlace(now.route[1].id == "1:juego" and now.route[1] or now.route[2])
+    table.remove(quests, 1)
+    route:Refresh(true)
+    assertEqual(next(env.TrailwiseCharDB.route.places), nil, "al acabar la misión se olvida")
+end)
+
 test("La ruta se apaga, se enciende y se abre desde el menú del botón", function()
     local env, ns = running({ routeStop("a", 10) })
     local shown

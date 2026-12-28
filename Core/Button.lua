@@ -33,6 +33,8 @@ function Button:Items()
         local stop = NS.Route:GetCurrent()
         if stop and stop.kind == "point" then
             items[2] = { T("Quitar el punto al que voy", "Remove the waypoint I am heading to"), function() NS.Route:Drop() end }
+        elseif stop and stop.kind == "objective" then
+            items[2] = { T("Aquí no está: ignorar este sitio", "It is not here: ignore this place"), function() NS.Route:IgnorePlace() end }
         end
     else
         items[1] = { T("Activar la ruta de misiones", "Turn on the quest route"), function() Nav:Set("route", true) end }
@@ -66,6 +68,47 @@ function Button:Menu(owner)
     menu.CreateContextMenu(owner, function(_, root)
         root:CreateTitle("Trailwise")
         for _, item in ipairs(self:Items()) do root:CreateButton(item[1], item[2]) end
+    end)
+end
+
+-- Lo que se puede hacer con lo que hay marcado en un sitio. spots: { parada, dónde } o paradas sueltas.
+function Button:StopItems(spots)
+    local items, quests, seen = {}, {}, {}
+    local places, one = 0, nil
+    for _, spot in ipairs(spots) do
+        local stop = spot.stop or spot
+        if stop.kind == "objective" then places, one = places + 1, stop end
+    end
+    for _, spot in ipairs(spots) do
+        local stop = spot.stop or spot
+        if stop.kind == "point" then
+            items[#items + 1] = { T("Quitar este punto", "Remove this waypoint"), function() NS.Route:Drop(stop) end }
+        elseif stop.kind == "objective" then
+            items[#items + 1] = { T("Ignorar este sitio", "Ignore this place") .. (places > 1 and ": " .. stop.name or ""), function() NS.Route:IgnorePlace(stop, spot.at) end }
+            local count = NS.Route:IgnoredPlaces(stop.id)
+            if count > 0 then
+                items[#items + 1] = { string.format(T("Recuperar sus sitios ignorados (%d)", "Bring back its ignored places (%d)"), count), function() NS.Route:RestorePlaces(stop.id) end }
+            end
+        end
+        if stop.questId and not seen[stop.questId] then
+            seen[stop.questId] = true
+            quests[#quests + 1] = stop
+        end
+    end
+    for _, stop in ipairs(quests) do
+        items[#items + 1] = { T("Ignorar la misión", "Ignore the quest") .. (#quests > 1 and ": " .. stop.title or ""), function() NS.Route:Drop(stop) end }
+    end
+    return items, places == 1 and one or spots[1].stop or spots[1]
+end
+
+function Button:StopMenu(owner, spots)
+    local menu = _G.MenuUtil
+    if not spots[1] or type(menu) ~= "table" or not menu.CreateContextMenu then return end
+    GameTooltip:Hide()
+    menu.CreateContextMenu(owner, function(_, root)
+        local items, stop = self:StopItems(spots)
+        root:CreateTitle(NS.Route.Name(stop))
+        for _, item in ipairs(items) do root:CreateButton(item[1], item[2]) end
     end)
 end
 
