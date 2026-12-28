@@ -13,7 +13,8 @@ except ImportError as exc:
 
 root = Path(__file__).resolve().parents[1]
 nombre = next(p.stem for p in sorted(root.glob("*.toc")) if not p.stem.endswith("Dev"))
-for test_file in sorted((root / "tests").glob("test_*.py")):
+# Con «resto», sin las pruebas de los demás archivos: quien lo llama las lanza aparte, a la vez.
+for test_file in [] if "resto" in sys.argv else sorted((root / "tests").glob("test_*.py")):
     subprocess.run([sys.executable, str(test_file)], cwd=root, check=True)
 
 # TOC y versión
@@ -74,7 +75,7 @@ for mapa in sorted((root / "Maps").iterdir()):
     assert f"move-folders" in (root / ".pkgmeta").read_text(encoding="utf-8") and f"/{mapa.name}: {mapa.name}" in (root / ".pkgmeta").read_text(encoding="utf-8"), mapa.name
 
 # El navegador con los datos reales: dos partes a la vez como mucho, que cada una carga un continente entero
-for pareja in ([("0", "1"), ("1", "1")], [("0", "2"), ("1", "2")]):
+for pareja in [] if "resto" in sys.argv else ([("0", "1"), ("1", "1")], [("0", "2"), ("1", "2")]):
     procesos = [(partes, subprocess.Popen([sys.executable, str(root / "tests" / "nav.py"), *partes], cwd=root,
                                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)) for partes in pareja]
     for partes, proceso in procesos:
